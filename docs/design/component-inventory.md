@@ -102,16 +102,16 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `AVATAR_PRESETS`   | Empat avatar bawaan tanpa unggah berkas                              | M3-02 |
 | `AccountLayout`    | Sidebar empat tautan akun (sudah ada sejak M1)                       | M1-04 |
 
-## 5. Kontribusi (`src/features/*/components`)
+## 5. Kontribusi (`src/features/contribute`)
 
-| Komponen             | Tujuan                | Issue |
-| -------------------- | --------------------- | ----- |
-| `RecipeForm`         | Form bagikan resep    | M3-03 |
-| `IngredientRepeater` | Tambah/hapus bahan    | M3-03 |
-| `StepRepeater`       | Tambah/hapus langkah  | M3-03 |
-| `ImagePreview`       | Preview foto lokal    | M3-03 |
-| `MyRecipeList`       | Daftar resep user     | M3-04 |
-| `SavedRecipeGrid`    | Daftar resep disimpan | M3-04 |
+| Modul                | Tujuan                                                                        | Issue        |
+| -------------------- | ----------------------------------------------------------------------------- | ------------ |
+| `ShareRecipePage`    | Form `/bagikan` dengan informasi dasar, detail, bahan, langkah, cerita, foto  | M3-03        |
+| `IngredientRepeater` | Tambah/hapus baris bahan dengan label berurutan                               | M3-03        |
+| `StepRepeater`       | Tambah/hapus langkah bernomor                                                 | M3-03        |
+| `ImagePreview`       | Pratinjau foto lokal, validasi JPG/PNG maksimal 5 MB, tanpa unggah            | M3-03        |
+| `validateRecipe`     | Aturan judul, ringkasan, cerita, waktu, porsi, minimal 3 bahan, dan 2 langkah | M3-03        |
+| `MyRecipesPage`      | Daftar resep milik user dengan empty state dan CTA bagikan                    | M3-03, M3-04 |
 
 ## 6. Admin (`src/features/admin/components`)
 
