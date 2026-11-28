@@ -1,5 +1,6 @@
 export { PasswordPage } from './password-page'
 export { MyRecipesPage } from './my-recipes-page'
+export { SavedRecipesPage } from './saved-recipes-page'
 export {
   AVATAR_PRESETS,
   DEFAULT_AVATAR,

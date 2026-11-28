@@ -4,6 +4,7 @@ import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { RouteErrorBoundary } from '@/app/error-boundary'
+import { AppProviders } from '@/app/providers'
 import { routes } from '@/app/router'
 import { STORAGE_NAMESPACE } from '@/lib/api/mock/store'
 
@@ -16,7 +17,11 @@ function seedSession(userId: string) {
 
 function renderRoute(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  return render(<RouterProvider router={router} />)
+  return render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
 }
 
 describe('Router', () => {

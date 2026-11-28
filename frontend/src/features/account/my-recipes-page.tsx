@@ -1,18 +1,36 @@
-import { BookOpen, Plus } from 'lucide-react'
+import { BookOpen, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
-import { Alert, Button, EmptyState, LinkButton, Spinner } from '@/components/ui'
+import {
+  Alert,
+  Badge,
+  Button,
+  ConfirmDialog,
+  EmptyState,
+  LinkButton,
+  Spinner,
+  useToast,
+} from '@/components/ui'
 import { RecipeCard } from '@/components/recipe'
 import { useAuth } from '@/features/auth'
 import { repositories } from '@/lib/api'
 import type { Recipe } from '@/lib/api/types'
 
+const statusLabels: Record<Recipe['status'], string> = {
+  active: 'Aktif',
+  draft: 'Draf',
+  inactive: 'Nonaktif',
+}
+
 export function MyRecipesPage() {
   const { user } = useAuth()
+  const { toast } = useToast()
   const [recipes, setRecipes] = useState<Recipe[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const [selected, setSelected] = useState<Recipe | null>(null)
+  const [deleting, setDeleting] = useState(false)
 
   const retry = useCallback(() => setAttempt((value) => value + 1), [])
 
@@ -42,6 +60,31 @@ export function MyRecipesPage() {
       active = false
     }
   }, [user, attempt])
+
+  async function handleDelete() {
+    if (!selected || deleting) return
+
+    setDeleting(true)
+
+    try {
+      await repositories.recipes.remove(selected.id)
+      setRecipes((items) => items.filter((recipe) => recipe.id !== selected.id))
+      toast({
+        title: 'Resep dihapus',
+        description: 'Resep hilang dari daftar publik dan resep tersimpan.',
+        tone: 'success',
+      })
+      setSelected(null)
+    } catch (cause) {
+      toast({
+        title: 'Resep gagal dihapus',
+        description: cause instanceof Error ? cause.message : 'Coba lagi.',
+        tone: 'danger',
+      })
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -94,12 +137,45 @@ export function MyRecipesPage() {
       {!loading && !error && recipes.length > 0 ? (
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {recipes.map((recipe) => (
-            <li key={recipe.id}>
+            <li key={recipe.id} className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <Badge tone={recipe.status === 'active' ? 'success' : 'neutral'}>
+                  {statusLabels[recipe.status]}
+                </Badge>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="text-danger"
+                  leadingIcon={<Trash2 aria-hidden="true" className="h-4 w-4" />}
+                  onClick={() => setSelected(recipe)}
+                >
+                  Hapus
+                </Button>
+              </div>
               <RecipeCard recipe={recipe} />
             </li>
           ))}
         </ul>
       ) : null}
+
+      <ConfirmDialog
+        open={Boolean(selected)}
+        title="Hapus resep ini?"
+        description={
+          selected
+            ? `"${selected.title}" akan dihapus dari daftar publik dan resep tersimpan. Tindakan ini tidak bisa dibatalkan.`
+            : undefined
+        }
+        confirmLabel="Hapus resep"
+        cancelLabel="Batal"
+        tone="danger"
+        pending={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => {
+          if (!deleting) setSelected(null)
+        }}
+      />
     </div>
   )
 }

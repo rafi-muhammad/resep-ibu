@@ -8,9 +8,8 @@ import {
   RootLayout,
 } from '@/components/layout'
 import { NotFoundPage } from '@/pages/not-found-page'
-import { PlaceholderPage } from '@/pages/placeholder-page'
 import { LoginPage, ProtectedRoute, RegisterPage } from '@/features/auth'
-import { MyRecipesPage, PasswordPage, ProfilePage } from '@/features/account'
+import { MyRecipesPage, PasswordPage, ProfilePage, SavedRecipesPage } from '@/features/account'
 import { ShareRecipePage } from '@/features/contribute'
 import { CategoriesIndexPage, CategoryDetailPage } from '@/features/categories'
 import { AboutPage, ContactPage } from '@/features/content'
@@ -113,13 +112,7 @@ export const routes: RouteObject[] = [
           },
           {
             path: 'profil/disimpan',
-            element: (
-              <PlaceholderPage
-                eyebrow="Akun"
-                title="Resep disimpan"
-                description="Resep yang kamu simpan untuk dimasak nanti."
-              />
-            ),
+            element: <SavedRecipesPage />,
           },
         ],
       },
