@@ -93,25 +93,26 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 ### Akun (`src/features/account`)
 
-| Modul              | Tujuan                                                               | Issue |
-| ------------------ | -------------------------------------------------------------------- | ----- |
-| `ProfilePage`      | Form nama, email, bio, dan avatar preset dengan validasi serta toast | M3-02 |
-| `PasswordPage`     | Form ubah kata sandi dengan validasi dan penolakan kata sandi lama   | M3-02 |
-| `validateProfile`  | Aturan nama, email, bio 300 karakter, dan preset avatar              | M3-02 |
-| `validatePassword` | Aturan kata sandi saat ini, baru, dan konfirmasi                     | M3-02 |
-| `AVATAR_PRESETS`   | Empat avatar bawaan tanpa unggah berkas                              | M3-02 |
-| `AccountLayout`    | Sidebar empat tautan akun (sudah ada sejak M1)                       | M1-04 |
+| Modul              | Tujuan                                                                                         | Issue        |
+| ------------------ | ---------------------------------------------------------------------------------------------- | ------------ |
+| `ProfilePage`      | Form nama, email, bio, dan avatar preset dengan validasi serta toast                           | M3-02        |
+| `PasswordPage`     | Form ubah kata sandi dengan validasi dan penolakan kata sandi lama                             | M3-02        |
+| `validateProfile`  | Aturan nama, email, bio 300 karakter, dan preset avatar                                        | M3-02        |
+| `validatePassword` | Aturan kata sandi saat ini, baru, dan konfirmasi                                               | M3-02        |
+| `AVATAR_PRESETS`   | Empat avatar bawaan tanpa unggah berkas                                                        | M3-02        |
+| `MyRecipesPage`    | Daftar resep milik user dengan badge status, hapus berkonfirmasi, empty state, dan CTA bagikan | M3-03, M3-04 |
+| `SavedRecipesPage` | Daftar resep tersimpan dengan aksi lepas simpan dan empty state                                | M3-04        |
+| `AccountLayout`    | Sidebar empat tautan akun (sudah ada sejak M1)                                                 | M1-04        |
 
 ## 5. Kontribusi (`src/features/contribute`)
 
-| Modul                | Tujuan                                                                        | Issue        |
-| -------------------- | ----------------------------------------------------------------------------- | ------------ |
-| `ShareRecipePage`    | Form `/bagikan` dengan informasi dasar, detail, bahan, langkah, cerita, foto  | M3-03        |
-| `IngredientRepeater` | Tambah/hapus baris bahan dengan label berurutan                               | M3-03        |
-| `StepRepeater`       | Tambah/hapus langkah bernomor                                                 | M3-03        |
-| `ImagePreview`       | Pratinjau foto lokal, validasi JPG/PNG maksimal 5 MB, tanpa unggah            | M3-03        |
-| `validateRecipe`     | Aturan judul, ringkasan, cerita, waktu, porsi, minimal 3 bahan, dan 2 langkah | M3-03        |
-| `MyRecipesPage`      | Daftar resep milik user dengan empty state dan CTA bagikan                    | M3-03, M3-04 |
+| Modul                | Tujuan                                                                        | Issue |
+| -------------------- | ----------------------------------------------------------------------------- | ----- |
+| `ShareRecipePage`    | Form `/bagikan` dengan informasi dasar, detail, bahan, langkah, cerita, foto  | M3-03 |
+| `IngredientRepeater` | Tambah/hapus baris bahan dengan label berurutan                               | M3-03 |
+| `StepRepeater`       | Tambah/hapus langkah bernomor                                                 | M3-03 |
+| `ImagePreview`       | Pratinjau foto lokal, validasi JPG/PNG maksimal 5 MB, tanpa unggah            | M3-03 |
+| `validateRecipe`     | Aturan judul, ringkasan, cerita, waktu, porsi, minimal 3 bahan, dan 2 langkah | M3-03 |
 
 ## 6. Admin (`src/features/admin/components`)
 
