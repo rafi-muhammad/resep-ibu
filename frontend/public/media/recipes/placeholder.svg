@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Ilustrasi mangkuk resep">
+  <rect width="1200" height="900" fill="#FBE8D5" />
+  <circle cx="600" cy="450" r="300" fill="#FFF7E5" />
+  <path d="M340 470h520c-20 150-115 230-260 230S360 620 340 470Z" fill="#DE876B" />
+  <ellipse cx="600" cy="470" rx="260" ry="52" fill="#583217" />
+  <path d="M430 360c40-60 100-90 170-90s130 30 170 90" fill="none" stroke="#A34E2E" stroke-width="18" stroke-linecap="round" />
+  <circle cx="500" cy="420" r="16" fill="#A34E2E" />
+  <circle cx="620" cy="400" r="12" fill="#A34E2E" />
+  <circle cx="700" cy="430" r="14" fill="#A34E2E" />
+  <text x="600" y="790" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="42" font-weight="700" fill="#583217">Foto resep belum dipilih</text>
+</svg>

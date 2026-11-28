@@ -10,7 +10,8 @@ import {
 import { NotFoundPage } from '@/pages/not-found-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { LoginPage, ProtectedRoute, RegisterPage } from '@/features/auth'
-import { PasswordPage, ProfilePage } from '@/features/account'
+import { MyRecipesPage, PasswordPage, ProfilePage } from '@/features/account'
+import { ShareRecipePage } from '@/features/contribute'
 import { CategoriesIndexPage, CategoryDetailPage } from '@/features/categories'
 import { AboutPage, ContactPage } from '@/features/content'
 import { HomePage } from '@/features/home'
@@ -67,6 +68,14 @@ export const routes: RouteObject[] = [
             path: 'kontak',
             element: <ContactPage />,
           },
+          {
+            path: 'bagikan',
+            element: (
+              <ProtectedRoute>
+                <ShareRecipePage />
+              </ProtectedRoute>
+            ),
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },
@@ -100,13 +109,7 @@ export const routes: RouteObject[] = [
           },
           {
             path: 'profil/resep',
-            element: (
-              <PlaceholderPage
-                eyebrow="Akun"
-                title="Resep saya"
-                description="Daftar resep yang kamu bagikan."
-              />
-            ),
+            element: <MyRecipesPage />,
           },
           {
             path: 'profil/disimpan',
@@ -115,16 +118,6 @@ export const routes: RouteObject[] = [
                 eyebrow="Akun"
                 title="Resep disimpan"
                 description="Resep yang kamu simpan untuk dimasak nanti."
-              />
-            ),
-          },
-          {
-            path: 'bagikan',
-            element: (
-              <PlaceholderPage
-                eyebrow="Kontribusi"
-                title="Bagikan resep"
-                description="Formulir berbagi resep akan tersedia pada issue kontribusi."
               />
             ),
           },
