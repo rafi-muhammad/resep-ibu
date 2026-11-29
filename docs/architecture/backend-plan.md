@@ -295,7 +295,7 @@ Semua field JSON request memakai nama frontend camelCase. Response sukses singul
 - **Resep:** judul 3–100, ringkasan 10–200, cerita opsional (jika nonkosong 20–1.000), waktu masing-masing 0–1440 dan total harus >0, porsi 1–50, difficulty `mudah|sedang|sulit`, minimal 3 bahan (maks 200 karakter/item), minimal 2 langkah (maks 500 karakter/langkah), kategori harus ada/aktif.
 - Story omitted, `null`, dan `""` setelah trim diperlakukan sama dan disimpan sebagai `NULL`; response mengubah `NULL` menjadi `""`. Ini sengaja mengikuti spesifikasi produk meski validator UI saat ini meminta cerita 20–1.000 karakter; frontend tidak diubah.
 - **Gambar resep:** file input menerima JPG/JPEG/PNG, maksimal 5 MB. Backend memeriksa MIME/ukuran dan menyimpan file melalui Storage. Jangan mempercayai nama ekstensi atau data URL klien.
-- **Kontak:** nama 2–80, email valid, subjek 4–120, pesan 20–2.000. Checkbox consent wajib di UI tetapi tidak dikirim oleh `CreateContactMessageInput`; backend belum dapat membuktikan consent. Jangan merekam IP atau PII lain tanpa keputusan.
+- **Kontak:** nama 2–80, email valid, subjek 4–120, pesan 20–2.000. Checkbox consent wajib di UI tetapi tidak dikirim oleh `CreateContactMessageInput`; backend belum dapat membuktikan consent. IP tidak disimpan pada record kontak; rate limiter hanya memakai IP sebagai kunci cache sementara.
 - **Kategori:** nama 3–60, deskripsi 10–200 di form admin yang ada; nama duplikat case-insensitive ditolak mock; slug unik wajib sesuai #20. Kategori dengan resep status apa pun tidak bisa dihapus.
 - **Konten About:** `title` wajib, maksimal 120; `intro` wajib, maksimal 2.000; `story` maksimal 20 paragraf, masing-masing maksimal 5.000; value `title` wajib maksimal 100 dan `description` wajib maksimal 500.
 - **TeamMember:** `name` wajib maksimal 80, `role` wajib maksimal 100, `bio` wajib maksimal 2.000. Batas ini adalah keputusan teknis pemilik untuk API admin; form frontend placeholder tidak diubah.
@@ -324,9 +324,11 @@ Backend boleh berjalan paralel dengan frontend. Dependencies backend tidak mengh
 ### Pengujian backend mandiri
 
 - Feature tests terhadap MySQL untuk migration, foreign key, unique index, JSON, collation dan query.
-- **Status verifikasi saat ini:** suite yang tersedia lulus pada MariaDB 10.11.16 melalui driver PDO `mysql`; ini bukan pengganti acceptance test pada MySQL native. #26–#28 tetap terbuka sampai tes MySQL dijalankan.
+- **Status verifikasi saat ini:** suite yang tersedia lulus pada MariaDB 10.11.16 melalui driver PDO `mysql`; ini bukan pengganti acceptance test pada MySQL native. #26–#29 tetap terbuka sampai tes MySQL dijalankan.
 - Publikasi: hanya active; slug draf/nonaktif tidak terlihat; kategori count hanya active.
 - Pencarian title-only, filter kategori, sort stabil, pagination dan metadata; author DTO aman; konten About/Team dan validasi/rate limit kontak. Ukur query katalog dan pastikan eager loading relasi.
+- Create recipe: session owner, status awal aktif, seluruh child dalam transaksi, upload JPG/JPEG/PNG <= 5 MB, rollback dan cleanup file.
+- Saved recipes: data hanya untuk session user, hanya item aktif dapat ditambahkan, item lama tetap terlihat/dapat dilepas setelah dinonaktifkan, operasi duplikat idempotent.
 - Auth: register tidak dapat menaikkan role/status; email unik; login aktif/nonaktif; logout; sesi akun yang dinonaktifkan; password lama salah.
 - Otorisasi: user A tetap dapat membaca resep publik aktif milik user B; user A tidak dapat menghapus resep B atau membaca daftar simpanan B; daftar simpan hanya berasal dari sesi; admin-only endpoints menolak user biasa.
 - CRUD kategori: slug/name conflict, delete category terpakai ditolak meskipun resep draf/nonaktif.

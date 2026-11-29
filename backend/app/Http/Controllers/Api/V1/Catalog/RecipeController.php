@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Api\V1\Catalog;
 
+use App\Actions\Recipes\CreateRecipe;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PublicApi\RecipeIndexRequest;
+use App\Http\Requests\Recipes\StoreRecipeRequest;
 use App\Http\Resources\RecipeResource;
 use App\Models\Recipe;
 use App\Support\ApiPagination;
@@ -14,6 +16,17 @@ use Illuminate\Http\Request;
 
 class RecipeController extends Controller
 {
+    public function store(StoreRecipeRequest $request, CreateRecipe $createRecipe): JsonResponse
+    {
+        $recipe = $createRecipe->handle(
+            $request->user(),
+            $request->validated(),
+            $request->file('image'),
+        );
+
+        return ApiResponse::success((new RecipeResource($recipe))->resolve($request), status: 201);
+    }
+
     public function index(RecipeIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();

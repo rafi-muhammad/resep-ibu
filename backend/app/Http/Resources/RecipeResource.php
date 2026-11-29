@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class RecipeResource extends JsonResource
 {
@@ -20,7 +21,7 @@ class RecipeResource extends JsonResource
             'story' => $this->story ?? '',
             'categoryId' => (string) $this->category_id,
             'authorId' => (string) $this->author_id,
-            'image' => $this->image_path ?? "/media/recipes/{$this->slug}.webp",
+            'image' => $this->imagePath(),
             'prepMinutes' => (int) $this->prep_minutes,
             'cookMinutes' => (int) $this->cook_minutes,
             'servings' => (int) $this->servings,
@@ -41,5 +42,16 @@ class RecipeResource extends JsonResource
             'popularity' => (int) $this->popularity,
             'publishedAt' => ($this->published_at ?? $this->created_at)->toIso8601String(),
         ];
+    }
+
+    private function imagePath(): string
+    {
+        if ($this->image_path === null) {
+            return "/media/recipes/{$this->slug}.webp";
+        }
+
+        return str_starts_with($this->image_path, '/')
+            ? $this->image_path
+            : Storage::disk('public')->url($this->image_path);
     }
 }
