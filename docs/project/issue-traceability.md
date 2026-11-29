@@ -198,3 +198,20 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 2. Jangan mengubah nomor issue; tautkan issue baru bila scope berubah.
 3. Jika dependensi berubah, perbarui issue terkait dan tabel ini.
 4. Status di sini harus sama dengan status di GitHub.
+
+## 8. Status pengembangan backend
+
+Peta dan jumlah 24 issue pada bagian sebelumnya tetap mencakup lingkup frontend. Pengembangan backend Laravel + MySQL dilacak terpisah melalui issue #25–#32.
+
+| Issue | Lingkup | Status | Commit utama |
+| ----- | ------- | ------ | ------------ |
+| [#25](https://github.com/rafi-muhammad/resep-ibu/issues/25) | Keputusan kontrak dan semantik API | **CLOSED** | `dc332ba`, `ff5e9d1` |
+| [#26](https://github.com/rafi-muhammad/resep-ibu/issues/26) | Fondasi Laravel, schema, dan MySQL | **CLOSED** | `14f32c8` |
+| [#27](https://github.com/rafi-muhammad/resep-ibu/issues/27) | Sanctum auth, profil, dan password | **CLOSED** | `f83dcc5` |
+| [#28](https://github.com/rafi-muhammad/resep-ibu/issues/28) | API katalog publik dan kontak | **CLOSED** | `424d6b3` |
+| [#29](https://github.com/rafi-muhammad/resep-ibu/issues/29) | Resep milik pengguna, simpanan, dan upload | **CLOSED** | `8fddc55` |
+| [#30](https://github.com/rafi-muhammad/resep-ibu/issues/30) | API pengelolaan admin | **CLOSED** | `9c90b17` |
+| [#31](https://github.com/rafi-muhammad/resep-ibu/issues/31) | Runbook dan verifikasi MySQL mandiri | **CLOSED** | `83aeabd`, `1f87e3c`, `66c7015` |
+| [#32](https://github.com/rafi-muhammad/resep-ibu/issues/32) | Tracker delivery backend | **CLOSED** | — |
+
+Verifikasi MySQL 8.0 terakhir: [GitHub Actions run 46260447867](https://github.com/rafi-muhammad/resep-ibu/actions/runs/46260447867) berhasil menjalankan migration + seeder, 39 test (319 assertions), dan Pint. Integrasi frontend tetap belum dilakukan.
