@@ -351,7 +351,7 @@ Frontend tetap menggunakan mock sampai pekerjaan integrasi disetujui dan dibuatk
 ## 10. Status dan langkah berikutnya
 
 - **Plan:** disetujui pemilik pada 29 November 2026; keputusan semantik issue #25 dicatat dalam dokumen dan issue tracker.
-- **Issues backend:** #25–#32 dibuat. #27 sudah diimplementasikan dan dipush pada `backend/laravel-mysql`; #25 dapat ditutup setelah keputusan ini direkam pada issue. #26 dan #27 tetap terbuka sampai verifikasi MySQL native. #28–#31 menunggu pengerjaan; #32 melacak keseluruhan.
+- **Issues backend:** #25–#32 dibuat; #25 ditutup setelah seluruh keputusan dan penundaan integrasi direkam. #27 sudah diimplementasikan dan dipush pada `backend/laravel-mysql`; #26 dan #27 tetap terbuka sampai verifikasi MySQL native. #28–#31 menunggu pengerjaan; #32 melacak keseluruhan.
 - **Issues frontend:** hanya dibaca; tidak diubah, dikomentari, dilabel, dipindah milestone, atau ditutup.
 - **Kode/backend:** berada di `backend/`; integrasi adapter, komponen, tipe, konfigurasi, dan environment frontend tidak dilakukan.
 - **Commit/push:** hanya perubahan backend yang dipilih eksplisit dikirim pada branch `backend/laravel-mysql`. Sebelum tiap push, periksa seluruh commit keluar agar perubahan frontend atau pekerjaan lain tidak ikut terpublikasi.
