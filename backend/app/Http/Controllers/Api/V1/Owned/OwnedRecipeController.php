@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Owned;
 
+use App\Actions\Recipes\DeleteRecipe;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PublicApi\PublicPaginationRequest;
 use App\Http\Resources\RecipeResource;
@@ -10,8 +11,6 @@ use App\Support\ApiPagination;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use RuntimeException;
 
 class OwnedRecipeController extends Controller
 {
@@ -35,23 +34,13 @@ class OwnedRecipeController extends Controller
         );
     }
 
-    public function destroy(Request $request, string $recipe): JsonResponse
+    public function destroy(Request $request, string $recipe, DeleteRecipe $deleteRecipe): JsonResponse
     {
         $ownedRecipe = Recipe::query()
             ->whereBelongsTo($request->user(), 'author')
             ->whereKey($recipe)
             ->firstOrFail();
-        $imagePath = $ownedRecipe->image_path;
-
-        $ownedRecipe->delete();
-
-        if (is_string($imagePath) && dirname($imagePath) === 'recipes') {
-            $disk = Storage::disk('public');
-
-            if ($disk->exists($imagePath) && ! $disk->delete($imagePath)) {
-                report(new RuntimeException('Gambar resep tidak dapat dihapus setelah resep dihapus.'));
-            }
-        }
+        $deleteRecipe->handle($ownedRecipe);
 
         return ApiResponse::success(null);
     }
