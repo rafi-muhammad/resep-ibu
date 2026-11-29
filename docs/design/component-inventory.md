@@ -114,21 +114,30 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `ImagePreview`       | Pratinjau foto lokal, validasi JPG/PNG maksimal 5 MB, tanpa unggah            | M3-03 |
 | `validateRecipe`     | Aturan judul, ringkasan, cerita, waktu, porsi, minimal 3 bahan, dan 2 langkah | M3-03 |
 
-## 6. Admin (`src/features/admin/components`)
+## 6. Admin (`src/features/admin`)
 
-| Komponen             | Tujuan               | Issue |
-| -------------------- | -------------------- | ----- |
-| `StatCard`           | Angka ringkasan      | M4-01 |
-| `DataTable`          | Tabel responsif      | M4-01 |
-| `TableToolbar`       | Search + filter      | M4-01 |
-| `StatusToggle`       | Aktif/non-aktif      | M4-02 |
-| `RowActions`         | Lihat/ubah/hapus     | M4-01 |
-| `UserDetailDrawer`   | Detail pengguna      | M4-01 |
-| `CategoryFormDialog` | Tambah/edit kategori | M4-02 |
-| `MessageList`        | Daftar pesan         | M4-03 |
-| `MessageDetail`      | Isi pesan            | M4-03 |
-| `AboutForm`          | Edit konten tentang  | M4-03 |
-| `TeamEditor`         | CRUD anggota tim     | M4-03 |
+### Komponen
+
+| Komponen             | Tujuan                                                         | Issue |
+| -------------------- | -------------------------------------------------------------- | ----- |
+| `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store          | M4-01 |
+| `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil      | M4-01 |
+| `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                     | M4-01 |
+| `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit | M4-01 |
+| `StatusToggle`       | Aktif/non-aktif                                                | M4-02 |
+| `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)        | M4-01 |
+| `CategoryFormDialog` | Tambah/edit kategori                                           | M4-02 |
+| `MessageList`        | Daftar pesan                                                   | M4-03 |
+| `MessageDetail`      | Isi pesan                                                      | M4-03 |
+| `AboutForm`          | Edit konten tentang                                            | M4-03 |
+| `TeamEditor`         | CRUD anggota tim                                               | M4-03 |
+
+### Halaman
+
+| Modul                | Tujuan                                                                        | Issue |
+| -------------------- | ----------------------------------------------------------------------------- | ----- |
+| `AdminDashboardPage` | Empat statistik, lima pesan terbaru, lima resep terbaru, dan aktivitas simpan | M4-01 |
+| `AdminUsersPage`     | Cari/filter pengguna, ubah status dengan konfirmasi, dan dialog detail aman   | M4-01 |
 
 ## 7. Umpan balik dan status
 

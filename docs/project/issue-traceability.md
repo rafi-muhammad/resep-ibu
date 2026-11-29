@@ -7,7 +7,7 @@
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
 | Jumlah issue    | 24                                         |
 | Milestone       | M0–M5                                      |
-| Status          | M0–M3 selesai; M4 berjalan                 |
+| Status          | M0–M3 selesai; M4 berjalan (1/3)           |
 
 ## 1. Peta issue
 
@@ -31,7 +31,7 @@
 | M3-02 | [#16](https://github.com/rafi-muhammad/resep-ibu/issues/16) | Profil dan ubah password                          | M3        | #15            | **CLOSED** |
 | M3-03 | [#17](https://github.com/rafi-muhammad/resep-ibu/issues/17) | Form berbagi resep                                | M3        | #4, #15        | **CLOSED** |
 | M3-04 | [#18](https://github.com/rafi-muhammad/resep-ibu/issues/18) | Resep saya dan resep disimpan                     | M3        | #12, #15       | **CLOSED** |
-| M4-01 | [#19](https://github.com/rafi-muhammad/resep-ibu/issues/19) | Admin shell, dashboard, pengguna                  | M4        | #6, #15        | OPEN       |
+| M4-01 | [#19](https://github.com/rafi-muhammad/resep-ibu/issues/19) | Admin shell, dashboard, pengguna                  | M4        | #6, #15        | **CLOSED** |
 | M4-02 | [#20](https://github.com/rafi-muhammad/resep-ibu/issues/20) | Admin resep dan kategori                          | M4        | #10, #19       | OPEN       |
 | M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | OPEN       |
 | M5-01 | [#22](https://github.com/rafi-muhammad/resep-ibu/issues/22) | Automated tests dan CI                            | M5        | #10–#21        | OPEN       |
@@ -75,14 +75,14 @@
 
 ## 3. Milestone
 
-| Milestone                   | Nomor | Jumlah issue | Status        |
-| --------------------------- | ----- | ------------ | ------------- |
-| M0 — Baseline               | 1     | 1            | Selesai       |
-| M1 — Foundation             | 2     | 8            | Selesai (8/8) |
-| M2 — Public Experience      | 3     | 5            | Selesai (5/5) |
-| M3 — Account & Contribution | 4     | 4            | Selesai (4/4) |
-| M4 — Admin                  | 5     | 3            | Belum dimulai |
-| M5 — QA & Handoff           | 6     | 3            | Belum dimulai |
+| Milestone                   | Nomor | Jumlah issue | Status         |
+| --------------------------- | ----- | ------------ | -------------- |
+| M0 — Baseline               | 1     | 1            | Selesai        |
+| M1 — Foundation             | 2     | 8            | Selesai (8/8)  |
+| M2 — Public Experience      | 3     | 5            | Selesai (5/5)  |
+| M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
+| M4 — Admin                  | 5     | 3            | Berjalan (1/3) |
+| M5 — QA & Handoff           | 6     | 3            | Belum dimulai  |
 
 ## 4. Label
 
@@ -105,28 +105,29 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 
 ## 5. Riwayat commit
 
-| Commit                 | Isi                                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `4eb2c46`              | Baseline: arsip legacy, 9 dokumen perencanaan, README, AGENTS, .gitignore                                                              |
-| Commit dokumentasi ini | Traceability 24 issue dan verifikasi                                                                                                   |
-| `e83eac3`              | M1-01: scaffold Vite React TS, Tailwind, Vitest, oxlint, Prettier (#2)                                                                 |
-| `f189d04`              | M1-02: design tokens, Nunito, base styles (#3)                                                                                         |
-| `cafeb00`              | M1-03: 14 form dan feedback primitives + 29 test (#4)                                                                                  |
-| `af38372`              | M1-04: display, dialog, dan navigation primitives + test (#5)                                                                          |
-| `80ab3b1`              | M1-04: perbaikan grup font-size kustom di `cn()` (#5)                                                                                  |
-| `d4e18be`              | M1-05: router, layout publik, auth, akun, admin shell, error boundary + 10 test (#6)                                                   |
-| `1ccf83e`              | M1-06: domain types, 7 repository, adapter mock localStorage, fixtures + 40 test (#7)                                                  |
-| `aa6cf34`              | M1-07: auth provider, sesi demo, guard profil/admin, returnTo aman + 24 test auth dan 3 test router (#8)                               |
-| `76ae52d`              | M1-08: pipeline WebP, 38 aset media, mapping dan alt, 4 test aset (#9)                                                                 |
-| `0d857c2`              | M2-01: /resep dengan RecipeCard, pencarian debounce, filter, sort, pagination, /resep/populer, error state + 17 test (#10)             |
-| `762416e`              | M2-02: beranda foto-led, hero pencarian, statistik dari data, 5 populer, 7 kategori, 6 terbaru, CTA berbagi + 5 test (#11)             |
-| `3094f23`              | M2-03: detail resep dengan bahan terkelompok, langkah bernomor, simpan, salin tautan, resep terkait, 404 + 6 test (#12)                |
-| `0022405`              | M2-04: indeks 7 kategori, detail kategori dengan hitungan, grid 12 per halaman, 404, empty state + 6 test (#13)                        |
-| `80cebb1`              | M2-05: Tentang dengan cerita, nilai, tim placeholder; Kontak dengan validasi inline, sukses demo, pesan ke repository + 14 test (#14)  |
-| `abb065b`              | M3-01: form masuk dan daftar, akun demo, toggle kata sandi, returnTo aman, redirect sesi + 19 test (#15)                               |
-| `612a076`              | M3-02: profil dengan nama/email/bio/avatar preset, ubah kata sandi, email unik, toast + 20 test (#16)                                  |
-| `4c1f2b7`              | M3-03: /bagikan dengan informasi dasar, detail, repeater bahan/langkah, pratinjau foto, resep aktif, daftar resep saya + 13 test (#17) |
-| `659008f`              | M3-04: /profil/resep dengan badge status dan hapus berkonfirmasi, /profil/disimpan dengan lepas simpan + 5 test (#18)                  |
+| Commit                 | Isi                                                                                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `4eb2c46`              | Baseline: arsip legacy, 9 dokumen perencanaan, README, AGENTS, .gitignore                                                               |
+| Commit dokumentasi ini | Traceability 24 issue dan verifikasi                                                                                                    |
+| `e83eac3`              | M1-01: scaffold Vite React TS, Tailwind, Vitest, oxlint, Prettier (#2)                                                                  |
+| `f189d04`              | M1-02: design tokens, Nunito, base styles (#3)                                                                                          |
+| `cafeb00`              | M1-03: 14 form dan feedback primitives + 29 test (#4)                                                                                   |
+| `af38372`              | M1-04: display, dialog, dan navigation primitives + test (#5)                                                                           |
+| `80ab3b1`              | M1-04: perbaikan grup font-size kustom di `cn()` (#5)                                                                                   |
+| `d4e18be`              | M1-05: router, layout publik, auth, akun, admin shell, error boundary + 10 test (#6)                                                    |
+| `1ccf83e`              | M1-06: domain types, 7 repository, adapter mock localStorage, fixtures + 40 test (#7)                                                   |
+| `aa6cf34`              | M1-07: auth provider, sesi demo, guard profil/admin, returnTo aman + 24 test auth dan 3 test router (#8)                                |
+| `76ae52d`              | M1-08: pipeline WebP, 38 aset media, mapping dan alt, 4 test aset (#9)                                                                  |
+| `0d857c2`              | M2-01: /resep dengan RecipeCard, pencarian debounce, filter, sort, pagination, /resep/populer, error state + 17 test (#10)              |
+| `762416e`              | M2-02: beranda foto-led, hero pencarian, statistik dari data, 5 populer, 7 kategori, 6 terbaru, CTA berbagi + 5 test (#11)              |
+| `3094f23`              | M2-03: detail resep dengan bahan terkelompok, langkah bernomor, simpan, salin tautan, resep terkait, 404 + 6 test (#12)                 |
+| `0022405`              | M2-04: indeks 7 kategori, detail kategori dengan hitungan, grid 12 per halaman, 404, empty state + 6 test (#13)                         |
+| `80cebb1`              | M2-05: Tentang dengan cerita, nilai, tim placeholder; Kontak dengan validasi inline, sukses demo, pesan ke repository + 14 test (#14)   |
+| `abb065b`              | M3-01: form masuk dan daftar, akun demo, toggle kata sandi, returnTo aman, redirect sesi + 19 test (#15)                                |
+| `612a076`              | M3-02: profil dengan nama/email/bio/avatar preset, ubah kata sandi, email unik, toast + 20 test (#16)                                   |
+| `4c1f2b7`              | M3-03: /bagikan dengan informasi dasar, detail, repeater bahan/langkah, pratinjau foto, resep aktif, daftar resep saya + 13 test (#17)  |
+| `659008f`              | M3-04: /profil/resep dengan badge status dan hapus berkonfirmasi, /profil/disimpan dengan lepas simpan + 5 test (#18)                   |
+| `fe6281a`              | M4-01: /admin dengan empat statistik, pesan/resep terbaru, /admin/pengguna dengan cari, filter, detail aman, ubah status + 6 test (#19) |
 
 ## 6. Verifikasi
 
@@ -156,7 +157,8 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #16                                | CLOSED, alasan completed                                                            |
 | Issue #17                                | CLOSED, alasan completed                                                            |
 | Issue #18                                | CLOSED, alasan completed                                                            |
-| Commit implementasi terakhir             | `659008f`                                                                           |
+| Issue #19                                | CLOSED, alasan completed                                                            |
+| Commit implementasi terakhir             | `fe6281a`                                                                           |
 | Test data layer (#7)                     | 40 passed                                                                           |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                           |
 | Test aset (#9)                           | 4 passed                                                                            |
@@ -169,7 +171,8 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Test akun (#16)                          | 20 passed (10 validasi profil/kata sandi, 10 integrasi profil dan keamanan)         |
 | Test kontribusi (#17)                    | 13 passed (8 validasi resep, 5 integrasi bagikan, resep saya, dan pratinjau)        |
 | Test resep saya dan tersimpan (#18)      | 5 passed (empty state, hapus berkonfirmasi, batal, lepas simpan, sinkronisasi)      |
-| Total test                               | 252 passed (30 file)                                                                |
+| Test admin (#19)                         | 6 passed (dashboard, guard, cari/filter, ubah status, akun sendiri, detail aman)    |
+| Total test                               | 258 passed (31 file)                                                                |
 | Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal               |
 | Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
@@ -179,12 +182,13 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Responsif profil dan keamanan (#16)      | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif bagikan dan resep saya (#17)   | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif resep saya dan tersimpan (#18) | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
+| Responsif admin (#19)                    | Dasbor dan pengguna 390/768/1024/1440 px tanpa overflow (tabel menjadi kartu)       |
 | Aset media (#9)                          | 38 berkas, 2,5 MB (legacy 40 MB)                                                    |
 | Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB                                     |
 | Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                     |
 | Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                    |
 | Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                             |
-| File terlacak                            | 384                                                                                 |
+| File terlacak                            | 392                                                                                 |
 | File terlarang di Git                    | 0                                                                                   |
 | Fingerprint legacy                       | `e054d179...977212` (identik)                                                       |
 
