@@ -4,7 +4,7 @@ Laravel API backend using MySQL. This application runs independently; the React 
 
 ## Requirements
 
-- PHP 8.3 or newer with `pdo_mysql`
+- PHP 8.4.1 or newer with `pdo_mysql`
 - Composer
 - MySQL 8.0 or a compatible MySQL server
 
