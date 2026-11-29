@@ -113,7 +113,7 @@ describe('Router', () => {
     seedSession('user-admin')
     renderRoute('/admin')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Dasbor admin' })).toBeVisible()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dasbor' })).toBeVisible()
     expect(screen.getByRole('navigation', { name: 'Navigasi admin' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Lihat situs' })).toHaveAttribute('href', '/')
   })
@@ -146,7 +146,7 @@ describe('Router', () => {
         name: 'Resep rumahan, dari dapur kami ke dapur kamu',
       }),
     ).toBeVisible()
-    expect(screen.queryByRole('heading', { name: 'Dasbor admin' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Dasbor' })).toBeNull()
   })
 
   it('menampilkan sesi aktif di header dan logout kembali ke halaman masuk', async () => {
