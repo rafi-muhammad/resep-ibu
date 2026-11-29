@@ -56,6 +56,10 @@ jobs:
         run: |
           cp .env.example .env
           php artisan key:generate --force
+      - name: Verify migrations and development seeder
+        run: php artisan migrate:fresh --seed
+      - name: Reset schema for isolated tests
+        run: php artisan migrate:fresh
       - name: Run backend tests against MySQL
         run: php artisan test
       - name: Check PHP formatting

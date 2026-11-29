@@ -112,6 +112,8 @@ php artisan migrate --seed
 php artisan serve --host 127.0.0.1 --port 8000
 ```
 
+For a disposable local database only, `php artisan migrate:fresh --seed` rebuilds all tables and seeds the local test account. It drops existing tables; never run it against shared or production data.
+
 The seeder creates a local test account using the factory's default password (`password`). This is for disposable local development only; never seed it into a shared or production database. To exercise admin routes locally, register a local account first, then promote only that local account with Tinker:
 
 ```powershell
