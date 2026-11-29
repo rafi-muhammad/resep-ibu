@@ -113,6 +113,7 @@ backend/
 - Laravel Sanctum memakai cookie session SPA + CSRF. Cookie/session lebih aman daripada token di `localStorage`; konfigurasi domain/CORS disiapkan backend tetapi integrasi browser belum dilakukan.
 - Role pendaftaran selalu `user`; field role/status dari request publik diabaikan. Hash password Laravel; jangan serialisasi password/hash.
 - Login/register/contact diberi rate limit. Akun nonaktif ditolak saat login dan akses berikutnya; sesi invalid perlu ditangani saat status berubah.
+- **Default teknis backend:** endpoint kontak dibatasi 5 request per menit per IP melalui cache rate limiter yang berumur pendek. Ini mitigasi abuse awal, bukan batas bisnis yang sudah ditetapkan pemilik; sesuaikan jika pemantauan operasional menunjukkan kebutuhan berbeda. IP tidak disimpan pada record kontak.
 
 ## 5. Rancangan MySQL
 
@@ -205,7 +206,7 @@ Resource tunggal: `{"data": {}, "meta": {}}`. Error: `{"message":"Data tidak val
 | `GET /categories`, `GET /categories/{slug}` | Kategori aktif; `recipeCount` dihitung dari resep aktif | Publik; kategori nonaktif 404 |
 | `GET /authors/{id}` | DTO author publik minimal | Publik; tidak memuat email/role/status privat |
 | `GET /content/about`, `GET /content/team` | AboutContent; anggota tim aktif berurutan | Publik |
-| `POST /contact` | `{name,email,subject,message}` → ContactMessage dengan `read:false` | Publik + rate limit |
+| `POST /contact` | `{name,email,subject,message}` → ContactMessage dengan `read:false`; batas awal 5 request/menit/IP | Publik + rate limit |
 | `POST /auth/register` | `{name,email,password}` → User + sesi; role selalu `user` | Publik |
 | `POST /auth/login` | `{email,password}` → User + cookie sesi | Publik; user aktif saja |
 | `GET /auth/me`, `POST /auth/logout` | User sesi / mengakhiri sesi | Login |
@@ -323,9 +324,9 @@ Backend boleh berjalan paralel dengan frontend. Dependencies backend tidak mengh
 ### Pengujian backend mandiri
 
 - Feature tests terhadap MySQL untuk migration, foreign key, unique index, JSON, collation dan query.
-- **Status verifikasi saat ini:** suite backend lulus pada MariaDB 10.11.16 melalui driver PDO `mysql`; ini bukan pengganti acceptance test pada MySQL native. #26 dan #27 tetap terbuka sampai tes MySQL dijalankan.
+- **Status verifikasi saat ini:** suite yang tersedia lulus pada MariaDB 10.11.16 melalui driver PDO `mysql`; ini bukan pengganti acceptance test pada MySQL native. #26–#28 tetap terbuka sampai tes MySQL dijalankan.
 - Publikasi: hanya active; slug draf/nonaktif tidak terlihat; kategori count hanya active.
-- Pencarian, filter, sort stabil, pagination dan metadata; ukur query katalog dan pastikan eager loading relasi.
+- Pencarian title-only, filter kategori, sort stabil, pagination dan metadata; author DTO aman; konten About/Team dan validasi/rate limit kontak. Ukur query katalog dan pastikan eager loading relasi.
 - Auth: register tidak dapat menaikkan role/status; email unik; login aktif/nonaktif; logout; sesi akun yang dinonaktifkan; password lama salah.
 - Otorisasi: user A tetap dapat membaca resep publik aktif milik user B; user A tidak dapat menghapus resep B atau membaca daftar simpanan B; daftar simpan hanya berasal dari sesi; admin-only endpoints menolak user biasa.
 - CRUD kategori: slug/name conflict, delete category terpakai ditolak meskipun resep draf/nonaktif.

@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RecipeResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'excerpt' => $this->excerpt,
+            'story' => $this->story ?? '',
+            'categoryId' => (string) $this->category_id,
+            'authorId' => (string) $this->author_id,
+            'image' => $this->image_path ?? "/media/recipes/{$this->slug}.webp",
+            'prepMinutes' => (int) $this->prep_minutes,
+            'cookMinutes' => (int) $this->cook_minutes,
+            'servings' => (int) $this->servings,
+            'difficulty' => $this->difficulty,
+            'ingredients' => $this->ingredientGroups->map(function ($group): array {
+                $items = [
+                    'items' => $group->ingredients->pluck('item')->all(),
+                ];
+
+                if ($group->title !== null) {
+                    $items = ['title' => $group->title] + $items;
+                }
+
+                return $items;
+            })->all(),
+            'steps' => $this->steps->pluck('body')->all(),
+            'status' => $this->status,
+            'popularity' => (int) $this->popularity,
+            'publishedAt' => ($this->published_at ?? $this->created_at)->toIso8601String(),
+        ];
+    }
+}

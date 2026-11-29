@@ -1,12 +1,26 @@
 <?php
 
 use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Catalog\AuthorController;
+use App\Http\Controllers\Api\V1\Catalog\CategoryController;
+use App\Http\Controllers\Api\V1\Catalog\RecipeController;
+use App\Http\Controllers\Api\V1\Contact\ContactController;
+use App\Http\Controllers\Api\V1\Content\AboutController;
+use App\Http\Controllers\Api\V1\Content\TeamController;
 use App\Http\Controllers\Api\V1\Profile\ProfileController;
 use App\Http\Middleware\EnsureActiveAccount;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth/register', [AuthController::class, 'register']);
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::get('/recipes', [RecipeController::class, 'index']);
+Route::get('/recipes/{slug}', [RecipeController::class, 'show']);
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/categories/{slug}', [CategoryController::class, 'show']);
+Route::get('/authors/{id}', [AuthorController::class, 'show'])->whereNumber('id');
+Route::get('/content/about', [AboutController::class, 'show']);
+Route::get('/content/team', [TeamController::class, 'index']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact');
 
 Route::middleware(['auth:sanctum', EnsureActiveAccount::class])->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
