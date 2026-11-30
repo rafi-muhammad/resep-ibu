@@ -154,7 +154,17 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `ProtectedRoute`     | Guard login/role        | M1-06 |
 | `DemoBadge`          | Penanda data demo       | M1-05 |
 
-## 8. Aturan implementasi
+## 8. Pengujian dan CI
+
+| Berkas                              | Tujuan                                                                                     | Issue |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ | ----- |
+| `src/test/setup.ts`                 | Setup RTL, `jest-dom`, dan cleanup antar test                                              | M1-01 |
+| `src/**/__tests__/*.test.ts(x)`     | 33 berkas unit, component, dan integration test Vitest (273 test)                          | M5-01 |
+| `playwright.config.ts`              | E2E Chromium dengan dev server port 4173, `retries: 0`, dan trace saat gagal               | M5-01 |
+| `e2e/critical-flows.spec.ts`        | Enam alur kritis: cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak | M5-01 |
+| `.github/workflows/frontend-ci.yml` | Quality gate push/PR: typecheck, lint, format, test, build, lalu E2E Chromium              | M5-01 |
+
+## 9. Aturan implementasi
 
 1. Jangan membuat komponen baru bila varian props cukup.
 2. Semua teks UI berbahasa Indonesia, tetapi nama props dan tipe berbahasa Inggris.
