@@ -162,6 +162,10 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `src/**/__tests__/*.test.ts(x)`     | 33 berkas unit, component, dan integration test Vitest (273 test)                          | M5-01 |
 | `playwright.config.ts`              | E2E Chromium dengan dev server port 4173, `retries: 0`, dan trace saat gagal               | M5-01 |
 | `e2e/critical-flows.spec.ts`        | Enam alur kritis: cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak | M5-01 |
+| `e2e/accessibility.spec.ts`         | Audit axe WCAG 2.1 A/AA pada beranda, daftar, detail, login, dan admin                     | M5-02 |
+| `e2e/keyboard.spec.ts`              | Skip link, pencarian, login, focus trap dialog, Escape, dan reduced motion                 | M5-02 |
+| `e2e/responsive.spec.ts`            | 19 halaman pada 390/768/1024/1440 px, cek overflow dan screenshot empat lebar              | M5-02 |
+| `e2e/support.ts`                    | Akun demo dan helper login bersama untuk seluruh spec E2E                                  | M5-01 |
 | `.github/workflows/frontend-ci.yml` | Quality gate push/PR: typecheck, lint, format, test, build, lalu E2E Chromium              | M5-01 |
 
 ## 9. Aturan implementasi

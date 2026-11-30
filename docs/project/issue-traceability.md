@@ -7,7 +7,7 @@
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
 | Jumlah issue    | 24                                         |
 | Milestone       | M0–M5                                      |
-| Status          | M0–M4 selesai; M5 1/3 selesai              |
+| Status          | M0–M4 selesai; M5 2/3 selesai              |
 
 ## 1. Peta issue
 
@@ -35,7 +35,7 @@
 | M4-02 | [#20](https://github.com/rafi-muhammad/resep-ibu/issues/20) | Admin resep dan kategori                          | M4        | #10, #19       | **CLOSED** |
 | M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | **CLOSED** |
 | M5-01 | [#22](https://github.com/rafi-muhammad/resep-ibu/issues/22) | Automated tests dan CI                            | M5        | #10–#21        | **CLOSED** |
-| M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | OPEN       |
+| M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | **CLOSED** |
 | M5-03 | [#24](https://github.com/rafi-muhammad/resep-ibu/issues/24) | Visual QA, docs sync, traceability                | M5        | #22, #23       | OPEN       |
 
 ## 2. Requirement → issue
@@ -82,7 +82,7 @@
 | M2 — Public Experience      | 3     | 5            | Selesai (5/5)  |
 | M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
 | M4 — Admin                  | 5     | 3            | Selesai (3/3)  |
-| M5 — QA & Handoff           | 6     | 3            | Berjalan (1/3) |
+| M5 — QA & Handoff           | 6     | 3            | Berjalan (2/3) |
 
 ## 4. Label
 
@@ -131,6 +131,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `7f1e6bf`              | M4-02: /admin/resep dengan filter, ubah status berkonfirmasi, hapus; /admin/kategori CRUD, slug unik, aturan hapus + 8 test (#20)       |
 | `4abe98a`              | M4-03: /admin/pesan inbox master-detail dengan status baca dan hapus; /admin/tentang editor konten dan tim + 7 test (#21)               |
 | `16d8142`              | M5-01: Playwright 6 alur kritis, stabilisasi Vitest, GitHub Actions quality gate dan E2E Chromium (#22)                                 |
+| `23a296f`              | M5-02: audit axe 5 halaman, uji keyboard, responsif 19 halaman × 4 lebar, perbaikan kontras dan fokus awal (#23)                        |
 
 ## 6. Verifikasi
 
@@ -164,7 +165,8 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #20                                | CLOSED, alasan completed                                                                                     |
 | Issue #21                                | CLOSED, alasan completed                                                                                     |
 | Issue #22                                | CLOSED, alasan completed                                                                                     |
-| Commit implementasi terakhir             | `16d8142`                                                                                                    |
+| Issue #23                                | CLOSED, alasan completed                                                                                     |
+| Commit implementasi terakhir             | `23a296f`                                                                                                    |
 | Test data layer (#7)                     | 40 passed                                                                                                    |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                                                    |
 | Test aset (#9)                           | 4 passed                                                                                                     |
@@ -181,8 +183,11 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Test admin resep dan kategori (#20)      | 8 passed (filter, ubah status, hapus, CRUD kategori, slug unik, aturan hapus)                                |
 | Test admin pesan dan konten (#21)        | 7 passed (inbox dari kontak, status baca persisten, filter, hapus, validasi, sinkronisasi tentang, CRUD tim) |
 | Test E2E alur kritis (#22)               | 6 passed (cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak) dalam 23,4 detik         |
+| Audit axe (#23)                          | 5 halaman (beranda, daftar, detail, login, admin) tanpa pelanggaran critical/serious; tag WCAG 2.1 A/AA      |
+| Navigasi keyboard (#23)                  | 5 passed (skip link, cari-detail, login Enter, focus trap dialog + Escape, reduced motion)                   |
+| Responsif (#23)                          | 19 halaman × 390/768/1024/1440 px tanpa overflow horizontal; 76 screenshot di `test-results/responsive`      |
 | Quality gate CI (#22)                    | `.github/workflows/frontend-ci.yml` pada push/PR: typecheck, lint, format, test, build, lalu E2E Chromium    |
-| Total test                               | 273 Vitest (33 file) + 6 E2E Playwright; `maxWorkers: 4`, `testTimeout: 30_000`, `retry: 0`                  |
+| Total test                               | 273 Vitest (33 file) + 28 E2E Playwright; `maxWorkers: 4`, `testTimeout: 30_000`, `retry: 0`                 |
 | Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal                                        |
 | Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
 | Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
@@ -200,7 +205,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                                              |
 | Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                                             |
 | Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                                                      |
-| File terlacak                            | 475                                                                                                          |
+| File terlacak                            | 479                                                                                                          |
 | File terlarang di Git                    | 0                                                                                                            |
 | Fingerprint legacy                       | `e054d179...977212` (identik)                                                                                |
 
