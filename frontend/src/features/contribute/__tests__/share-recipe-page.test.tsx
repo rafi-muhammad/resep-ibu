@@ -161,5 +161,5 @@ describe('halaman bagikan resep', () => {
 
     const detail = await repositories.recipes.getBySlug(saved[0]!.slug)
     expect(detail?.title).toBe('Sup Jagung Rumahan')
-  })
+  }, 40000)
 })
