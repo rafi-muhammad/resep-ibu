@@ -22,7 +22,7 @@ export function AuthLayout() {
         </Link>
 
         <div className="flex max-w-md flex-col gap-4">
-          <p className="eyebrow text-accent">Masak dengan tenang</p>
+          <p className="eyebrow text-ink-inverse">Masak dengan tenang</p>
           <p className="text-h1 text-ink-inverse">
             Resep rumahan, tersimpan rapi dalam satu tempat.
           </p>

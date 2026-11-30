@@ -7,11 +7,13 @@ import { useLocation } from 'react-router-dom'
  */
 export function ScrollToTop() {
   const { pathname } = useLocation()
-  const isFirstRender = useRef(true)
+  const previousPath = useRef(pathname)
 
   useEffect(() => {
     const prefersReducedMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    const pathChanged = previousPath.current !== pathname
+    previousPath.current = pathname
 
     window.scrollTo({
       top: 0,
@@ -19,10 +21,8 @@ export function ScrollToTop() {
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     })
 
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
+    // Jangan pindahkan fokus pada render pertama (termasuk double effect StrictMode).
+    if (!pathChanged) return
 
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [pathname])

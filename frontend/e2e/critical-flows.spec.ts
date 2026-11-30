@@ -1,17 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-/** Akun demo dari fixture pengguna Phase 1. */
-const DEMO_PASSWORD = 'resepibu123'
-const READER = { email: 'pembaca1@resepibu.test', password: DEMO_PASSWORD }
-const ADMIN = { email: 'admin@resepibu.test', password: DEMO_PASSWORD }
-
-async function login(page: Page, account: { email: string; password: string }) {
-  await page.goto('/masuk')
-  await page.getByRole('textbox', { name: 'Email', exact: true }).fill(account.email)
-  await page.getByRole('textbox', { name: 'Kata sandi', exact: true }).fill(account.password)
-  await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page).toHaveURL(/\/profil$/)
-}
+import { ADMIN, login, READER } from './support'
 
 test.describe('Alur kritis Phase 1', () => {
   test('pencarian resep membuka detail yang benar', async ({ page }) => {
