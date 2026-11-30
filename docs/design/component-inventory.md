@@ -124,9 +124,9 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil      | M4-01 |
 | `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                     | M4-01 |
 | `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit | M4-01 |
-| `StatusToggle`       | Aktif/non-aktif                                                | M4-02 |
+| `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi           | —     |
 | `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)        | M4-01 |
-| `CategoryFormDialog` | Tambah/edit kategori                                           | M4-02 |
+| `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama          | M4-02 |
 | `MessageList`        | Daftar pesan                                                   | M4-03 |
 | `MessageDetail`      | Isi pesan                                                      | M4-03 |
 | `AboutForm`          | Edit konten tentang                                            | M4-03 |
@@ -134,10 +134,12 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 ### Halaman
 
-| Modul                | Tujuan                                                                        | Issue |
-| -------------------- | ----------------------------------------------------------------------------- | ----- |
-| `AdminDashboardPage` | Empat statistik, lima pesan terbaru, lima resep terbaru, dan aktivitas simpan | M4-01 |
-| `AdminUsersPage`     | Cari/filter pengguna, ubah status dengan konfirmasi, dan dialog detail aman   | M4-01 |
+| Modul                 | Tujuan                                                                        | Issue |
+| --------------------- | ----------------------------------------------------------------------------- | ----- |
+| `AdminDashboardPage`  | Empat statistik, lima pesan terbaru, lima resep terbaru, dan aktivitas simpan | M4-01 |
+| `AdminUsersPage`      | Cari/filter pengguna, ubah status dengan konfirmasi, dan dialog detail aman   | M4-01 |
+| `AdminRecipesPage`    | Cari/filter resep, ubah status berkonfirmasi, hapus, dan tautan ke publik     | M4-02 |
+| `AdminCategoriesPage` | CRUD kategori dengan aturan hapus dan perubahan status berkonfirmasi          | M4-02 |
 
 ## 7. Umpan balik dan status
 

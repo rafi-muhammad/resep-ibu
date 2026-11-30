@@ -7,7 +7,7 @@
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
 | Jumlah issue    | 24                                         |
 | Milestone       | M0–M5                                      |
-| Status          | M0–M3 selesai; M4 berjalan (1/3)           |
+| Status          | M0–M3 selesai; M4 berjalan (2/3)           |
 
 ## 1. Peta issue
 
@@ -32,7 +32,7 @@
 | M3-03 | [#17](https://github.com/rafi-muhammad/resep-ibu/issues/17) | Form berbagi resep                                | M3        | #4, #15        | **CLOSED** |
 | M3-04 | [#18](https://github.com/rafi-muhammad/resep-ibu/issues/18) | Resep saya dan resep disimpan                     | M3        | #12, #15       | **CLOSED** |
 | M4-01 | [#19](https://github.com/rafi-muhammad/resep-ibu/issues/19) | Admin shell, dashboard, pengguna                  | M4        | #6, #15        | **CLOSED** |
-| M4-02 | [#20](https://github.com/rafi-muhammad/resep-ibu/issues/20) | Admin resep dan kategori                          | M4        | #10, #19       | OPEN       |
+| M4-02 | [#20](https://github.com/rafi-muhammad/resep-ibu/issues/20) | Admin resep dan kategori                          | M4        | #10, #19       | **CLOSED** |
 | M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | OPEN       |
 | M5-01 | [#22](https://github.com/rafi-muhammad/resep-ibu/issues/22) | Automated tests dan CI                            | M5        | #10–#21        | OPEN       |
 | M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | OPEN       |
@@ -81,7 +81,7 @@
 | M1 — Foundation             | 2     | 8            | Selesai (8/8)  |
 | M2 — Public Experience      | 3     | 5            | Selesai (5/5)  |
 | M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
-| M4 — Admin                  | 5     | 3            | Berjalan (1/3) |
+| M4 — Admin                  | 5     | 3            | Berjalan (2/3) |
 | M5 — QA & Handoff           | 6     | 3            | Belum dimulai  |
 
 ## 4. Label
@@ -128,6 +128,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `4c1f2b7`              | M3-03: /bagikan dengan informasi dasar, detail, repeater bahan/langkah, pratinjau foto, resep aktif, daftar resep saya + 13 test (#17)  |
 | `659008f`              | M3-04: /profil/resep dengan badge status dan hapus berkonfirmasi, /profil/disimpan dengan lepas simpan + 5 test (#18)                   |
 | `fe6281a`              | M4-01: /admin dengan empat statistik, pesan/resep terbaru, /admin/pengguna dengan cari, filter, detail aman, ubah status + 6 test (#19) |
+| `7f1e6bf`              | M4-02: /admin/resep dengan filter, ubah status berkonfirmasi, hapus; /admin/kategori CRUD, slug unik, aturan hapus + 8 test (#20)       |
 
 ## 6. Verifikasi
 
@@ -158,7 +159,8 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #17                                | CLOSED, alasan completed                                                            |
 | Issue #18                                | CLOSED, alasan completed                                                            |
 | Issue #19                                | CLOSED, alasan completed                                                            |
-| Commit implementasi terakhir             | `fe6281a`                                                                           |
+| Issue #20                                | CLOSED, alasan completed                                                            |
+| Commit implementasi terakhir             | `7f1e6bf`                                                                           |
 | Test data layer (#7)                     | 40 passed                                                                           |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                           |
 | Test aset (#9)                           | 4 passed                                                                            |
@@ -172,7 +174,8 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Test kontribusi (#17)                    | 13 passed (8 validasi resep, 5 integrasi bagikan, resep saya, dan pratinjau)        |
 | Test resep saya dan tersimpan (#18)      | 5 passed (empty state, hapus berkonfirmasi, batal, lepas simpan, sinkronisasi)      |
 | Test admin (#19)                         | 6 passed (dashboard, guard, cari/filter, ubah status, akun sendiri, detail aman)    |
-| Total test                               | 258 passed (31 file)                                                                |
+| Test admin resep dan kategori (#20)      | 8 passed (filter, ubah status, hapus, CRUD kategori, slug unik, aturan hapus)       |
+| Total test                               | 266 passed (32 file)                                                                |
 | Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal               |
 | Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
@@ -183,12 +186,13 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Responsif bagikan dan resep saya (#17)   | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif resep saya dan tersimpan (#18) | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
 | Responsif admin (#19)                    | Dasbor dan pengguna 390/768/1024/1440 px tanpa overflow (tabel menjadi kartu)       |
+| Responsif admin resep dan kategori (#20) | 390/768/1024/1440 px tanpa overflow; kolom sekunder disembunyikan di layar kecil    |
 | Aset media (#9)                          | 38 berkas, 2,5 MB (legacy 40 MB)                                                    |
 | Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB                                     |
 | Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                     |
 | Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                    |
 | Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                             |
-| File terlacak                            | 392                                                                                 |
+| File terlacak                            | 464                                                                                 |
 | File terlarang di Git                    | 0                                                                                   |
 | Fingerprint legacy                       | `e054d179...977212` (identik)                                                       |
 
