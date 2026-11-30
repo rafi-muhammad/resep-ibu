@@ -7,7 +7,7 @@
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
 | Jumlah issue    | 24                                         |
 | Milestone       | M0–M5                                      |
-| Status          | M0–M3 selesai; M4 berjalan (2/3)           |
+| Status          | M0–M4 selesai; M5 berjalan                 |
 
 ## 1. Peta issue
 
@@ -33,7 +33,7 @@
 | M3-04 | [#18](https://github.com/rafi-muhammad/resep-ibu/issues/18) | Resep saya dan resep disimpan                     | M3        | #12, #15       | **CLOSED** |
 | M4-01 | [#19](https://github.com/rafi-muhammad/resep-ibu/issues/19) | Admin shell, dashboard, pengguna                  | M4        | #6, #15        | **CLOSED** |
 | M4-02 | [#20](https://github.com/rafi-muhammad/resep-ibu/issues/20) | Admin resep dan kategori                          | M4        | #10, #19       | **CLOSED** |
-| M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | OPEN       |
+| M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | **CLOSED** |
 | M5-01 | [#22](https://github.com/rafi-muhammad/resep-ibu/issues/22) | Automated tests dan CI                            | M5        | #10–#21        | OPEN       |
 | M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | OPEN       |
 | M5-03 | [#24](https://github.com/rafi-muhammad/resep-ibu/issues/24) | Visual QA, docs sync, traceability                | M5        | #22, #23       | OPEN       |
@@ -75,14 +75,14 @@
 
 ## 3. Milestone
 
-| Milestone                   | Nomor | Jumlah issue | Status         |
-| --------------------------- | ----- | ------------ | -------------- |
-| M0 — Baseline               | 1     | 1            | Selesai        |
-| M1 — Foundation             | 2     | 8            | Selesai (8/8)  |
-| M2 — Public Experience      | 3     | 5            | Selesai (5/5)  |
-| M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
-| M4 — Admin                  | 5     | 3            | Berjalan (2/3) |
-| M5 — QA & Handoff           | 6     | 3            | Belum dimulai  |
+| Milestone                   | Nomor | Jumlah issue | Status        |
+| --------------------------- | ----- | ------------ | ------------- |
+| M0 — Baseline               | 1     | 1            | Selesai       |
+| M1 — Foundation             | 2     | 8            | Selesai (8/8) |
+| M2 — Public Experience      | 3     | 5            | Selesai (5/5) |
+| M3 — Account & Contribution | 4     | 4            | Selesai (4/4) |
+| M4 — Admin                  | 5     | 3            | Selesai (3/3) |
+| M5 — QA & Handoff           | 6     | 3            | Belum dimulai |
 
 ## 4. Label
 
@@ -129,72 +129,76 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `659008f`              | M3-04: /profil/resep dengan badge status dan hapus berkonfirmasi, /profil/disimpan dengan lepas simpan + 5 test (#18)                   |
 | `fe6281a`              | M4-01: /admin dengan empat statistik, pesan/resep terbaru, /admin/pengguna dengan cari, filter, detail aman, ubah status + 6 test (#19) |
 | `7f1e6bf`              | M4-02: /admin/resep dengan filter, ubah status berkonfirmasi, hapus; /admin/kategori CRUD, slug unik, aturan hapus + 8 test (#20)       |
+| `4abe98a`              | M4-03: /admin/pesan inbox master-detail dengan status baca dan hapus; /admin/tentang editor konten dan tim + 7 test (#21)               |
 
 ## 6. Verifikasi
 
-| Pemeriksaan                              | Hasil                                                                               |
-| ---------------------------------------- | ----------------------------------------------------------------------------------- |
-| Jumlah issue                             | 24                                                                                  |
-| Format wajib (7 heading)                 | 24/24 lengkap                                                                       |
-| Placeholder belum terisi                 | 0                                                                                   |
-| Duplikasi judul                          | 0                                                                                   |
-| Distribusi milestone                     | 1 / 8 / 5 / 4 / 3 / 3                                                               |
-| Dependensi tidak valid                   | 0                                                                                   |
-| Issue #1                                 | CLOSED, alasan completed                                                            |
-| Issue #2                                 | CLOSED, alasan completed                                                            |
-| Issue #3                                 | CLOSED, alasan completed                                                            |
-| Issue #4                                 | CLOSED, alasan completed                                                            |
-| Issue #5                                 | CLOSED, alasan completed                                                            |
-| Issue #6                                 | CLOSED, alasan completed                                                            |
-| Issue #7                                 | CLOSED, alasan completed                                                            |
-| Issue #8                                 | CLOSED, alasan completed                                                            |
-| Issue #9                                 | CLOSED, alasan completed                                                            |
-| Issue #10                                | CLOSED, alasan completed                                                            |
-| Issue #11                                | CLOSED, alasan completed                                                            |
-| Issue #12                                | CLOSED, alasan completed                                                            |
-| Issue #13                                | CLOSED, alasan completed                                                            |
-| Issue #14                                | CLOSED, alasan completed                                                            |
-| Issue #15                                | CLOSED, alasan completed                                                            |
-| Issue #16                                | CLOSED, alasan completed                                                            |
-| Issue #17                                | CLOSED, alasan completed                                                            |
-| Issue #18                                | CLOSED, alasan completed                                                            |
-| Issue #19                                | CLOSED, alasan completed                                                            |
-| Issue #20                                | CLOSED, alasan completed                                                            |
-| Commit implementasi terakhir             | `7f1e6bf`                                                                           |
-| Test data layer (#7)                     | 40 passed                                                                           |
-| Test auth dan guard (#8)                 | 24 passed + 3 test router                                                           |
-| Test aset (#9)                           | 4 passed                                                                            |
-| Test daftar resep (#10)                  | 17 passed (2 file: query dan integrasi halaman)                                     |
-| Test beranda (#11)                       | 5 passed (hero, statistik, section, tautan, error lokal)                            |
-| Test detail resep (#12)                  | 6 passed (render lengkap, 404, tamu, simpan, salin, error retry)                    |
-| Test kategori (#13)                      | 6 passed (indeks, hitungan, error retry, detail, koreksi halaman, 404, empty state) |
-| Test konten publik (#14)                 | 14 passed (6 validasi kontak, 8 integrasi tentang dan kontak)                       |
-| Test autentikasi (#15)                   | 19 passed (7 validasi login/registrasi, 12 integrasi masuk dan daftar)              |
-| Test akun (#16)                          | 20 passed (10 validasi profil/kata sandi, 10 integrasi profil dan keamanan)         |
-| Test kontribusi (#17)                    | 13 passed (8 validasi resep, 5 integrasi bagikan, resep saya, dan pratinjau)        |
-| Test resep saya dan tersimpan (#18)      | 5 passed (empty state, hapus berkonfirmasi, batal, lepas simpan, sinkronisasi)      |
-| Test admin (#19)                         | 6 passed (dashboard, guard, cari/filter, ubah status, akun sendiri, detail aman)    |
-| Test admin resep dan kategori (#20)      | 8 passed (filter, ubah status, hapus, CRUD kategori, slug unik, aturan hapus)       |
-| Total test                               | 266 passed (32 file)                                                                |
-| Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal               |
-| Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif kategori (#13)                 | Indeks dan detail 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP) |
-| Responsif tentang dan kontak (#14)       | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif masuk dan daftar (#15)         | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif profil dan keamanan (#16)      | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif bagikan dan resep saya (#17)   | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif resep saya dan tersimpan (#18) | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                   |
-| Responsif admin (#19)                    | Dasbor dan pengguna 390/768/1024/1440 px tanpa overflow (tabel menjadi kartu)       |
-| Responsif admin resep dan kategori (#20) | 390/768/1024/1440 px tanpa overflow; kolom sekunder disembunyikan di layar kecil    |
-| Aset media (#9)                          | 38 berkas, 2,5 MB (legacy 40 MB)                                                    |
-| Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB                                     |
-| Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                     |
-| Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                    |
-| Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                             |
-| File terlacak                            | 464                                                                                 |
-| File terlarang di Git                    | 0                                                                                   |
-| Fingerprint legacy                       | `e054d179...977212` (identik)                                                       |
+| Pemeriksaan                              | Hasil                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Jumlah issue                             | 24                                                                                                           |
+| Format wajib (7 heading)                 | 24/24 lengkap                                                                                                |
+| Placeholder belum terisi                 | 0                                                                                                            |
+| Duplikasi judul                          | 0                                                                                                            |
+| Distribusi milestone                     | 1 / 8 / 5 / 4 / 3 / 3                                                                                        |
+| Dependensi tidak valid                   | 0                                                                                                            |
+| Issue #1                                 | CLOSED, alasan completed                                                                                     |
+| Issue #2                                 | CLOSED, alasan completed                                                                                     |
+| Issue #3                                 | CLOSED, alasan completed                                                                                     |
+| Issue #4                                 | CLOSED, alasan completed                                                                                     |
+| Issue #5                                 | CLOSED, alasan completed                                                                                     |
+| Issue #6                                 | CLOSED, alasan completed                                                                                     |
+| Issue #7                                 | CLOSED, alasan completed                                                                                     |
+| Issue #8                                 | CLOSED, alasan completed                                                                                     |
+| Issue #9                                 | CLOSED, alasan completed                                                                                     |
+| Issue #10                                | CLOSED, alasan completed                                                                                     |
+| Issue #11                                | CLOSED, alasan completed                                                                                     |
+| Issue #12                                | CLOSED, alasan completed                                                                                     |
+| Issue #13                                | CLOSED, alasan completed                                                                                     |
+| Issue #14                                | CLOSED, alasan completed                                                                                     |
+| Issue #15                                | CLOSED, alasan completed                                                                                     |
+| Issue #16                                | CLOSED, alasan completed                                                                                     |
+| Issue #17                                | CLOSED, alasan completed                                                                                     |
+| Issue #18                                | CLOSED, alasan completed                                                                                     |
+| Issue #19                                | CLOSED, alasan completed                                                                                     |
+| Issue #20                                | CLOSED, alasan completed                                                                                     |
+| Issue #21                                | CLOSED, alasan completed                                                                                     |
+| Commit implementasi terakhir             | `4abe98a`                                                                                                    |
+| Test data layer (#7)                     | 40 passed                                                                                                    |
+| Test auth dan guard (#8)                 | 24 passed + 3 test router                                                                                    |
+| Test aset (#9)                           | 4 passed                                                                                                     |
+| Test daftar resep (#10)                  | 17 passed (2 file: query dan integrasi halaman)                                                              |
+| Test beranda (#11)                       | 5 passed (hero, statistik, section, tautan, error lokal)                                                     |
+| Test detail resep (#12)                  | 6 passed (render lengkap, 404, tamu, simpan, salin, error retry)                                             |
+| Test kategori (#13)                      | 6 passed (indeks, hitungan, error retry, detail, koreksi halaman, 404, empty state)                          |
+| Test konten publik (#14)                 | 14 passed (6 validasi kontak, 8 integrasi tentang dan kontak)                                                |
+| Test autentikasi (#15)                   | 19 passed (7 validasi login/registrasi, 12 integrasi masuk dan daftar)                                       |
+| Test akun (#16)                          | 20 passed (10 validasi profil/kata sandi, 10 integrasi profil dan keamanan)                                  |
+| Test kontribusi (#17)                    | 13 passed (8 validasi resep, 5 integrasi bagikan, resep saya, dan pratinjau)                                 |
+| Test resep saya dan tersimpan (#18)      | 5 passed (empty state, hapus berkonfirmasi, batal, lepas simpan, sinkronisasi)                               |
+| Test admin (#19)                         | 6 passed (dashboard, guard, cari/filter, ubah status, akun sendiri, detail aman)                             |
+| Test admin resep dan kategori (#20)      | 8 passed (filter, ubah status, hapus, CRUD kategori, slug unik, aturan hapus)                                |
+| Test admin pesan dan konten (#21)        | 7 passed (inbox dari kontak, status baca persisten, filter, hapus, validasi, sinkronisasi tentang, CRUD tim) |
+| Total test                               | 273 passed (33 file) dengan `--maxWorkers=4`                                                                 |
+| Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal                                        |
+| Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif kategori (#13)                 | Indeks dan detail 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                          |
+| Responsif tentang dan kontak (#14)       | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif masuk dan daftar (#15)         | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif profil dan keamanan (#16)      | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif bagikan dan resep saya (#17)   | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif resep saya dan tersimpan (#18) | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
+| Responsif admin (#19)                    | Dasbor dan pengguna 390/768/1024/1440 px tanpa overflow (tabel menjadi kartu)                                |
+| Responsif admin resep dan kategori (#20) | 390/768/1024/1440 px tanpa overflow; kolom sekunder disembunyikan di layar kecil                             |
+| Responsif admin pesan dan tentang (#21)  | Inbox dan editor 390/768/1024/1440 px tanpa overflow; daftar dan detail bertumpuk di mobile                  |
+| Aset media (#9)                          | 38 berkas, 2,5 MB (legacy 40 MB)                                                                             |
+| Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB                                                              |
+| Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                                              |
+| Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                                             |
+| Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                                                      |
+| File terlacak                            | 471                                                                                                          |
+| File terlarang di Git                    | 0                                                                                                            |
+| Fingerprint legacy                       | `e054d179...977212` (identik)                                                                                |
 
 ## 7. Aturan pembaruan
 

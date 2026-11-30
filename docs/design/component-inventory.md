@@ -118,19 +118,19 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 ### Komponen
 
-| Komponen             | Tujuan                                                         | Issue |
-| -------------------- | -------------------------------------------------------------- | ----- |
-| `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store          | M4-01 |
-| `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil      | M4-01 |
-| `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                     | M4-01 |
-| `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit | M4-01 |
-| `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi           | —     |
-| `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)        | M4-01 |
-| `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama          | M4-02 |
-| `MessageList`        | Daftar pesan                                                   | M4-03 |
-| `MessageDetail`      | Isi pesan                                                      | M4-03 |
-| `AboutForm`          | Edit konten tentang                                            | M4-03 |
-| `TeamEditor`         | CRUD anggota tim                                               | M4-03 |
+| Komponen             | Tujuan                                                          | Issue |
+| -------------------- | --------------------------------------------------------------- | ----- |
+| `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store           | M4-01 |
+| `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil       | M4-01 |
+| `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                      | M4-01 |
+| `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit  | M4-01 |
+| `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi            | —     |
+| `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)         | M4-01 |
+| `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama           | M4-02 |
+| `MessageList`        | Daftar pesan dengan penanda belum dibaca dan filter status baca | M4-03 |
+| `MessageDetail`      | Isi pesan, tandai dibaca/belum, dan hapus berkonfirmasi         | M4-03 |
+| `AboutForm`          | Edit judul, ringkasan, cerita, dan nilai dengan validasi        | M4-03 |
+| `TeamEditor`         | Tambah, ubah, hapus, dan atur urutan anggota tim                | M4-03 |
 
 ### Halaman
 
@@ -140,6 +140,8 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `AdminUsersPage`      | Cari/filter pengguna, ubah status dengan konfirmasi, dan dialog detail aman   | M4-01 |
 | `AdminRecipesPage`    | Cari/filter resep, ubah status berkonfirmasi, hapus, dan tautan ke publik     | M4-02 |
 | `AdminCategoriesPage` | CRUD kategori dengan aturan hapus dan perubahan status berkonfirmasi          | M4-02 |
+| `AdminMessagesPage`   | Inbox master-detail dengan status baca dan hapus berkonfirmasi                | M4-03 |
+| `AdminAboutPage`      | Editor konten tentang dan tim yang tersinkron ke /tentang                     | M4-03 |
 
 ## 7. Umpan balik dan status
 
