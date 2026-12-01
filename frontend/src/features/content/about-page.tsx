@@ -1,11 +1,11 @@
 import { BookOpen, HeartHandshake, Sparkles, Users } from 'lucide-react'
 
 import {
+  Badge,
   Card,
   EmptyState,
   ErrorState,
   LinkButton,
-  PageHeader,
   SectionHeader,
   Skeleton,
 } from '@/components/ui'
@@ -14,21 +14,27 @@ import { useAbout } from './use-about'
 
 const valueIcons = [BookOpen, Users, Sparkles]
 
+const numberFormatter = new Intl.NumberFormat('id-ID')
+
 function AboutSkeleton() {
   return (
-    <div aria-busy="true" className="flex flex-col gap-8">
+    <div aria-busy="true" className="flex flex-col gap-10">
       <span role="status" className="sr-only">
         Memuat halaman tentang…
       </span>
-      <div className="flex flex-col gap-3">
-        <Skeleton width={90} height={14} />
-        <Skeleton width="55%" height={44} />
-        <Skeleton width="80%" height={20} />
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="flex flex-col gap-3">
+          <Skeleton width={90} height={14} />
+          <Skeleton width="80%" height={44} />
+          <Skeleton width="90%" height={20} />
+          <Skeleton width="70%" height={20} />
+        </div>
+        <Skeleton rounded="lg" className="aspect-[4/3] w-full" />
       </div>
-      <div className="flex flex-col gap-3">
-        <Skeleton height={18} />
-        <Skeleton height={18} />
-        <Skeleton width="70%" height={18} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        {Array.from({ length: 3 }, (_, index) => (
+          <Skeleton key={`stat-skeleton-${index}`} rounded="md" className="h-24 w-full" />
+        ))}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }, (_, index) => (
@@ -44,7 +50,7 @@ function AboutSkeleton() {
   )
 }
 
-/** Halaman Tentang Kami: cerita, nilai, tim placeholder, dan CTA kontak. */
+/** Halaman Tentang Kami: cerita, statistik nyata dari data demo, nilai, tim, dan CTA. */
 export function AboutPage() {
   const { data, loading, error, retry } = useAbout()
 
@@ -62,11 +68,53 @@ export function AboutPage() {
 
   if (!data) return null
 
-  const { about, team } = data
+  const { about, team, stats } = data
+
+  const statItems = [
+    { label: 'Resep aktif', value: stats.recipes },
+    { label: 'Kategori', value: stats.categories },
+    { label: 'Anggota tim', value: stats.team },
+  ]
 
   return (
-    <div className="flex flex-col gap-10">
-      <PageHeader eyebrow="Tentang" title={about.title} description={about.intro} />
+    <div className="flex flex-col gap-12 sm:gap-14">
+      <section aria-label="Pengantar" className="grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="flex flex-col gap-4">
+          <p className="eyebrow text-action">Tentang</p>
+          <h1 className="text-h1 text-brown">{about.title}</h1>
+          <p className="text-lg text-ink">{about.intro}</p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <LinkButton to="/resep">Jelajahi resep</LinkButton>
+            <LinkButton to="/kontak" variant="secondary">
+              Kirim masukan
+            </LinkButton>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-lg border border-border">
+          <img
+            src="/media/brand/auth-background.webp"
+            alt="Ilustrasi suasana dapur rumahan"
+            width={1200}
+            height={1600}
+            className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+          />
+        </div>
+      </section>
+
+      <section aria-label="Resep Ibu dalam angka">
+        <dl className="grid gap-4 sm:grid-cols-3">
+          {statItems.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-col gap-1 rounded-lg border border-border bg-surface px-5 py-4"
+            >
+              <dt className="text-small font-bold text-brown">{item.label}</dt>
+              <dd className="text-h2 text-brown">{numberFormatter.format(item.value)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section aria-label="Cerita Resep Ibu" className="flex max-w-3xl flex-col gap-4">
         <h2 className="text-h2 text-brown">Cerita kami</h2>
@@ -87,10 +135,10 @@ export function AboutPage() {
             const Icon = valueIcons[index % valueIcons.length] ?? BookOpen
             return (
               <li key={value.title} className="h-full">
-                <Card as="article" className="flex h-full flex-col gap-3">
+                <Card as="article" padding="lg" className="flex h-full flex-col gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brown"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-brown"
                   >
                     <Icon className="h-5 w-5" />
                   </span>
@@ -118,18 +166,20 @@ export function AboutPage() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
               <li key={member.id} className="h-full">
-                <Card as="article" className="flex h-full flex-col gap-4">
-                  <img
-                    src={member.avatar}
-                    alt=""
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    className="h-16 w-16 rounded-full object-cover"
-                  />
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-h3 text-brown">{member.name}</h3>
-                    <p className="text-small font-bold text-action">{member.role}</p>
+                <Card as="article" padding="lg" className="flex h-full flex-col gap-4">
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={member.avatar}
+                      alt=""
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      className="h-16 w-16 rounded-full object-cover"
+                    />
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-h3 text-brown">{member.name}</h3>
+                      <Badge tone="accent">{member.role}</Badge>
+                    </div>
                   </div>
                   <p className="text-body text-muted">{member.bio}</p>
                 </Card>
@@ -141,14 +191,14 @@ export function AboutPage() {
 
       <section
         aria-label="Ajakan menghubungi"
-        className="flex flex-col items-start justify-between gap-4 rounded-lg bg-surface p-6 sm:flex-row sm:items-center"
+        className="flex flex-col items-start justify-between gap-5 rounded-lg bg-inverse p-6 sm:flex-row sm:items-center sm:p-8"
       >
         <div className="flex flex-col gap-2">
-          <h2 className="flex items-center gap-2 text-h3 text-brown">
+          <h2 className="flex items-center gap-2 text-h3 text-ink-inverse">
             <HeartHandshake aria-hidden="true" className="h-5 w-5" />
             Punya pertanyaan atau masukan?
           </h2>
-          <p className="text-body text-muted">
+          <p className="max-w-2xl text-body text-ink-inverse/85">
             Kirim pesan lewat formulir kontak. Pesan masuk ke kotak masuk demo pengelola situs.
           </p>
         </div>

@@ -4,11 +4,16 @@ import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { routes } from '@/app/router'
+import { AppProviders } from '@/app/providers'
 import { repositories } from '@/lib/api'
 
 function renderHome() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
-  const view = render(<RouterProvider router={router} />)
+  const view = render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
   return { router, ...view }
 }
 

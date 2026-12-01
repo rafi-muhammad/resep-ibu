@@ -45,6 +45,9 @@ export interface Recipe {
   steps: string[]
   status: RecipeStatus
   popularity: number
+  /** Rating demo read-only; 0 bila belum ada penilaian. */
+  rating: number
+  ratingCount: number
   publishedAt: string
 }
 

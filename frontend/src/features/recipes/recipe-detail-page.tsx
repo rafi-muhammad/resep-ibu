@@ -1,7 +1,7 @@
 import { Clock, Flame, Gauge, Timer, Users } from 'lucide-react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 
-import { IngredientList, RecipeGrid, StepList } from '@/components/recipe'
+import { IngredientList, RecipeGrid, RecipeRating, StepList } from '@/components/recipe'
 import {
   Badge,
   Breadcrumbs,
@@ -82,7 +82,7 @@ export function RecipeDetailPage() {
   const { toast } = useToast()
   const { user, status } = useAuth()
   const { data, loading, notFound, error, retry } = useRecipeDetail(slug)
-  const savedRecipe = useSavedRecipe(data?.recipe.id, user?.id)
+  const savedRecipe = useSavedRecipe(data?.recipe.id)
 
   async function handleSave() {
     if (!data || status === 'loading') return
@@ -176,6 +176,7 @@ export function RecipeDetailPage() {
             <Badge tone="accent">Resep</Badge>
           )}
           <span className="text-small text-muted">Diterbitkan {published}</span>
+          <RecipeRating rating={recipe.rating} ratingCount={recipe.ratingCount} />
         </div>
 
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
@@ -244,6 +245,11 @@ export function RecipeDetailPage() {
         >
           <Card className="flex flex-col gap-3">
             <h2 className="text-h3 text-brown">Ringkasan</h2>
+            <RecipeRating
+              rating={recipe.rating}
+              ratingCount={recipe.ratingCount}
+              className="text-body"
+            />
             <dl className="flex flex-col divide-y divide-border">
               {meta.map(({ label, value, Icon }) => (
                 <div key={label} className="flex items-center justify-between gap-3 py-2.5">

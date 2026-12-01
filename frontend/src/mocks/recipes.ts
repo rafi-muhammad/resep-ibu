@@ -18,6 +18,18 @@ interface RecipeSeed {
 
 const AUTHOR_ID = 'user-dapur'
 
+/**
+ * Rating demo deterministik dari popularity. Bukan data penilaian nyata dan
+ * tidak boleh ditampilkan sebagai klaim terverifikasi.
+ */
+function demoRating(popularity: number) {
+  const rating = 4.1 + (popularity % 9) / 10
+  return {
+    rating: Number(rating.toFixed(1)),
+    ratingCount: 18 + ((popularity * 7) % 180),
+  }
+}
+
 function makeRecipe(seed: RecipeSeed): Recipe {
   return {
     id: `recipe-${seed.slug}`,
@@ -36,6 +48,7 @@ function makeRecipe(seed: RecipeSeed): Recipe {
     steps: seed.steps,
     status: 'active',
     popularity: seed.popularity,
+    ...demoRating(seed.popularity),
     publishedAt: seed.publishedAt,
   }
 }
