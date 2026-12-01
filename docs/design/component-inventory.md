@@ -126,16 +126,21 @@ bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 | Komponen             | Tujuan                                                          | Issue |
 | -------------------- | --------------------------------------------------------------- | ----- |
 | `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store           | M4-01 |
-| `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil       | M4-01 |
-| `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                      | M4-01 |
+| `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil       | M4-01, M6-02 |
+| `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                      | M4-01, M6-02 |
 | `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit  | M4-01 |
 | `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi            | —     |
 | `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)         | M4-01 |
 | `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama           | M4-02 |
 | `MessageList`        | Daftar pesan dengan penanda belum dibaca dan filter status baca | M4-03 |
-| `MessageDetail`      | Isi pesan, tandai dibaca/belum, dan hapus berkonfirmasi         | M4-03 |
+| `MessageDetail`      | Isi pesan, tandai dibaca/belum, dan hapus berkonfirmasi         | M4-03, M6-02 |
 | `AboutForm`          | Edit judul, ringkasan, cerita, dan nilai dengan validasi        | M4-03 |
 | `TeamEditor`         | Tambah, ubah, hapus, dan atur urutan anggota tim                | M4-03 |
+
+Catatan M6-02: panel admin (`TableToolbar`, `DataTable` desktop, `MessageDetail`,
+dan daftar dashboard) memakai radius panel 16 px yang sama dengan toolbar publik.
+Kartu mobile dan `StatCard` tetap memakai radius kartu 12 px. Perilaku, data, dan
+route admin tidak berubah.
 
 ### Halaman
 
@@ -164,7 +169,7 @@ bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 | Berkas                              | Tujuan                                                                                     | Issue |
 | ----------------------------------- | ------------------------------------------------------------------------------------------ | ----- |
 | `src/test/setup.ts`                 | Setup RTL, `jest-dom`, dan cleanup antar test                                              | M1-01 |
-| `src/**/__tests__/*.test.ts(x)`     | 33 berkas unit, component, dan integration test Vitest (273 test)                          | M5-01 |
+| `src/**/__tests__/*.test.ts(x)`     | 34 berkas unit, component, dan integration test Vitest (276 test)                          | M5-01 |
 | `playwright.config.ts`              | E2E Chromium dengan dev server port 4173, `retries: 0`, dan trace saat gagal               | M5-01 |
 | `e2e/critical-flows.spec.ts`        | Enam alur kritis: cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak | M5-01 |
 | `e2e/accessibility.spec.ts`         | Audit axe WCAG 2.1 A/AA pada beranda, daftar, detail, login, dan admin                     | M5-02 |

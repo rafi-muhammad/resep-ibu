@@ -7,7 +7,7 @@
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
 | Jumlah issue    | 26                                         |
 | Milestone       | M0–M6                                      |
-| Status          | M0–M4 selesai; M5 2/3 selesai; M6 1/2 selesai |
+| Status          | M0–M4 selesai; M5 2/3 selesai; M6 selesai  |
 
 ## 1. Peta issue
 
@@ -38,7 +38,7 @@
 | M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | **CLOSED** |
 | M5-03 | [#24](https://github.com/rafi-muhammad/resep-ibu/issues/24) | Visual QA, docs sync, traceability                | M5        | #22, #23, #34, #35 | OPEN       |
 | M6-01 | [#35](https://github.com/rafi-muhammad/resep-ibu/issues/35) | Refresh desain publik: auth, resep, kartu, kontak, tentang | M6 | #23 | **CLOSED** |
-| M6-02 | [#34](https://github.com/rafi-muhammad/resep-ibu/issues/34) | Selaraskan permukaan dan kontrol admin            | M6        | #35            | OPEN       |
+| M6-02 | [#34](https://github.com/rafi-muhammad/resep-ibu/issues/34) | Selaraskan permukaan dan kontrol admin            | M6        | #35            | **CLOSED** |
 
 ## 2. Requirement → issue
 
@@ -85,7 +85,7 @@
 | M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
 | M4 — Admin                  | 5     | 3            | Selesai (3/3)  |
 | M5 — QA & Handoff           | 6     | 3            | Berjalan (2/3) |
-| M6 — Design Refresh         | 7     | 2            | Berjalan (1/2) |
+| M6 — Design Refresh         | 7     | 2            | Selesai (2/2) |
 
 ## 4. Label
 
@@ -136,6 +136,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `16d8142`              | M5-01: Playwright 6 alur kritis, stabilisasi Vitest, GitHub Actions quality gate dan E2E Chromium (#22)                                 |
 | `23a296f`              | M5-02: audit axe 5 halaman, uji keyboard, responsif 19 halaman × 4 lebar, perbaikan kontras dan fokus awal (#23)                        |
 | `cc2fec3`              | M6-01: foto autentikasi, kartu resep dengan bookmark + rating demo, filter cepat, kontak dan tentang baru, provider simpan global (#35) |
+| `b97808e`              | M6-02: panel admin, toolbar, tabel, dan detail pesan memakai radius dan fokus yang selaras dengan publik (#34)                          |
 
 ## 6. Verifikasi
 
@@ -171,6 +172,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #22                                | CLOSED, alasan completed                                                                                     |
 | Issue #23                                | CLOSED, alasan completed                                                                                     |
 | Issue #35                                | CLOSED, alasan completed (desain publik M6-01)                                                               |
+| Issue #34                                | CLOSED, alasan completed (penyelarasan admin M6-02)                                                          |
 | Commit implementasi terakhir             | `23a296f`                                                                                                    |
 | Test data layer (#7)                     | 40 passed                                                                                                    |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                                                    |

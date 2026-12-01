@@ -233,11 +233,11 @@ Tinggi minimal 44 px; padding 12×20 px; radius 8 px; weight 700. State: hover, 
 
 ## 12. Tema admin
 
-- Sidebar brown `#583217` dengan teks cream (10,45:1).
-- Konten cream; kartu statistik putih dengan border.
-- Item aktif: latar `#6B3F21` + indikator cream 3 px.
-- Fokus pada permukaan gelap memakai outline cream 2 px.
-- Lebar sidebar 240 px; di <1024 menjadi drawer.
+- Sidebar putih dengan border kanan; teks brown dan item aktif `bg-surface`.
+- Konten cream; panel putih radius 16 px, kartu statistik radius 12 px dengan border.
+- Toolbar admin memakai pola panel yang sama dengan toolbar publik.
+- Fokus memakai outline brown 2 px seperti permukaan publik.
+- Lebar sidebar 256 px; di <1024 menjadi drawer.
 
 ## 13. Aksesibilitas
 
