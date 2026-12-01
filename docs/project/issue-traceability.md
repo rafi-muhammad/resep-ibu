@@ -5,9 +5,9 @@
 | Tanggal         | 1 Desember 2026                            |
 | Repositori      | `rafi-muhammad/resep-ibu`                  |
 | Baseline commit | `4eb2c466c58c1e2a55d938fc925fb31ea442edcd` |
-| Jumlah issue    | 24                                         |
-| Milestone       | M0–M5                                      |
-| Status          | M0–M4 selesai; M5 2/3 selesai              |
+| Jumlah issue    | 26                                         |
+| Milestone       | M0–M6                                      |
+| Status          | M0–M4 selesai; M5 2/3 selesai; M6 1/2 selesai |
 
 ## 1. Peta issue
 
@@ -36,7 +36,9 @@
 | M4-03 | [#21](https://github.com/rafi-muhammad/resep-ibu/issues/21) | Admin pesan, tentang, tim                         | M4        | #14, #19       | **CLOSED** |
 | M5-01 | [#22](https://github.com/rafi-muhammad/resep-ibu/issues/22) | Automated tests dan CI                            | M5        | #10–#21        | **CLOSED** |
 | M5-02 | [#23](https://github.com/rafi-muhammad/resep-ibu/issues/23) | Responsive dan accessibility audit                | M5        | #10–#21        | **CLOSED** |
-| M5-03 | [#24](https://github.com/rafi-muhammad/resep-ibu/issues/24) | Visual QA, docs sync, traceability                | M5        | #22, #23       | OPEN       |
+| M5-03 | [#24](https://github.com/rafi-muhammad/resep-ibu/issues/24) | Visual QA, docs sync, traceability                | M5        | #22, #23, #34, #35 | OPEN       |
+| M6-01 | [#35](https://github.com/rafi-muhammad/resep-ibu/issues/35) | Refresh desain publik: auth, resep, kartu, kontak, tentang | M6 | #23 | **CLOSED** |
+| M6-02 | [#34](https://github.com/rafi-muhammad/resep-ibu/issues/34) | Selaraskan permukaan dan kontrol admin            | M6        | #35            | OPEN       |
 
 ## 2. Requirement → issue
 
@@ -44,12 +46,12 @@
 | -------------------------------------------- | ----------- |
 | FR-PUB-01 Beranda                            | #11         |
 | FR-PUB-02 Daftar, search, filter, pagination | #10         |
-| FR-PUB-03 Detail resep                       | #12         |
+| FR-PUB-03 Detail resep                       | #12, #35    |
 | FR-PUB-04 Resep populer                      | #10         |
 | FR-PUB-05 Indeks kategori                    | #13         |
 | FR-PUB-06 Detail kategori                    | #13         |
-| FR-PUB-07 Tentang Kami                       | #14         |
-| FR-PUB-08 Kontak                             | #14         |
+| FR-PUB-07 Tentang Kami                       | #14, #35    |
+| FR-PUB-08 Kontak                             | #14, #35    |
 | FR-PUB-09 404 dan error                      | #6          |
 | FR-ACC-01 Login                              | #15         |
 | FR-ACC-02 Registrasi                         | #15         |
@@ -83,6 +85,7 @@
 | M3 — Account & Contribution | 4     | 4            | Selesai (4/4)  |
 | M4 — Admin                  | 5     | 3            | Selesai (3/3)  |
 | M5 — QA & Handoff           | 6     | 3            | Berjalan (2/3) |
+| M6 — Design Refresh         | 7     | 2            | Berjalan (1/2) |
 
 ## 4. Label
 
@@ -132,16 +135,17 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `4abe98a`              | M4-03: /admin/pesan inbox master-detail dengan status baca dan hapus; /admin/tentang editor konten dan tim + 7 test (#21)               |
 | `16d8142`              | M5-01: Playwright 6 alur kritis, stabilisasi Vitest, GitHub Actions quality gate dan E2E Chromium (#22)                                 |
 | `23a296f`              | M5-02: audit axe 5 halaman, uji keyboard, responsif 19 halaman × 4 lebar, perbaikan kontras dan fokus awal (#23)                        |
+| `cc2fec3`              | M6-01: foto autentikasi, kartu resep dengan bookmark + rating demo, filter cepat, kontak dan tentang baru, provider simpan global (#35) |
 
 ## 6. Verifikasi
 
 | Pemeriksaan                              | Hasil                                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Jumlah issue                             | 24                                                                                                           |
+| Jumlah issue                             | 26                                                                                                           |
 | Format wajib (7 heading)                 | 24/24 lengkap                                                                                                |
 | Placeholder belum terisi                 | 0                                                                                                            |
 | Duplikasi judul                          | 0                                                                                                            |
-| Distribusi milestone                     | 1 / 8 / 5 / 4 / 3 / 3                                                                                        |
+| Distribusi milestone                     | 1 / 8 / 5 / 4 / 3 / 3 / 2                                                                                    |
 | Dependensi tidak valid                   | 0                                                                                                            |
 | Issue #1                                 | CLOSED, alasan completed                                                                                     |
 | Issue #2                                 | CLOSED, alasan completed                                                                                     |
@@ -166,6 +170,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #21                                | CLOSED, alasan completed                                                                                     |
 | Issue #22                                | CLOSED, alasan completed                                                                                     |
 | Issue #23                                | CLOSED, alasan completed                                                                                     |
+| Issue #35                                | CLOSED, alasan completed (desain publik M6-01)                                                               |
 | Commit implementasi terakhir             | `23a296f`                                                                                                    |
 | Test data layer (#7)                     | 40 passed                                                                                                    |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                                                    |
@@ -183,11 +188,12 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Test admin resep dan kategori (#20)      | 8 passed (filter, ubah status, hapus, CRUD kategori, slug unik, aturan hapus)                                |
 | Test admin pesan dan konten (#21)        | 7 passed (inbox dari kontak, status baca persisten, filter, hapus, validasi, sinkronisasi tentang, CRUD tim) |
 | Test E2E alur kritis (#22)               | 6 passed (cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak) dalam 23,4 detik         |
+| Test desain publik (#35)                 | 3 test kartu resep: rating + kategori, tamu diarahkan login, simpan untuk pengguna masuk                       |
 | Audit axe (#23)                          | 5 halaman (beranda, daftar, detail, login, admin) tanpa pelanggaran critical/serious; tag WCAG 2.1 A/AA      |
 | Navigasi keyboard (#23)                  | 5 passed (skip link, cari-detail, login Enter, focus trap dialog + Escape, reduced motion)                   |
 | Responsif (#23)                          | 19 halaman × 390/768/1024/1440 px tanpa overflow horizontal; 76 screenshot di `test-results/responsive`      |
 | Quality gate CI (#22)                    | `.github/workflows/frontend-ci.yml` pada push/PR: typecheck, lint, format, test, build, lalu E2E Chromium    |
-| Total test                               | 273 Vitest (33 file) + 28 E2E Playwright; `maxWorkers: 4`, `testTimeout: 30_000`, `retry: 0`                 |
+| Total test                               | 276 Vitest (34 file) + 28 E2E Playwright; `maxWorkers: 4`, `testTimeout: 30_000`, `retry: 0`                 |
 | Responsif daftar resep (#10)             | Grid 1/2/3 kolom pada 390/768/1024/1440 px, tanpa overflow horizontal                                        |
 | Responsif beranda (#11)                  | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
 | Responsif detail resep (#12)             | 390/768/1024/1440 px tanpa overflow horizontal (diukur lewat CDP)                                            |
@@ -200,10 +206,10 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Responsif admin (#19)                    | Dasbor dan pengguna 390/768/1024/1440 px tanpa overflow (tabel menjadi kartu)                                |
 | Responsif admin resep dan kategori (#20) | 390/768/1024/1440 px tanpa overflow; kolom sekunder disembunyikan di layar kecil                             |
 | Responsif admin pesan dan tentang (#21)  | Inbox dan editor 390/768/1024/1440 px tanpa overflow; daftar dan detail bertumpuk di mobile                  |
-| Aset media (#9)                          | 38 berkas, 2,5 MB (legacy 40 MB)                                                                             |
-| Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB                                                              |
-| Idempotensi skrip aset (#9)              | Hash 38 berkas identik setelah dijalankan ulang                                                              |
-| Fixture demo (#7)                        | 24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim                                                             |
+| Aset media (#9)                          | 39 berkas, 2,6 MB (legacy 40 MB)                                                                             |
+| Batas ukuran aset (#9)                   | Kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB, latar autentikasi ≤ 320 KB                                  |
+| Idempotensi skrip aset (#9)              | Hash 39 berkas identik setelah dijalankan ulang                                                              |
+| Fixture demo (#7)                        | 24 resep (dengan rating demo read-only), 7 kategori, 4 pengguna, 6 pesan, 3 tim                               |
 | Fixture diimpor komponen                 | 0 (hanya `src/lib/api` dan `src/mocks`)                                                                      |
 | File terlacak                            | 479                                                                                                          |
 | File terlarang di Git                    | 0                                                                                                            |

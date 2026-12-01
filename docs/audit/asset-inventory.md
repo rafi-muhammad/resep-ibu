@@ -132,6 +132,7 @@ legacy/…                      →  frontend/public/media/
   WebAset/Logo.png             →  brand/logo.png
   WebAset/Logobl.png           →  brand/logo-small.png
   WebAset/Frame105.png         →  brand/bowl-motif.webp
+  WebAset/BackgroundAuthentikasi.png → brand/auth-background.webp (1200×1600)
   Homepage/img/1..7            →  categories/<slug>.webp (400×400)
   foto legacy terpilih         →  recipes/<slug>.webp (1200×900)
   UserProfil/default.jpg       →  avatars/default.webp (256×256)
@@ -140,7 +141,7 @@ legacy/…                      →  frontend/public/media/
 Skrip: `frontend/scripts/optimize-assets.py` (Pillow). Idempoten, tidak menyentuh
 `legacy/`, menurunkan kualitas WebP otomatis sampai batas ukuran terpenuhi.
 
-**Total hasil:** 38 berkas, 2,4 MB (legacy 38,5 MB).
+**Total hasil:** 39 berkas, 2,6 MB (legacy 38,5 MB).
 
 ### 9.1 Brand
 
@@ -149,6 +150,7 @@ Skrip: `frontend/scripts/optimize-assets.py` (Pillow). Idempoten, tidak menyentu
 | `/media/brand/logo.png` | `WebAset/Logo.png` | 4,7 KB | Logo Resep Ibu |
 | `/media/brand/logo-small.png` | `WebAset/Logobl.png` | 2,5 KB | Logo Resep Ibu versi kecil |
 | `/media/brand/bowl-motif.webp` | `WebAset/Frame105.png` | 17,9 KB | Dekoratif; pakai `alt=""` |
+| `/media/brand/auth-background.webp` | `WebAset/BackgroundAuthentikasi.png` | 201 KB | Dekoratif; latar panel autentikasi, pakai `alt=""` |
 
 ### 9.2 Kategori (400×400)
 
@@ -210,7 +212,7 @@ mengklaim isi foto.
 2. Turunan WebP diberi nama deskriptif berbasis slug, bukan hash.
 3. Setiap gambar punya `alt` yang dicatat pada tabel di atas.
 4. Tidak menambah foto stok atau hasil generate.
-5. Ukuran target: tile ≤ 40 KB, kartu resep ≤ 120 KB, hero ≤ 250 KB.
+5. Ukuran target: tile ≤ 40 KB, kartu resep ≤ 120 KB, hero ≤ 250 KB, latar autentikasi ≤ 320 KB.
 6. Aset yang tidak terpakai tidak disalin ke `frontend/`.
 7. Lisensi foto tetap **UNKNOWN**; publikasi menunggu konfirmasi hak pakai.
 
@@ -218,10 +220,10 @@ mengklaim isi foto.
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| Berkas media | 38 (3 brand, 7 kategori, 24 resep, 4 avatar) |
-| Total ukuran media | 2,4 MB (legacy 38,5 MB) |
-| Batas ukuran | Semua kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB |
-| Dimensi | Kategori 400×400, resep 1200×900, avatar 256×256 |
+| Berkas media | 39 (4 brand, 7 kategori, 24 resep, 4 avatar) |
+| Total ukuran media | 2,6 MB (legacy 38,5 MB) |
+| Batas ukuran | Semua kategori ≤ 40 KB, resep ≤ 120 KB, hero ≤ 250 KB, latar autentikasi ≤ 320 KB |
+| Dimensi | Kategori 400×400, resep 1200×900, avatar 256×256, latar autentikasi 1200×1600 |
 | Duplikat berkas | 0 (setiap nama unik; sumber boleh sama dengan crop berbeda) |
 | Idempotensi | Hash seluruh berkas identik setelah skrip dijalankan ulang |
 | Referensi fixture | 24 resep, 7 kategori, avatar pengguna/tim tersedia |

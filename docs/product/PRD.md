@@ -31,7 +31,7 @@ Karena itu Phase 1 tidak mencoba memperbaiki legacy. Legacy diarsipkan, dan prod
 
 - Backend, API, database, atau autentikasi nyata.
 - Upload file ke server.
-- Rating, komentar, penghitung viewer, dan analitik.
+- Input rating/ulasan pengguna, komentar, penghitung viewer, dan analitik. Rating read-only dari fixture demo diperbolehkan.
 - Lupa password, verifikasi email, login pihak ketiga.
 - Pembayaran, langganan, iklan.
 - Multi-bahasa, dark mode, PWA, SSR.
@@ -99,7 +99,7 @@ Pencarian bukan halaman terpisah; ia adalah state dari `/resep?q=`.
 | --- | --- | --- |
 | FR-PUB-01 | Beranda menampilkan hero, pencarian, statistik dari data mock, 5 resep populer, 7 kategori, dan 6 resep terbaru | Angka statistik dihitung dari fixture; klik kartu membuka detail; tidak ada angka karangan |
 | FR-PUB-02 | `/resep` mendukung `q`, `kategori`, `urutan`, `halaman` di URL | Reload dan back/forward mempertahankan state; hasil case-insensitive; empty state muncul |
-| FR-PUB-03 | Detail resep menampilkan foto, judul, penulis, kategori, tanggal, ringkasan, waktu, porsi, kesulitan, bahan, dan langkah | Semua field berasal dari tipe `Recipe`; bahan dan langkah berupa array; tidak ada rating/viewer |
+| FR-PUB-03 | Detail resep menampilkan foto, judul, penulis, kategori, tanggal, ringkasan, waktu, porsi, kesulitan, rating demo, bahan, dan langkah | Semua field berasal dari tipe `Recipe`; bahan dan langkah berupa array; rating berasal dari `rating`/`ratingCount` demo; tidak ada viewer atau input ulasan |
 | FR-PUB-04 | `/resep/populer` menampilkan 10 resep dengan `popularity` tertinggi | Urutan stabil; hanya resep aktif |
 | FR-PUB-05 | `/kategori` menampilkan 7 kategori dengan jumlah resep | Jumlah dihitung dari fixture; klik menuju detail |
 | FR-PUB-06 | `/kategori/:slug` menampilkan header kategori dan grid resep terfilter | Slug tidak dikenal menampilkan 404 |

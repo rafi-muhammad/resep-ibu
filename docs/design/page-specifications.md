@@ -49,7 +49,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **Layout**
 - Page header: H1 "Semua resep", jumlah hasil.
-- Toolbar: search (debounce 300 ms), select kategori, select urutan (Terbaru, Populer, A–Z), tombol reset.
+- Toolbar: panel putih berisi search (debounce 300 ms), select kategori, select urutan (Terbaru, Populer, A–Z), tombol reset, lalu baris chip "Filter cepat" dengan jumlah resep per kategori.
 - Grid 12 kartu per halaman.
 - Pagination: prev, nomor, next; maksimal 5 nomor dengan elipsis.
 
@@ -88,7 +88,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 2. Header: badge kategori, H1, penulis + tanggal, aksi simpan dan salin tautan.
 3. Foto utama 4:3.
 4. Ringkasan dan cerita singkat.
-5. Meta: waktu persiapan, waktu masak, total, porsi, kesulitan.
+5. Meta: waktu persiapan, waktu masak, total, porsi, kesulitan, dan rating demo.
 6. Bahan: grup (mis. "Bumbu halus") dengan daftar.
 7. Langkah: `<ol>` bernomor, satu langkah per item.
 8. Resep terkait: 3 kartu dari kategori sama.
@@ -102,7 +102,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **A11y:** bahan dan langkah memakai list semantik; tombol simpan punya `aria-pressed`; foto utama alt deskriptif.
 
-**AC:** tidak ada rating, komentar, atau jumlah viewer; semua field dirender dari tipe `Recipe`.
+**AC:** rating demo read-only tampil dari field `rating`/`ratingCount`; tidak ada komentar, input ulasan, atau jumlah viewer; semua field lain dirender dari tipe `Recipe`.
 
 ---
 
@@ -137,11 +137,12 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** menjelaskan misi dan orang di balik Resep Ibu.
 
 **Section**
-1. H1 + paragraf pembuka.
-2. Cerita proyek (2–3 paragraf, tanpa klaim yang tidak terbukti).
-3. Nilai: 3 kartu (mis. "Resep yang bisa diikuti", "Bahan sehari-hari", "Ditulis dengan jujur").
-4. Tim: 3 kartu placeholder netral (foto inisial/ilustrasi, nama peran, deskripsi singkat).
-5. CTA ke `/kontak`.
+1. Hero dua kolom: H1, paragraf pembuka, CTA "Jelajahi resep"/"Kirim masukan", dan foto suasana dapur.
+2. Statistik dari data demo: jumlah resep aktif, kategori, dan anggota tim.
+3. Cerita proyek (2–3 paragraf, tanpa klaim yang tidak terbukti).
+4. Nilai: 3 kartu (mis. "Resep yang bisa diikuti", "Bahan sehari-hari", "Ditulis dengan jujur").
+5. Tim: 3 kartu placeholder netral (foto inisial/ilustrasi, nama peran, deskripsi singkat).
+6. Banner CTA ke `/kontak`.
 
 **Catatan:** tidak ada alamat, nomor telepon, atau nama orang yang belum dikonfirmasi. Data tim berasal dari mock dan ditandai placeholder di admin.
 
@@ -153,7 +154,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **Tujuan:** memberi kanal pesan tanpa memublikasikan PII yang tidak terverifikasi.
 
-**Layout:** dua kolom. Kiri form; kanan penjelasan singkat ("Pesan masuk ke kotak masuk pengelola") dan tautan ke Tentang.
+**Layout:** hero pengantar dengan ringkasan jaminan demo, lalu dua kolom. Kiri form (nama/email berdampingan di layar lebar); kanan panel kotak masuk demo, FAQ `details/summary`, dan tautan ke Tentang.
 
 **Field:** nama (2–80), email (format valid), subjek (4–120), pesan (20–2000), checkbox persetujuan.
 
@@ -171,7 +172,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **Tujuan:** masuk ke akun demo.
 
-**Layout:** split. Kiri panel brand dengan logo, kalimat singkat, dan motif mangkuk; kanan kartu form (maks 440 px).
+**Layout:** split. Kiri panel foto dapur penuh dengan scrim brown, logo, kalimat singkat, dan teks cream; kanan form (maks 440 px). Di bawah 1024 px, foto tampil sebagai banner ringkas di atas form.
 
 **Field:** email, password dengan tombol tampil/sembunyikan.
 

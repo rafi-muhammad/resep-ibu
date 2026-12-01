@@ -42,8 +42,8 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `DesktopNav`    | Navigasi ≥1024             | tautan aktif                                | M1-05 |
 | `MobileNav`     | Drawer <1024               | focus trap, Esc, scroll lock                | M1-05 |
 | `UserMenu`      | Menu akun                  | profil, resep saya, admin jika role, logout | M1-05 |
-| `SiteFooter`    | Footer publik              | logo, tautan, copyright                     | M1-05 |
-| `AuthLayout`    | Layout login/registrasi    | split, motif mangkuk                        | M1-05 |
+| `SiteFooter`    | Footer publik              | logo, dua kelompok tautan, copyright        | M1-05, M6-01 |
+| `AuthLayout`    | Layout login/registrasi    | panel foto + scrim, banner foto mobile      | M1-05, M6-01 |
 | `AccountLayout` | Sidebar akun               | 4 tautan                                    | M1-05 |
 | `AdminShell`    | Kerangka admin             | sidebar + header + main                     | M1-05 |
 | `AdminSidebar`  | Navigasi admin             | drawer di mobile                            | M1-05 |
@@ -54,16 +54,21 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 | Komponen            | Tujuan                                  | Props                                                          | Issue |
 | ------------------- | --------------------------------------- | -------------------------------------------------------------- | ----- |
-| `RecipeCard`        | Kartu resep                             | `recipe`, `category`, `variant: default\|compact`              | M2-01 |
-| `RecipeGrid`        | Grid responsif                          | `recipes`, `categories`, `loading`, `skeletonCount`, `variant` | M2-01 |
-| `RecipeFilters`     | Toolbar search, kategori, urutan, reset | `q`, `category`, `sort`, `categories`, callback                | M2-01 |
+| `RecipeCard`        | Kartu resep                             | `recipe`, `category`, `variant: default\|compact`, `showSave`  | M2-01, M6-01 |
+| `RecipeRating`      | Rating demo read-only (bintang + jumlah)| `rating`, `ratingCount`, `showCount`                           | M6-01 |
+| `RecipeGrid`        | Grid responsif                          | `recipes`, `categories`, `loading`, `skeletonCount`, `variant`, `showSave` | M2-01 |
+| `RecipeFilters`     | Toolbar search, kategori, urutan, reset, dan chip filter cepat | `q`, `category`, `sort`, `categories`, callback                | M2-01, M6-01 |
 | `IngredientList`    | Bahan terkelompok, list semantik        | `groups: IngredientGroup[]`                                    | M2-03 |
 | `StepList`          | Langkah bernomor, `<ol>`                | `steps: string[]`                                              | M2-03 |
 | `SaveRecipeButton`  | Simpan/lepas dengan `aria-pressed`      | `saved`, `busy`, `disabled`, `onToggle`                        | M2-03 |
 | `ShareRecipeButton` | Salin tautan dengan fallback            | `onCopy`                                                       | M2-03 |
 | `CategoryTile`      | Tile kategori                           | `category`                                                     | M2-02 |
 | `CategoryHero`      | Header kategori                         | `category`                                                     | M2-04 |
-| `RecipeFilters`     | Toolbar search, kategori, urutan, reset | `q`, `category`, `sort`, `categories`, callback                | M2-01 |
+
+Catatan M6-01: `RecipeCard` memakai `SavedRecipesProvider` global untuk status simpan
+(satu permintaan per sesi), menampilkan rating demo lewat `RecipeRating`, dan memakai
+tombol simpan berbentuk ikon bookmark di atas foto. Badge kategori bersifat label,
+bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 
 ### Beranda (`src/features/home`)
 
@@ -75,8 +80,8 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 | Modul             | Tujuan                                                   | Issue |
 | ----------------- | -------------------------------------------------------- | ----- |
-| `AboutPage`       | Cerita, nilai, tim placeholder, dan CTA kontak           | M2-05 |
-| `ContactPage`     | Form kontak demo dengan validasi inline dan state sukses | M2-05 |
+| `AboutPage`       | Hero foto, statistik dari data demo, cerita, nilai, tim, dan CTA | M2-05, M6-01 |
+| `ContactPage`     | Hero pengantar, form demo dua kolom, panel FAQ `details/summary` | M2-05, M6-01 |
 | `validateContact` | Aturan validasi nama, email, subjek, pesan, persetujuan  | M2-05 |
 
 ## 4. Autentikasi dan akun

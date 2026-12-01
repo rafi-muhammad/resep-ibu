@@ -181,10 +181,11 @@ xl  1280px
 | Hero/detail | 4:3 atau 16:10 | 1200×900 WebP ≤ 250 KB |
 | Tile kategori | 1:1 | 400×400 WebP ≤ 40 KB |
 | Avatar | 1:1 | 200×200 WebP ≤ 20 KB |
+| Latar autentikasi | 3:4 | 1200×1600 WebP ≤ 320 KB |
 
 - `object-fit: cover`, radius mengikuti wadah.
-- Tidak memakai overlay gelap penuh; bila perlu teks di atas foto, gunakan scrim `rgba(43,27,16,0.55)` dan teks cream.
-- Alt text menjelaskan isi foto, bukan mengulang judul.
+- Teks di atas foto wajib memakai scrim gradient `--color-inverse` 45–95% agar kontras tetap AA.
+- Alt text menjelaskan isi foto, bukan mengulang judul. Foto dekoratif memakai `alt=""`.
 - Foto tanpa lisensi jelas hanya untuk demo internal.
 
 ## 11. Komponen inti
@@ -211,9 +212,12 @@ Tinggi minimal 44 px; padding 12×20 px; radius 8 px; weight 700. State: hover, 
 ### Kartu resep
 
 - Latar putih, border 1 px, radius 12 px, overflow hidden.
-- Gambar 4:3, judul 2 baris maksimum, metadata kategori + waktu.
-- Seluruh kartu dapat diklik; tautan utama tetap fokusabel.
-- Tanpa rating, jumlah viewer, atau badge palsu.
+- Gambar 4:3 dengan badge kategori di kiri bawah dan tombol simpan ikon bookmark di kanan atas.
+- Metadata: waktu total, porsi, dan rating demo (bintang + satu desimal + jumlah penilaian).
+- Judul maksimal 2 baris; ringkasan 2 baris; footer berisi badge kesulitan dan tautan "Lihat resep".
+- Tombol simpan berada di luar tautan judul (tidak bersarang) dan memakai `aria-pressed`.
+- Tamu diarahkan ke `/masuk` dengan `returnTo`; pengguna masuk melihat toast sukses.
+- Rating hanya data demo read-only; tidak ada input ulasan, jumlah viewer, atau badge palsu.
 
 ### Navigasi
 

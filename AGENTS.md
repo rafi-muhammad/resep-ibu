@@ -21,7 +21,7 @@ Jangan memulai Phase 2 sebelum Phase 1 disetujui.
 ## Batasan Phase 1
 
 - Tidak ada backend, API, database, atau autentikasi sungguhan.
-- Tidak ada rating, komentar, atau penghitung viewer.
+- Tidak ada input rating/ulasan, komentar, atau penghitung viewer. Rating hanya data demo read-only (`rating`, `ratingCount`) yang nanti dipetakan ke backend.
 - Tidak ada halaman lupa password atau login Facebook.
 - Autentikasi demo memakai `localStorage`, bukan keamanan nyata.
 - Jangan menambahkan dependency tanpa alasan yang tercatat di issue.
