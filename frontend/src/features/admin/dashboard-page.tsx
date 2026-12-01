@@ -126,7 +126,7 @@ export function AdminDashboardPage() {
                   </Link>
                 }
               />
-              <div className="rounded-md border border-border bg-white shadow-sm">
+              <div className="rounded-lg border border-border bg-white shadow-sm">
                 {data.messages.length === 0 ? (
                   <div className="p-4">
                     <EmptyState
@@ -168,7 +168,7 @@ export function AdminDashboardPage() {
                   </Link>
                 }
               />
-              <div className="rounded-md border border-border bg-white shadow-sm">
+              <div className="rounded-lg border border-border bg-white shadow-sm">
                 {data.recipes.length === 0 ? (
                   <div className="p-4">
                     <EmptyState

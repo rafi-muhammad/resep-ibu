@@ -27,7 +27,7 @@ export function TableToolbar({
   resultLabel,
 }: TableToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-border bg-white p-3 shadow-sm lg:flex-row lg:items-end">
+    <div className="flex flex-col gap-3 rounded-lg border border-border bg-white p-3 shadow-sm lg:flex-row lg:items-end">
       <div className="min-w-0 flex-1">
         <SearchField
           value={query}

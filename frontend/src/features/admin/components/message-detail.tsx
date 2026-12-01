@@ -38,7 +38,7 @@ export function MessageDetail({
   return (
     <article
       aria-label="Isi pesan"
-      className="flex flex-col gap-5 rounded-md border border-border bg-white p-4 shadow-sm sm:p-6"
+      className="flex flex-col gap-5 rounded-lg border border-border bg-white p-4 shadow-sm sm:p-6"
     >
       <header className="flex flex-col gap-3 border-b border-border pb-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
