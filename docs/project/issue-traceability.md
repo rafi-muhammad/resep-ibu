@@ -143,7 +143,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | `23a296f`              | M5-02: audit axe 5 halaman, uji keyboard, responsif 19 halaman × 4 lebar, perbaikan kontras dan fokus awal (#23)                        |
 | `cc2fec3`              | M6-01: foto autentikasi, kartu resep dengan bookmark + rating demo, filter cepat, kontak dan tentang baru, provider simpan global (#35) |
 | `b97808e`              | M6-02: panel admin, toolbar, tabel, dan detail pesan memakai radius dan fokus yang selaras dengan publik (#34)                          |
-| _commit finalisasi_    | M6-03/M6-04: bahasa visual ReferensiPage, konten Tentang terkonfirmasi, unggah foto profil/tim, lencana pesan belum dibaca (#36, #37)   |
+| `6461ad4`              | M6-03/M6-04: bahasa visual ReferensiPage, konten Tentang terkonfirmasi, unggah foto profil/tim, lencana pesan belum dibaca (#36, #37)   |
 
 ## 6. Verifikasi
 
@@ -183,7 +183,7 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 | Issue #36                                | CLOSED, alasan completed (bahasa visual publik M6-03)                                                        |
 | Issue #37                                | CLOSED, alasan completed (unggah foto dan lencana pesan M6-04)                                               |
 | Issue #24                                | CLOSED, alasan completed (QA dan handoff Phase 1)                                                            |
-| Commit implementasi terakhir             | _diisi setelah commit finalisasi_                                                                            |
+| Commit implementasi terakhir             | `6461ad4` (finalisasi #36/#37) + commit dokumen QA (#24)                                                     |
 | Test data layer (#7)                     | 40 passed                                                                                                    |
 | Test auth dan guard (#8)                 | 24 passed + 3 test router                                                                                    |
 | Test aset (#9)                           | 4 passed                                                                                                     |
