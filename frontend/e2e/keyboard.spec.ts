@@ -36,7 +36,7 @@ test.describe('Navigasi keyboard', () => {
     await page.goto('/resep')
     await expect(page.getByRole('heading', { level: 1, name: 'Semua resep' })).toBeVisible()
 
-    const search = page.getByPlaceholder('Cari judul atau bahan…')
+    const search = page.getByPlaceholder('Cari judul atau bahan masakan (ayam, tahu, tempe)…')
     await tabTo(page, search)
     await page.keyboard.type('Rendang Daging Sapi')
     await page.keyboard.press('Enter')

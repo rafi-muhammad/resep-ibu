@@ -3,12 +3,14 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 
 import {
   Alert,
+  Avatar,
   Badge,
   Button,
   Card,
   ConfirmDialog,
   Dialog,
   EmptyState,
+  FileInput,
   FormField,
   IconButton,
   Input,
@@ -18,6 +20,7 @@ import {
 } from '@/components/ui'
 import { repositories } from '@/lib/api'
 import type { Status, TeamMember } from '@/lib/api/types'
+import { AVATAR_ACCEPT, AVATAR_MAX_BYTES, toAvatarDataUrl } from '@/lib/image-upload'
 
 export interface TeamEditorProps {
   members: TeamMember[]
@@ -38,6 +41,7 @@ interface MemberDraft {
   name: string
   role: string
   bio: string
+  avatar: string
   status: Status
 }
 
@@ -48,6 +52,8 @@ interface MemberErrors {
 }
 
 const LIMITS = { nameMin: 3, nameMax: 60, roleMin: 3, roleMax: 60, bioMax: 240 }
+
+const DEFAULT_TEAM_AVATAR = '/media/avatars/default.webp'
 
 function sortMembers(members: TeamMember[]): TeamMember[] {
   return [...members].sort((a, b) => a.order - b.order)
@@ -65,10 +71,13 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
     name: '',
     role: '',
     bio: '',
+    avatar: DEFAULT_TEAM_AVATAR,
     status: 'active',
   })
   const [errors, setErrors] = useState<MemberErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
@@ -78,12 +87,15 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
       name: member?.name ?? '',
       role: member?.role ?? '',
       bio: member?.bio ?? '',
+      avatar: member?.avatar || DEFAULT_TEAM_AVATAR,
       status: member?.status ?? 'active',
     })
     // oxlint-disable-next-line react/set-state-in-effect
     setErrors({})
     // oxlint-disable-next-line react/set-state-in-effect
     setFormError(null)
+    // oxlint-disable-next-line react/set-state-in-effect
+    setUploadError(null)
   }, [open, member])
 
   function validate(): MemberErrors {
@@ -106,10 +118,26 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
     return next
   }
 
+  async function handleAvatarFile(file: File | null) {
+    if (!file) return
+
+    setUploading(true)
+    setUploadError(null)
+
+    try {
+      const dataUrl = await toAvatarDataUrl(file)
+      setDraft((previous) => ({ ...previous, avatar: dataUrl }))
+    } catch (cause) {
+      setUploadError(cause instanceof Error ? cause.message : 'Foto gagal diunggah. Coba lagi.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    if (submitting) return
+    if (submitting || uploading) return
 
     const nextErrors = validate()
     setErrors(nextErrors)
@@ -130,6 +158,7 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
         name: draft.name.trim(),
         role: draft.role.trim(),
         bio: draft.bio.trim(),
+        avatar: draft.avatar,
         status: draft.status,
       })
       onSaved(saved, member ? 'edit' : 'create')
@@ -155,7 +184,7 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
           <Button variant="secondary" disabled={submitting} onClick={onClose}>
             Batal
           </Button>
-          <Button type="submit" form="team-member-form" loading={submitting}>
+          <Button type="submit" form="team-member-form" loading={submitting} disabled={uploading}>
             {member ? 'Simpan perubahan' : 'Simpan anggota'}
           </Button>
         </>
@@ -172,6 +201,50 @@ function TeamMemberDialog({ open, member, onClose, onSaved }: TeamMemberDialogPr
             {formError}
           </Alert>
         ) : null}
+
+        <div className="flex flex-col gap-3 rounded-md border border-border bg-surface/50 p-3 sm:flex-row sm:items-center">
+          <Avatar src={draft.avatar} name={draft.name || 'Anggota tim'} size="xl" />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="text-small font-bold text-brown">Foto anggota</p>
+            <p className="text-label text-muted">
+              Unggah foto agar kartu tim di halaman tentang menampilkan wajah anggota.
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="self-start"
+              disabled={submitting || uploading}
+              onClick={() => setDraft((previous) => ({ ...previous, avatar: DEFAULT_TEAM_AVATAR }))}
+            >
+              Pakai foto bawaan
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="team-avatar-upload" className="text-small font-bold text-brown">
+            Unggah foto tim
+          </label>
+          <FileInput
+            id="team-avatar-upload"
+            accept={AVATAR_ACCEPT}
+            maxSize={AVATAR_MAX_BYTES}
+            disabled={submitting || uploading}
+            onFile={(file) => void handleAvatarFile(file)}
+          />
+          <p className="text-small text-muted">JPG, PNG, atau WebP. Maksimal 2 MB.</p>
+          {uploading ? (
+            <p role="status" className="text-small text-muted">
+              Memproses foto…
+            </p>
+          ) : null}
+          {uploadError ? (
+            <p role="alert" className="text-small font-bold text-danger">
+              {uploadError}
+            </p>
+          ) : null}
+        </div>
 
         <FormField
           id="team-name"
@@ -387,20 +460,30 @@ export function TeamEditor({ members, onChange }: TeamEditorProps) {
           {ordered.map((member, index) => (
             <li
               key={member.id}
-              className="flex flex-col gap-3 rounded-md border border-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4"
+              className="flex flex-col gap-3 rounded-lg border border-border bg-white p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4"
             >
-              <div className="flex min-w-0 flex-col gap-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-label font-bold text-muted">#{index + 1}</span>
-                  <p className="text-small font-bold break-words text-brown">{member.name}</p>
-                  <Badge tone={member.status === 'active' ? 'success' : 'neutral'}>
-                    {statusLabels[member.status]}
-                  </Badge>
+              <div className="flex min-w-0 items-start gap-3">
+                <img
+                  src={member.avatar || DEFAULT_TEAM_AVATAR}
+                  alt=""
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="h-10 w-10 shrink-0 rounded-full border border-border bg-surface object-cover"
+                />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-label font-bold text-muted">#{index + 1}</span>
+                    <p className="text-small font-bold break-words text-brown">{member.name}</p>
+                    <Badge tone={member.status === 'active' ? 'success' : 'neutral'}>
+                      {statusLabels[member.status]}
+                    </Badge>
+                  </div>
+                  <p className="text-label text-muted">{member.role}</p>
+                  {member.bio ? (
+                    <p className="line-clamp-2 text-label text-muted">{member.bio}</p>
+                  ) : null}
                 </div>
-                <p className="text-label text-muted">{member.role}</p>
-                {member.bio ? (
-                  <p className="line-clamp-2 text-label text-muted">{member.bio}</p>
-                ) : null}
               </div>
 
               <div

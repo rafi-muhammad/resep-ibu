@@ -1,4 +1,13 @@
-import { ArrowRight } from 'lucide-react'
+import {
+  Apple,
+  CakeSlice,
+  CupSoda,
+  Flame,
+  Leaf,
+  Soup,
+  UtensilsCrossed,
+  type LucideIcon,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { Skeleton } from '@/components/ui'
@@ -8,44 +17,44 @@ export interface CategoryTileProps {
   category: Category
 }
 
+const categoryIcons: Record<string, LucideIcon> = {
+  minuman: CupSoda,
+  'makanan-penutup': CakeSlice,
+  'makanan-berkuah': Soup,
+  'makanan-pedas': Flame,
+  'makanan-sehat': Leaf,
+  'olahan-buah': Apple,
+  lainnya: UtensilsCrossed,
+}
+
 export function CategoryTile({ category }: CategoryTileProps) {
+  const Icon = categoryIcons[category.slug] ?? UtensilsCrossed
+
   return (
     <Link
       to={`/kategori/${category.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-white shadow-sm transition-[transform,box-shadow] duration-base hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col items-center justify-center gap-2 rounded-lg border border-border bg-white p-4 text-center shadow-sm transition-[border-color,box-shadow,transform] duration-base hover:-translate-y-0.5 hover:border-action/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:hover:translate-y-0"
     >
-      <div className="aspect-[16/10] overflow-hidden bg-surface">
-        <img
-          src={category.image}
-          alt={`Foto kategori ${category.name}`}
-          width={800}
-          height={500}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-base group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
-        />
-      </div>
-      <div className="flex flex-1 items-center justify-between gap-3 p-4">
-        <div className="flex flex-col gap-0.5">
-          <h3 className="text-base font-bold text-brown">{category.name}</h3>
-          <p className="text-small text-muted">{category.recipeCount} resep</p>
-        </div>
-        <ArrowRight
-          aria-hidden="true"
-          className="h-5 w-5 shrink-0 text-action transition-transform duration-base group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
-        />
-      </div>
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-action transition-colors group-hover:bg-surface-strong"
+      >
+        <Icon className="h-6 w-6" />
+      </span>
+      <h3 className="text-small font-bold text-brown transition-colors group-hover:text-action">
+        {category.name}
+      </h3>
+      <span className="text-label text-muted">{category.recipeCount} resep</span>
     </Link>
   )
 }
 
 export function CategoryTileSkeleton() {
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-white shadow-sm">
-      <Skeleton rounded="sm" className="aspect-[16/10] w-full" />
-      <div className="flex flex-col gap-2 p-4">
-        <Skeleton width="60%" height={18} />
-        <Skeleton width="40%" height={14} />
-      </div>
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-lg border border-border bg-white p-4 shadow-sm">
+      <Skeleton rounded="full" className="h-12 w-12" />
+      <Skeleton width="65%" height={16} />
+      <Skeleton width="45%" height={12} />
     </div>
   )
 }

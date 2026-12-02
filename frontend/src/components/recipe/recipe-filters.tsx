@@ -50,7 +50,7 @@ export function RecipeFilters({
   return (
     <section
       aria-label="Filter resep"
-      className="flex flex-col gap-5 rounded-lg border border-border bg-white p-4 sm:p-5"
+      className="flex flex-col gap-5 rounded-lg border border-border bg-white p-4 shadow-sm sm:p-6"
     >
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_220px_180px_auto] lg:items-end">
         <div className="flex flex-col gap-1.5">
@@ -62,7 +62,7 @@ export function RecipeFilters({
               setInput(value)
               onQueryChange(value)
             }}
-            placeholder="Cari judul atau bahan…"
+            placeholder="Cari judul atau bahan masakan (ayam, tahu, tempe)…"
             buttonLabel="Cari resep"
           />
         </div>

@@ -7,7 +7,9 @@ test.describe('Alur kritis Phase 1', () => {
     await page.goto('/resep')
     await expect(page.getByRole('heading', { level: 1, name: 'Semua resep' })).toBeVisible()
 
-    await page.getByPlaceholder('Cari judul atau bahan…').fill('Rendang Daging Sapi')
+    await page
+      .getByPlaceholder('Cari judul atau bahan masakan (ayam, tahu, tempe)…')
+      .fill('Rendang Daging Sapi')
     await page.getByRole('button', { name: 'Cari resep' }).click()
 
     await expect(page).toHaveURL(/q=Rendang/)
@@ -100,6 +102,9 @@ test.describe('Alur kritis Phase 1', () => {
 
     await page.getByRole('textbox', { name: 'Nama', exact: true }).fill('Pengunjung Uji')
     await page.getByRole('textbox', { name: 'Email', exact: true }).fill('pengunjung@resepibu.test')
+    await page
+      .getByRole('combobox', { name: 'Topik pesan', exact: true })
+      .selectOption('pertanyaan-resep')
     await page.getByRole('textbox', { name: 'Subjek', exact: true }).fill(subject)
     await page
       .getByRole('textbox', { name: 'Pesan', exact: true })
@@ -116,5 +121,40 @@ test.describe('Alur kritis Phase 1', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Pesan masuk' })).toBeVisible()
     await page.getByPlaceholder('Cari subjek, nama, atau isi pesan…').fill(subject)
     await expect(page.getByText(subject).first()).toBeVisible()
+  })
+
+  test('foto profil yang diunggah tampil di navbar', async ({ page }) => {
+    await login(page, READER)
+
+    await page.locator('#profile-avatar-upload').setInputFiles({
+      name: 'avatar.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=',
+        'base64',
+      ),
+    })
+
+    await expect(page.getByText('Memproses foto…')).toBeHidden()
+    await page.getByRole('button', { name: 'Simpan perubahan' }).click()
+    await expect(page.getByText('Profil diperbarui')).toBeVisible()
+
+    const avatar = page.locator('header a[href="/profil"] img')
+    await expect(avatar).toBeVisible()
+    await expect(avatar).toHaveAttribute('src', /^data:image\/png;base64,/)
+  })
+
+  test('lencana pesan belum dibaca di sidebar admin ikut berubah', async ({ page }) => {
+    await login(page, ADMIN)
+    await page.goto('/admin')
+
+    const pesanLink = page.locator('aside').getByRole('link', { name: /^Pesan/ })
+    await expect(pesanLink).toContainText('3')
+
+    await pesanLink.click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Pesan masuk' })).toBeVisible()
+
+    await page.getByRole('button', { name: /Pertanyaan takaran santan/ }).click()
+    await expect(pesanLink).toContainText('2')
   })
 })

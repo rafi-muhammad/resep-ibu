@@ -72,13 +72,22 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 36px;
   --radius-full: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(88, 50, 23, 0.06);
-  --shadow-md: 0 8px 24px rgba(88, 50, 23, 0.08);
+  --shadow-sm:
+    0 2px 8px -1px rgba(88, 50, 23, 0.06),
+    0 1px 3px -1px rgba(88, 50, 23, 0.04);
+  --shadow-md:
+    0 8px 24px -4px rgba(88, 50, 23, 0.08),
+    0 2px 6px -2px rgba(88, 50, 23, 0.04);
+  --shadow-lg:
+    0 20px 35px -8px rgba(88, 50, 23, 0.12),
+    0 8px 16px -6px rgba(88, 50, 23, 0.06);
 
   /* Layout */
-  --container: 1200px;
+  --container: 1280px;
   --gutter: 24px;
 
   /* Gerak */
@@ -134,13 +143,13 @@ Batas panjang baris: 65–72 karakter. Jangan memakai weight di bawah 400 untuk 
 
 ## 6. Layout
 
-- Container maksimum 1200 px, gutter 24 px (20 px di mobile).
+- Container maksimum 1280 px, gutter 24 px (20 px di mobile).
 - Grid 12 kolom; jarak antar kartu 24 px desktop, 16 px mobile.
 - Section padding: 80–96 px desktop, 48–56 px mobile.
-- Grid resep: 3 kolom ≥1024, 2 kolom 640–1023, 1 kolom <640.
-- Grid kategori: 4 kolom desktop, 2 kolom mobile.
+- Grid resep: 4 kolom ≥1024, 2 kolom 640–1023, 1 kolom <640.
+- Grid kategori: 7 kolom ≥1280, 4 kolom ≥1024, 3 kolom ≥640, 2 kolom mobile.
 - Lebar form maksimum 560 px; form auth dalam kartu 420–460 px.
-- Header tinggi 72 px desktop, 64 px mobile; sticky dengan latar cream dan border bawah.
+- Header tinggi 80 px; sticky dengan latar cream transparan dan border bawah.
 
 Breakpoint:
 
@@ -154,9 +163,9 @@ xl  1280px
 
 ## 7. Bentuk, garis, bayangan
 
-- Radius: input dan tombol `8px`, kartu `12px`, panel besar `16px`, avatar/badge `999px`.
+- Radius: tombol dan select `999px` (pill), input dan field `12px`, kartu `16px`, panel sedang `24px`, hero/panel besar `36px`, avatar/badge `999px`.
 - Border default 1 px `--color-border`; border input 1 px `--color-field-border`.
-- Bayangan hanya `--shadow-sm` untuk kartu diam dan `--shadow-md` saat hover/fokus.
+- Bayangan hangat: `--shadow-sm` untuk kartu diam, `--shadow-md` saat hover, `--shadow-lg` untuk hero dan panel mengambang.
 - Tidak ada border + shadow tebal bersamaan.
 
 ## 8. Gerak
@@ -195,35 +204,45 @@ xl  1280px
 | Varian | Latar | Teks | Border |
 | --- | --- | --- | --- |
 | Primary | `--color-action` | `#FFF7E5` | tidak ada |
-| Secondary | transparan | `--color-brown` | 1 px `--color-field-border` |
+| Secondary | putih 70% | `--color-brown` | 1 px `--color-field-border` |
 | Ghost | transparan | `--color-brown` | tidak ada |
 | Danger | `--color-danger` | putih | tidak ada |
 
-Tinggi minimal 44 px; padding 12×20 px; radius 8 px; weight 700. State: hover, active, focus-visible, disabled (opacity 0,55), loading (spinner + teks tetap).
+Tinggi minimal 44 px; padding 12×20 px; radius pill `999px`; weight 700. State: hover, active, focus-visible, disabled (opacity 0,55), loading (spinner + teks tetap).
 
 ### Input dan form
 
 - Label di atas, weight 700, ukuran 14 px.
-- Input tinggi 44 px, radius 8 px, border `--color-field-border`, latar putih.
+- Input tinggi 44 px, radius 12 px, border `--color-field-border`, latar putih.
 - Pesan error di bawah, warna `--color-danger`, ikon 16 px.
 - Fokus: outline 2 px `--color-focus`, offset 2 px.
 - Helper text memakai `--color-muted`.
+- Form kontak memiliki field **Topik pesan** (pilihan demo) selain nama, email, subjek, dan pesan.
+
+### Pencarian
+
+- `SearchField` punya tiga varian sesuai referensi:
+  - `header`: input pill putih dengan ikon kiri, tanpa tombol (Enter mengirim).
+  - `hero`: panel putih radius 24 px, border 2 px, ikon kiri, dan tombol primary radius 12 px berlabel "Cari".
+  - `default`: input radius 12 px berlatar beige dengan ikon kiri dan tombol kecil berlabel "Cari" di kanan.
+- Semua varian memakai label tersembunyi, `role="search"`, dan fokus terlihat.
 
 ### Kartu resep
 
-- Latar putih, border 1 px, radius 12 px, overflow hidden.
+- Latar putih, border 1 px, radius 16 px, overflow hidden, bayangan `--shadow-sm`.
 - Gambar 4:3 dengan badge kategori di kiri bawah dan tombol simpan ikon bookmark di kanan atas.
 - Metadata: waktu total, porsi, dan rating demo (bintang + satu desimal + jumlah penilaian).
-- Judul maksimal 2 baris; ringkasan 2 baris; footer berisi badge kesulitan dan tautan "Lihat resep".
+- Judul maksimal 2 baris; ringkasan 2 baris; footer berisi tingkat kesulitan dan tautan "Lihat resep".
 - Tombol simpan berada di luar tautan judul (tidak bersarang) dan memakai `aria-pressed`.
 - Tamu diarahkan ke `/masuk` dengan `returnTo`; pengguna masuk melihat toast sukses.
 - Rating hanya data demo read-only; tidak ada input ulasan, jumlah viewer, atau badge palsu.
 
 ### Navigasi
 
-- Header cream, logo kiri, tautan tengah, aksi kanan.
+- Header cream transparan, wordmark `logo.png` di kiri, tautan tengah berbentuk pill, aksi kanan.
+- Tautan aktif memakai `aria-current="page"` dan latar `--color-surface-strong` berbentuk pill.
 - Mobile: tombol menu 44×44, panel full-height, fokus terperangkap, Esc menutup.
-- Tautan aktif memakai `aria-current="page"` dan garis bawah brown 2 px.
+- Footer empat kolom memakai route nyata; tanpa ikon sosial sampai ada URL resmi.
 
 ### Tabel admin
 
@@ -233,9 +252,9 @@ Tinggi minimal 44 px; padding 12×20 px; radius 8 px; weight 700. State: hover, 
 
 ## 12. Tema admin
 
-- Sidebar putih dengan border kanan; teks brown dan item aktif `bg-surface`.
-- Konten cream; panel putih radius 16 px, kartu statistik radius 12 px dengan border.
-- Toolbar admin memakai pola panel yang sama dengan toolbar publik.
+- Sidebar putih dengan border kanan; teks brown dan item aktif pill `bg-surface-strong`.
+- Konten cream; panel putih radius 24 px, kartu statistik radius 16 px dengan border dan `--shadow-sm`.
+- Toolbar admin memakai pola panel yang sama dengan toolbar publik, termasuk tombol pill.
 - Fokus memakai outline brown 2 px seperti permukaan publik.
 - Lebar sidebar 256 px; di <1024 menjadi drawer.
 
@@ -278,7 +297,8 @@ Hindari: "Solusi kuliner terbaik", "Ribuan resep terverifikasi" tanpa data, tand
 ## 16. Integrasi Tailwind
 
 - Token didefinisikan sekali di `src/styles/theme.css` melalui `@theme`.
-- Utility yang dipakai: `bg-bg`, `bg-surface`, `text-ink`, `text-muted`, `bg-action`, `border-border`, `rounded-md`, `shadow-sm`.
+- Utility yang dipakai: `bg-bg`, `bg-surface`, `text-ink`, `text-muted`, `bg-action`, `border-border`, `rounded-full` (tombol), `rounded-lg` (kartu), `rounded-xl` (panel), `shadow-sm`.
+- Utility `eyebrow-chip` dipakai untuk label kecil di atas judul halaman dan section.
 - Dilarang menulis hex langsung di komponen; pengecualian hanya token dan scrim.
 - Kelas dinamis disusun dengan `clsx` + `tailwind-merge` (satu helper `cn()`).
 - Dark mode tidak diaktifkan di Phase 1.

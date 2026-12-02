@@ -2,7 +2,10 @@ import { BookOpen, Info, LayoutDashboard, Mail, Tags, Users, type LucideIcon } f
 import { Link, useLocation } from 'react-router-dom'
 
 import { Dialog } from '@/components/ui'
+import { useUnreadMessages } from '@/features/admin/use-unread-messages'
 import { cn } from '@/lib/cn'
+
+import { BrandLogo } from './brand-logo'
 
 interface AdminNavItem {
   label: string
@@ -22,6 +25,7 @@ const adminNavItems: AdminNavItem[] = [
 
 function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation()
+  const unreadMessages = useUnreadMessages()
 
   return (
     <nav aria-label="Navigasi admin">
@@ -30,6 +34,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
           const active = item.exact
             ? pathname === item.to
             : pathname.startsWith(`${item.to}/`) || pathname === item.to
+          const showUnread = item.to === '/admin/pesan' && unreadMessages > 0
           const Icon = item.icon
 
           return (
@@ -39,12 +44,18 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-11 items-center gap-3 rounded-sm px-3 text-small font-bold transition-colors duration-fast',
-                  active ? 'bg-surface text-brown' : 'text-brown hover:bg-surface/60',
+                  'flex min-h-11 items-center gap-3 rounded-full px-4 text-small font-bold transition-colors duration-fast',
+                  active ? 'bg-surface-strong text-brown' : 'text-brown hover:bg-surface/60',
                 )}
               >
                 <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
                 {item.label}
+                {showUnread ? (
+                  <span className="ml-auto inline-flex min-w-6 items-center justify-center rounded-full bg-danger px-1.5 py-0.5 text-label font-extrabold text-ink-inverse">
+                    {unreadMessages}
+                    <span className="sr-only"> pesan belum dibaca</span>
+                  </span>
+                ) : null}
               </Link>
             </li>
           )
@@ -58,15 +69,13 @@ function AdminBrand() {
   return (
     <Link
       to="/admin"
-      className="flex items-center gap-2 rounded-sm text-small font-extrabold text-brown"
+      aria-label="Admin Resep Ibu, ke dasbor"
+      className="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     >
-      <span
-        aria-hidden="true"
-        className="grid h-8 w-8 place-items-center rounded-full bg-accent text-label text-ink"
-      >
-        RI
+      <BrandLogo className="h-7" />
+      <span className="rounded-full bg-surface-strong px-2 py-0.5 text-label font-extrabold tracking-wide text-brown uppercase">
+        Admin
       </span>
-      Admin Resep Ibu
     </Link>
   )
 }
@@ -89,7 +98,7 @@ export function AdminSidebar({ open, onClose }: AdminSidebarProps) {
         <div className="border-t border-border p-3">
           <Link
             to="/"
-            className="flex min-h-11 items-center rounded-sm px-3 text-small font-bold text-muted hover:bg-surface/60 hover:text-brown"
+            className="flex min-h-11 items-center rounded-full px-4 text-small font-bold text-muted hover:bg-surface/60 hover:text-brown"
           >
             Lihat situs publik
           </Link>

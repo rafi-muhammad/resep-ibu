@@ -12,7 +12,7 @@ import { RecipeRating } from './recipe-rating'
 export interface RecipeCardProps {
   recipe: Recipe
   category?: Category
-  /** `compact` dipakai rail 5 kartu di beranda; tanpa ringkasan dan CTA. */
+  /** `compact` dipakai rail ringkas; tanpa ringkasan dan footer. */
   variant?: 'default' | 'compact'
   /** Tampilkan tombol simpan di atas foto. Dimatikan pada pratinjau admin. */
   showSave?: boolean
@@ -25,10 +25,10 @@ const difficultyLabels: Record<Recipe['difficulty'], string> = {
   sulit: 'Sulit',
 }
 
-const difficultyTones: Record<Recipe['difficulty'], 'success' | 'accent' | 'danger'> = {
-  mudah: 'success',
-  sedang: 'accent',
-  sulit: 'danger',
+const difficultyTones: Record<Recipe['difficulty'], string> = {
+  mudah: 'text-success',
+  sedang: 'text-action',
+  sulit: 'text-danger',
 }
 
 export function RecipeCard({
@@ -86,7 +86,7 @@ export function RecipeCard({
       padding="none"
       interactive
       className={cn(
-        'group flex h-full flex-col overflow-hidden shadow-sm transition-[transform,box-shadow] duration-base hover:-translate-y-0.5 motion-reduce:hover:translate-y-0',
+        'group flex h-full flex-col overflow-hidden transition-shadow duration-base hover:shadow-lg',
         className,
       )}
     >
@@ -103,19 +103,13 @@ export function RecipeCard({
             width={1200}
             height={900}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-base group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
           />
         </Link>
 
-        {category ? (
-          <Badge tone="accent" size="md" className="absolute bottom-3 left-3">
-            {category.name}
-          </Badge>
-        ) : (
-          <Badge tone="accent" size="md" className="absolute bottom-3 left-3">
-            Resep
-          </Badge>
-        )}
+        <Badge tone="accent" size="md" className="absolute bottom-3 left-3">
+          {category?.name ?? 'Resep'}
+        </Badge>
 
         {showSave ? (
           <IconButton
@@ -130,23 +124,23 @@ export function RecipeCard({
                 <Bookmark aria-hidden="true" className="h-5 w-5" />
               )
             }
-            className="absolute top-3 right-3 bg-bg/90 shadow-sm backdrop-blur hover:bg-bg"
+            className="absolute top-3 right-3 bg-white/95 text-brown shadow-sm backdrop-blur hover:bg-white hover:text-action"
           />
         ) : null}
       </div>
 
       <div className={cn('flex flex-1 flex-col gap-3', compact ? 'p-4' : 'p-5')}>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-muted">
           <span className="inline-flex items-center gap-1">
             <Clock aria-hidden="true" className="h-4 w-4" />
             {totalMinutes > 0 ? `${totalMinutes} menit` : 'Tanpa masak'}
           </span>
-          {compact ? null : (
-            <span className="inline-flex items-center gap-1">
-              <Users aria-hidden="true" className="h-4 w-4" />
-              {recipe.servings} porsi
-            </span>
-          )}
+          <span aria-hidden="true">•</span>
+          <span className="inline-flex items-center gap-1">
+            <Users aria-hidden="true" className="h-4 w-4" />
+            {recipe.servings} porsi
+          </span>
+          <span aria-hidden="true">•</span>
           <RecipeRating
             rating={recipe.rating}
             ratingCount={recipe.ratingCount}
@@ -154,10 +148,10 @@ export function RecipeCard({
           />
         </div>
 
-        <h3 className={cn('text-brown', compact ? 'text-base font-bold' : 'text-h3')}>
+        <h3 className={cn('text-brown', compact ? 'text-base font-bold' : 'text-lg font-bold')}>
           <Link
             to={detailPath}
-            className="line-clamp-2 rounded-sm hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="line-clamp-2 rounded-sm transition-colors hover:text-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {recipe.title}
           </Link>
@@ -166,13 +160,16 @@ export function RecipeCard({
         {compact ? null : (
           <>
             <p className="line-clamp-2 text-small text-muted">{recipe.excerpt}</p>
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3">
-              <Badge tone={difficultyTones[recipe.difficulty]}>
-                {difficultyLabels[recipe.difficulty]}
-              </Badge>
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+              <span className="text-small font-semibold text-muted">
+                Tingkat:{' '}
+                <strong className={cn('font-bold', difficultyTones[recipe.difficulty])}>
+                  {difficultyLabels[recipe.difficulty]}
+                </strong>
+              </span>
               <Link
                 to={detailPath}
-                className="inline-flex items-center gap-1 text-small font-bold text-action hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="inline-flex items-center gap-1 text-small font-bold text-action transition-transform hover:underline group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               >
                 Lihat resep
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />

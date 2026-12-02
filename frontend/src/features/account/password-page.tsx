@@ -108,7 +108,7 @@ export function PasswordPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-action">Akun</p>
+        <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Keamanan akun</h1>
         <p className="text-body text-muted">
           Ubah kata sandi akun demo. Kata sandi hanya tersimpan di browser ini dan tidak pernah

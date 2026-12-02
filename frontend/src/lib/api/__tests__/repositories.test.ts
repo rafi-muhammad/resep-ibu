@@ -420,11 +420,12 @@ describe('contact repository', () => {
     const created = await repositories.contact.create({
       name: 'Pengirim Demo',
       email: '  Pengirim@Example.Test ',
+      topic: 'lainnya',
       subject: 'Halo',
       message: 'Pesan uji.',
     })
 
-    expect(created).toMatchObject({ email: 'pengirim@example.test', read: false })
+    expect(created).toMatchObject({ email: 'pengirim@example.test', topic: 'lainnya', read: false })
 
     const messages = await repositories.contact.list()
     expect(messages[0]?.id).toBe(created.id)
@@ -463,7 +464,7 @@ describe('content repository', () => {
     const { repositories } = setup()
 
     const about = await repositories.content.getAbout()
-    expect(about.title).toBe('Tentang Resep Ibu')
+    expect(about.title).toBe('Resep rumahan, warisan rasa untuk keluarga tercinta.')
 
     const updated = await repositories.content.updateAbout({
       ...about,

@@ -35,7 +35,7 @@ const LIMITS = {
   titleMin: 3,
   titleMax: 80,
   introMin: 10,
-  introMax: 240,
+  introMax: 300,
   storyMin: 10,
   storyMax: 400,
   valueTitleMin: 2,
@@ -321,7 +321,7 @@ export function AboutForm({ about, onSaved }: AboutFormProps) {
             {values.map((value, index) => (
               <div
                 key={`value-${index}`}
-                className="flex flex-col gap-3 rounded-md border border-border bg-surface/40 p-3 sm:p-4"
+                className="flex flex-col gap-3 rounded-lg border border-border bg-surface/40 p-3 sm:p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-small font-bold text-brown">Nilai {index + 1}</p>

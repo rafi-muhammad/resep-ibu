@@ -12,14 +12,14 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 /*
  * Kontras terukur (WCAG AA, minimal 4,5:1):
- * neutral  #2B1B10 di atas #FBE8D5 = 13,90:1
- * accent   #2B1B10 di atas #DE876B = 6,14:1
- * success  #FFF7E5 di atas #2F6B4F = 5,90:1
- * danger   #FFF7E5 di atas #A3271C = 6,87:1
+ * neutral  #2B1B10 di atas #FBE8D5
+ * accent   #FFF7E5 di atas #A34E2E
+ * success  #FFF7E5 di atas #2F6B4F
+ * danger   #FFF7E5 di atas #A3271C
  */
 const tones: Record<BadgeTone, string> = {
   neutral: 'bg-surface text-ink',
-  accent: 'bg-accent text-ink',
+  accent: 'bg-action text-ink-inverse',
   success: 'bg-success text-ink-inverse',
   danger: 'bg-danger text-ink-inverse',
 }

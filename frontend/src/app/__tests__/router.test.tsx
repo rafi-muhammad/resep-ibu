@@ -59,7 +59,10 @@ describe('Router', () => {
     await user.click(screen.getByRole('link', { name: 'Tentang' }))
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Tentang Resep Ibu' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Resep rumahan, warisan rasa untuk keluarga tercinta.',
+      }),
     ).toBeInTheDocument()
 
     await waitFor(() => {
@@ -123,7 +126,8 @@ describe('Router', () => {
     renderRoute('/profil/disimpan')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Resep disimpan' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Resep disimpan' })).toHaveAttribute(
+    const accountNav = screen.getByRole('navigation', { name: 'Navigasi akun' })
+    expect(within(accountNav).getByRole('link', { name: 'Resep disimpan' })).toHaveAttribute(
       'aria-current',
       'page',
     )

@@ -1,7 +1,18 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 
-import { Alert, Avatar, Button, Card, FormField, Input, Textarea, useToast } from '@/components/ui'
+import {
+  Alert,
+  Avatar,
+  Button,
+  Card,
+  FileInput,
+  FormField,
+  Input,
+  Textarea,
+  useToast,
+} from '@/components/ui'
 import { ApiError } from '@/lib/api'
+import { AVATAR_ACCEPT, AVATAR_MAX_BYTES, toAvatarDataUrl } from '@/lib/image-upload'
 import { useAuth } from '@/features/auth'
 
 import {
@@ -38,6 +49,8 @@ export function ProfilePage() {
   )
   const [errors, setErrors] = useState<ProfileErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
+  const [uploadError, setUploadError] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const pendingFocus = useRef<string | null>(null)
 
@@ -78,6 +91,22 @@ export function ProfilePage() {
   function focusFirstError(nextErrors: ProfileErrors) {
     const firstInvalid = PROFILE_FIELD_ORDER.find((field) => nextErrors[field])
     if (firstInvalid) pendingFocus.current = `profile-${firstInvalid}`
+  }
+
+  async function handleAvatarFile(file: File | null) {
+    if (!file) return
+
+    setUploading(true)
+    setUploadError(null)
+
+    try {
+      const dataUrl = await toAvatarDataUrl(file)
+      update('avatar', dataUrl)
+    } catch (cause) {
+      setUploadError(cause instanceof Error ? cause.message : 'Foto gagal diunggah. Coba lagi.')
+    } finally {
+      setUploading(false)
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -130,7 +159,7 @@ export function ProfilePage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-action">Akun</p>
+        <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Profil saya</h1>
         <p className="text-body text-muted">
           Kelola nama, email, bio, dan avatar yang tampil di akun demo ini.
@@ -201,7 +230,8 @@ export function ProfilePage() {
         <fieldset className="flex flex-col gap-2">
           <legend className="text-small font-bold text-brown">Avatar</legend>
           <p className="text-small text-muted">
-            Pilih satu dari preset bawaan. Tidak ada unggah foto.
+            Pilih preset bawaan atau unggah foto sendiri. Foto disimpan di browser ini sebagai data
+            demo.
           </p>
           <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {AVATAR_PRESETS.map((preset) => (
@@ -229,6 +259,29 @@ export function ProfilePage() {
               </label>
             ))}
           </div>
+
+          <div className="mt-2 flex flex-col gap-2">
+            <p className="text-small font-bold text-brown">Unggah foto profil</p>
+            <p className="text-small text-muted">JPG, PNG, atau WebP. Maksimal 2 MB.</p>
+            <FileInput
+              id="profile-avatar-upload"
+              accept={AVATAR_ACCEPT}
+              maxSize={AVATAR_MAX_BYTES}
+              disabled={submitting || uploading}
+              onFile={(file) => void handleAvatarFile(file)}
+            />
+            {uploading ? (
+              <p role="status" className="text-small text-muted">
+                Memproses foto…
+              </p>
+            ) : null}
+            {uploadError ? (
+              <p role="alert" className="text-small font-bold text-danger">
+                {uploadError}
+              </p>
+            ) : null}
+          </div>
+
           {errors.avatar ? (
             <p role="alert" className="text-small font-bold text-danger">
               {errors.avatar}
@@ -237,7 +290,7 @@ export function ProfilePage() {
         </fieldset>
 
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" loading={submitting} disabled={submitting}>
+          <Button type="submit" loading={submitting} disabled={submitting || uploading}>
             Simpan perubahan
           </Button>
           <Button

@@ -51,10 +51,14 @@ export interface Recipe {
   publishedAt: string
 }
 
+export type ContactTopic =
+  'pertanyaan-resep' | 'saran-fitur' | 'laporan-kesalahan' | 'kerja-sama' | 'lainnya'
+
 export interface ContactMessage {
   id: string
   name: string
   email: string
+  topic: ContactTopic
   subject: string
   message: string
   read: boolean

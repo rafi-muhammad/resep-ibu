@@ -4,71 +4,76 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 
 ## 1. Primitif (`src/components/ui`)
 
-| Komponen                  | Tujuan                   | Varian / Props penting                                                                               | State                                   | Dipakai di              | Issue |
-| ------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------- | ----- |
-| `Button`                  | Aksi utama               | `variant: primary\|secondary\|ghost\|danger`, `size: sm\|md\|lg`, `loading`, `disabled`, `fullWidth` | hover, focus, active, loading, disabled | seluruh aplikasi        | M1-03 |
-| `IconButton`              | Aksi ikon                | `label` wajib, `icon`, `variant`, `size`                                                             | sama seperti Button                     | tabel, header, dialog   | M1-03 |
-| `LinkButton`              | Navigasi bergaya tombol  | `to`, `variant`, `size`                                                                              | hover, focus                            | hero, empty state       | M1-03 |
-| `Input`                   | Input teks               | `type`, `invalid`, `size`                                                                            | focus, invalid, disabled                | form                    | M1-03 |
-| `Textarea`                | Teks panjang             | `rows`, `invalid`, `maxLength`                                                                       | focus, invalid                          | kontak, bagikan, admin  | M1-03 |
-| `Select`                  | Pilihan tunggal          | `options`, `placeholder`, `invalid`                                                                  | focus, invalid                          | filter, form            | M1-03 |
-| `Checkbox`                | Persetujuan              | `label`, `description`, `invalid`                                                                    | checked, focus                          | auth, kontak            | M1-03 |
-| `FileInput`               | Pilih foto               | `accept`, `maxSize`, `onFile`                                                                        | drag-over, invalid                      | bagikan                 | M1-03 |
-| `FormField`               | Label + kontrol + pesan  | `label`, `htmlFor`, `error`, `hint`, `required`                                                      | error                                   | semua form              | M1-03 |
-| `SearchField`             | Input pencarian          | `value`, `onSubmit`, `placeholder`                                                                   | focus, filled                           | header, `/resep`, admin | M1-03 |
-| `Badge`                   | Label status/kategori    | `tone: neutral\|accent\|success\|danger`, `size`                                                     | —                                       | kartu, tabel            | M1-03 |
-| `FilterChip`              | Filter kategori          | `selected`, `onToggle`                                                                               | selected, focus                         | `/resep`                | M1-03 |
-| `Avatar`                  | Foto pengguna            | `src`, `name`, `size`, `fallback`                                                                    | error fallback                          | header, profil, admin   | M1-03 |
-| `Alert`                   | Pesan inline             | `tone: info\|success\|warning\|danger`, `title`, `children`                                          | —                                       | form, error lokal       | M1-03 |
-| `Toast` / `ToastProvider` | Notifikasi singkat       | `tone`, `duration`, `action`                                                                         | enter/exit                              | global                  | M1-03 |
-| `Skeleton`                | Placeholder loading      | `width`, `height`, `rounded`                                                                         | pulse                                   | daftar, detail          | M1-03 |
-| `Spinner`                 | Indikator proses         | `size`, `label`                                                                                      | spin                                    | tombol, halaman         | M1-03 |
-| `EmptyState`              | Kondisi kosong           | `icon`, `title`, `description`, `action`                                                             | —                                       | semua daftar            | M1-03 |
-| `ErrorState`              | Error lokal dengan retry | `title`, `description`, `onRetry`, `retryLabel`                                                      | —                                       | daftar, panel           | M2-01 |
-| `Dialog`                  | Panel modal              | `open`, `onClose`, `title`, `size`                                                                   | open, focus trap                        | konfirmasi, form admin  | M1-03 |
-| `ConfirmDialog`           | Konfirmasi destruktif    | `title`, `description`, `confirmLabel`, `tone`                                                       | pending                                 | hapus, ubah status      | M1-03 |
-| `Pagination`              | Navigasi halaman         | `page`, `totalPages`, `onChange`                                                                     | disabled prev/next                      | `/resep`, kategori      | M1-03 |
-| `Breadcrumbs`             | Jejak navigasi           | `items: { label, to? }[]`                                                                            | —                                       | detail, kategori        | M1-03 |
-| `PageHeader`              | Judul + deskripsi + aksi | `title`, `description`, `actions`                                                                    | —                                       | halaman publik          | M1-03 |
-| `SectionHeader`           | Judul section + tautan   | `title`, `action`                                                                                    | —                                       | beranda                 | M1-03 |
-| `Card`                    | Wadah dasar              | `as`, `padding`, `interactive`                                                                       | hover                                   | seluruh aplikasi        | M1-03 |
+| Komponen                  | Tujuan                   | Varian / Props penting                                                                               | State                                   | Dipakai di                       | Issue        |
+| ------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------- | ------------ |
+| `Button`                  | Aksi utama               | `variant: primary\|secondary\|ghost\|danger`, `size: sm\|md\|lg`, `loading`, `disabled`, `fullWidth` | hover, focus, active, loading, disabled | seluruh aplikasi                 | M1-03        |
+| `IconButton`              | Aksi ikon                | `label` wajib, `icon`, `variant`, `size`                                                             | sama seperti Button                     | tabel, header, dialog            | M1-03        |
+| `LinkButton`              | Navigasi bergaya tombol  | `to`, `variant`, `size`                                                                              | hover, focus                            | hero, empty state                | M1-03        |
+| `Input`                   | Input teks               | `type`, `invalid`, `size`                                                                            | focus, invalid, disabled                | form                             | M1-03        |
+| `Textarea`                | Teks panjang             | `rows`, `invalid`, `maxLength`                                                                       | focus, invalid                          | kontak, bagikan, admin           | M1-03        |
+| `Select`                  | Pilihan tunggal          | `options`, `placeholder`, `invalid`                                                                  | focus, invalid                          | filter, form                     | M1-03        |
+| `Checkbox`                | Persetujuan              | `label`, `description`, `invalid`                                                                    | checked, focus                          | auth, kontak                     | M1-03        |
+| `FileInput`               | Pilih foto               | `accept`, `maxSize`, `onFile`                                                                        | drag-over, invalid                      | bagikan                          | M1-03        |
+| `FormField`               | Label + kontrol + pesan  | `label`, `htmlFor`, `error`, `hint`, `required`                                                      | error                                   | semua form                       | M1-03        |
+| `SearchField`             | Input pencarian          | `value`, `onSubmit`, `placeholder`, `variant: default\|header\|hero`                                 | focus, filled                           | header, `/resep`, beranda, admin | M1-03, M6-03 |
+| `Badge`                   | Label status/kategori    | `tone: neutral\|accent\|success\|danger`, `size`                                                     | —                                       | kartu, tabel                     | M1-03        |
+| `FilterChip`              | Filter kategori          | `selected`, `onToggle`                                                                               | selected, focus                         | `/resep`                         | M1-03        |
+| `Avatar`                  | Foto pengguna            | `src`, `name`, `size`, `fallback`                                                                    | error fallback                          | header, profil, admin            | M1-03        |
+| `Alert`                   | Pesan inline             | `tone: info\|success\|warning\|danger`, `title`, `children`                                          | —                                       | form, error lokal                | M1-03        |
+| `Toast` / `ToastProvider` | Notifikasi singkat       | `tone`, `duration`, `action`                                                                         | enter/exit                              | global                           | M1-03        |
+| `Skeleton`                | Placeholder loading      | `width`, `height`, `rounded`                                                                         | pulse                                   | daftar, detail                   | M1-03        |
+| `Spinner`                 | Indikator proses         | `size`, `label`                                                                                      | spin                                    | tombol, halaman                  | M1-03        |
+| `EmptyState`              | Kondisi kosong           | `icon`, `title`, `description`, `action`                                                             | —                                       | semua daftar                     | M1-03        |
+| `ErrorState`              | Error lokal dengan retry | `title`, `description`, `onRetry`, `retryLabel`                                                      | —                                       | daftar, panel                    | M2-01        |
+| `Dialog`                  | Panel modal              | `open`, `onClose`, `title`, `size`                                                                   | open, focus trap                        | konfirmasi, form admin           | M1-03        |
+| `ConfirmDialog`           | Konfirmasi destruktif    | `title`, `description`, `confirmLabel`, `tone`                                                       | pending                                 | hapus, ubah status               | M1-03        |
+| `Pagination`              | Navigasi halaman         | `page`, `totalPages`, `onChange`                                                                     | disabled prev/next                      | `/resep`, kategori               | M1-03        |
+| `Breadcrumbs`             | Jejak navigasi           | `items: { label, to? }[]`                                                                            | —                                       | detail, kategori                 | M1-03        |
+| `PageHeader`              | Judul + deskripsi + aksi | `title`, `description`, `actions`                                                                    | —                                       | halaman publik                   | M1-03        |
+| `SectionHeader`           | Judul section + tautan   | `title`, `action`                                                                                    | —                                       | beranda                          | M1-03        |
+| `Card`                    | Wadah dasar              | `as`, `padding`, `interactive`                                                                       | hover                                   | seluruh aplikasi                 | M1-03        |
 
 ## 2. Layout (`src/components/layout`)
 
-| Komponen        | Tujuan                     | Catatan                                     | Issue |
-| --------------- | -------------------------- | ------------------------------------------- | ----- |
-| `Container`     | Lebar dan gutter konsisten | maks 1200 px                                | M1-05 |
-| `SiteHeader`    | Header publik              | logo, nav, search, akun                     | M1-05 |
-| `DesktopNav`    | Navigasi ≥1024             | tautan aktif                                | M1-05 |
-| `MobileNav`     | Drawer <1024               | focus trap, Esc, scroll lock                | M1-05 |
-| `UserMenu`      | Menu akun                  | profil, resep saya, admin jika role, logout | M1-05 |
-| `SiteFooter`    | Footer publik              | logo, dua kelompok tautan, copyright        | M1-05, M6-01 |
-| `AuthLayout`    | Layout login/registrasi    | panel foto + scrim, banner foto mobile      | M1-05, M6-01 |
-| `AccountLayout` | Sidebar akun               | 4 tautan                                    | M1-05 |
-| `AdminShell`    | Kerangka admin             | sidebar + header + main                     | M1-05 |
-| `AdminSidebar`  | Navigasi admin             | drawer di mobile                            | M1-05 |
-| `SkipLink`      | Aksesibilitas              | target `#main`                              | M1-05 |
-| `ScrollToTop`   | Reset scroll               | hormati `prefers-reduced-motion`            | M1-05 |
+| Komponen        | Tujuan                     | Catatan                                     | Issue        |
+| --------------- | -------------------------- | ------------------------------------------- | ------------ |
+| `Container`     | Lebar dan gutter konsisten | maks 1280 px                                | M1-05, M6-03 |
+| `BrandLogo`     | Wordmark tunggal           | `logo.png`, varian `onDark`                 | M6-03        |
+| `SiteHeader`    | Header publik              | 80 px, logo, nav pill, search, akun         | M1-05        |
+| `DesktopNav`    | Navigasi ≥1024             | tautan aktif berbentuk pill                 | M1-05        |
+| `MobileNav`     | Drawer <1024               | focus trap, Esc, scroll lock                | M1-05        |
+| `UserMenu`      | Menu akun                  | profil, resep saya, admin jika role, logout | M1-05        |
+| `SiteFooter`    | Footer publik              | logo, empat kolom tautan, copyright         | M1-05, M6-03 |
+| `AuthLayout`    | Layout login/registrasi    | panel foto + scrim, banner foto mobile      | M1-05, M6-03 |
+| `AccountLayout` | Sidebar akun               | 4 tautan berbentuk pill                     | M1-05, M6-03 |
+| `AdminShell`    | Kerangka admin             | sidebar + header + main                     | M1-05        |
+| `AdminSidebar`  | Navigasi admin             | brand logo, nav pill, drawer di mobile      | M1-05, M6-03 |
+| `SkipLink`      | Aksesibilitas              | target `#main`                              | M1-05        |
+| `ScrollToTop`   | Reset scroll               | hormati `prefers-reduced-motion`            | M1-05        |
 
 ## 3. Domain resep (`src/components/recipe`)
 
-| Komponen            | Tujuan                                  | Props                                                          | Issue |
-| ------------------- | --------------------------------------- | -------------------------------------------------------------- | ----- |
-| `RecipeCard`        | Kartu resep                             | `recipe`, `category`, `variant: default\|compact`, `showSave`  | M2-01, M6-01 |
-| `RecipeRating`      | Rating demo read-only (bintang + jumlah)| `rating`, `ratingCount`, `showCount`                           | M6-01 |
-| `RecipeGrid`        | Grid responsif                          | `recipes`, `categories`, `loading`, `skeletonCount`, `variant`, `showSave` | M2-01 |
-| `RecipeFilters`     | Toolbar search, kategori, urutan, reset, dan chip filter cepat | `q`, `category`, `sort`, `categories`, callback                | M2-01, M6-01 |
-| `IngredientList`    | Bahan terkelompok, list semantik        | `groups: IngredientGroup[]`                                    | M2-03 |
-| `StepList`          | Langkah bernomor, `<ol>`                | `steps: string[]`                                              | M2-03 |
-| `SaveRecipeButton`  | Simpan/lepas dengan `aria-pressed`      | `saved`, `busy`, `disabled`, `onToggle`                        | M2-03 |
-| `ShareRecipeButton` | Salin tautan dengan fallback            | `onCopy`                                                       | M2-03 |
-| `CategoryTile`      | Tile kategori                           | `category`                                                     | M2-02 |
-| `CategoryHero`      | Header kategori                         | `category`                                                     | M2-04 |
+| Komponen            | Tujuan                                                         | Props                                                                      | Issue        |
+| ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------ |
+| `RecipeCard`        | Kartu resep                                                    | `recipe`, `category`, `variant: default\|compact`, `showSave`              | M2-01, M6-01 |
+| `RecipeRating`      | Rating demo read-only (bintang + jumlah)                       | `rating`, `ratingCount`, `showCount`                                       | M6-01        |
+| `RecipeGrid`        | Grid responsif                                                 | `recipes`, `categories`, `loading`, `skeletonCount`, `variant`, `showSave` | M2-01        |
+| `RecipeFilters`     | Toolbar search, kategori, urutan, reset, dan chip filter cepat | `q`, `category`, `sort`, `categories`, callback                            | M2-01, M6-01 |
+| `IngredientList`    | Bahan terkelompok, list semantik                               | `groups: IngredientGroup[]`                                                | M2-03        |
+| `StepList`          | Langkah bernomor, `<ol>`                                       | `steps: string[]`                                                          | M2-03        |
+| `SaveRecipeButton`  | Simpan/lepas dengan `aria-pressed`                             | `saved`, `busy`, `disabled`, `onToggle`                                    | M2-03        |
+| `ShareRecipeButton` | Salin tautan dengan fallback                                   | `onCopy`                                                                   | M2-03        |
+| `CategoryTile`      | Tile kategori                                                  | `category`                                                                 | M2-02        |
+| `CategoryHero`      | Header kategori                                                | `category`                                                                 | M2-04        |
 
 Catatan M6-01: `RecipeCard` memakai `SavedRecipesProvider` global untuk status simpan
 (satu permintaan per sesi), menampilkan rating demo lewat `RecipeRating`, dan memakai
 tombol simpan berbentuk ikon bookmark di atas foto. Badge kategori bersifat label,
 bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
+
+Catatan M6-03: `RecipeCard` memakai radius 16 px, bayangan hangat, dan animasi hover
+halus. `CategoryTile` menampilkan ikon bulat per kategori dan nama sebagai `h3` di
+dalam tautan. Hero beranda, kategori, dan detail resep memakai radius 24–36 px.
 
 ### Beranda (`src/features/home`)
 
@@ -78,11 +83,11 @@ bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 
 ### Konten publik (`src/features/content`)
 
-| Modul             | Tujuan                                                   | Issue |
-| ----------------- | -------------------------------------------------------- | ----- |
+| Modul             | Tujuan                                                           | Issue        |
+| ----------------- | ---------------------------------------------------------------- | ------------ |
 | `AboutPage`       | Hero foto, statistik dari data demo, cerita, nilai, tim, dan CTA | M2-05, M6-01 |
 | `ContactPage`     | Hero pengantar, form demo dua kolom, panel FAQ `details/summary` | M2-05, M6-01 |
-| `validateContact` | Aturan validasi nama, email, subjek, pesan, persetujuan  | M2-05 |
+| `validateContact` | Aturan validasi nama, email, subjek, pesan, persetujuan          | M2-05        |
 
 ## 4. Autentikasi dan akun
 
@@ -100,9 +105,9 @@ bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 
 | Modul              | Tujuan                                                                                         | Issue        |
 | ------------------ | ---------------------------------------------------------------------------------------------- | ------------ |
-| `ProfilePage`      | Form nama, email, bio, dan avatar preset dengan validasi serta toast                           | M3-02        |
+| `ProfilePage`      | Form nama, email, bio, avatar preset/unggahan demo dengan validasi serta toast                 | M3-02        |
 | `PasswordPage`     | Form ubah kata sandi dengan validasi dan penolakan kata sandi lama                             | M3-02        |
-| `validateProfile`  | Aturan nama, email, bio 300 karakter, dan preset avatar                                        | M3-02        |
+| `validateProfile`  | Aturan nama, email, bio 300 karakter, serta preset atau data URL avatar demo                   | M3-02        |
 | `validatePassword` | Aturan kata sandi saat ini, baru, dan konfirmasi                                               | M3-02        |
 | `AVATAR_PRESETS`   | Empat avatar bawaan tanpa unggah berkas                                                        | M3-02        |
 | `MyRecipesPage`    | Daftar resep milik user dengan badge status, hapus berkonfirmasi, empty state, dan CTA bagikan | M3-03, M3-04 |
@@ -123,24 +128,27 @@ bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 
 ### Komponen
 
-| Komponen             | Tujuan                                                          | Issue |
-| -------------------- | --------------------------------------------------------------- | ----- |
-| `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store           | M4-01 |
+| Komponen             | Tujuan                                                          | Issue        |
+| -------------------- | --------------------------------------------------------------- | ------------ |
+| `StatCard`           | Angka ringkasan dengan ikon dan keterangan dari store           | M4-01        |
 | `DataTable`          | Tabel responsif yang berubah menjadi kartu di layar kecil       | M4-01, M6-02 |
 | `TableToolbar`       | Pencarian, filter status, dan jumlah hasil                      | M4-01, M6-02 |
-| `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit  | M4-01 |
-| `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi            | —     |
-| `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)         | M4-01 |
-| `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama           | M4-02 |
-| `MessageList`        | Daftar pesan dengan penanda belum dibaca dan filter status baca | M4-03 |
+| `RowActions`         | Grup aksi baris yang rata kanan dan membungkus di layar sempit  | M4-01        |
+| `StatusToggle`       | Tidak dipakai; status diubah lewat dialog konfirmasi            | —            |
+| `UserDetailDrawer`   | Detail pengguna (dialihkan ke dialog detail pada M4-01)         | M4-01        |
+| `CategoryFormDialog` | Tambah/edit kategori dengan validasi dan konflik nama           | M4-02        |
+| `MessageList`        | Daftar pesan dengan penanda belum dibaca dan filter status baca | M4-03        |
 | `MessageDetail`      | Isi pesan, tandai dibaca/belum, dan hapus berkonfirmasi         | M4-03, M6-02 |
-| `AboutForm`          | Edit judul, ringkasan, cerita, dan nilai dengan validasi        | M4-03 |
-| `TeamEditor`         | Tambah, ubah, hapus, dan atur urutan anggota tim                | M4-03 |
+| `AboutForm`          | Edit judul, ringkasan, cerita, dan nilai dengan validasi        | M4-03        |
+| `TeamEditor`         | Tambah, ubah, hapus, dan atur urutan anggota tim                | M4-03        |
 
 Catatan M6-02: panel admin (`TableToolbar`, `DataTable` desktop, `MessageDetail`,
-dan daftar dashboard) memakai radius panel 16 px yang sama dengan toolbar publik.
-Kartu mobile dan `StatCard` tetap memakai radius kartu 12 px. Perilaku, data, dan
-route admin tidak berubah.
+dan daftar dashboard) memakai radius panel yang sama dengan toolbar publik.
+Perilaku, data, dan route admin tidak berubah.
+
+Catatan M6-03: `StatCard`, `DataTable`, dan kartu mobile admin memakai radius 16 px,
+`MessageList` 16 px, serta item navigasi admin berbentuk pill. `MessageDetail` dan
+`MessageList` menampilkan topik pesan kontak.
 
 ### Halaman
 

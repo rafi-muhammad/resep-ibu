@@ -2,9 +2,10 @@ import { CircleHelp, Mail, ShieldCheck } from 'lucide-react'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 
-import { Alert, Button, Card, Checkbox, FormField, Input, Textarea } from '@/components/ui'
+import { Alert, Button, Card, Checkbox, FormField, Input, Select, Textarea } from '@/components/ui'
 import { repositories } from '@/lib/api'
 import type { ContactMessage } from '@/lib/api/types'
+import { CONTACT_TOPIC_OPTIONS, contactTopicLabel } from '@/lib/contact-topics'
 
 import {
   CONTACT_FIELD_ORDER,
@@ -18,6 +19,7 @@ import {
 const initialValues: ContactFormValues = {
   name: '',
   email: '',
+  topic: '',
   subject: '',
   message: '',
   consent: false,
@@ -37,7 +39,7 @@ const faqItems = [
   {
     question: 'Data apa yang disimpan?',
     answer:
-      'Hanya nama, email, subjek, dan pesan yang kamu isi. Data tersimpan di penyimpanan lokal browser dan dapat dihapus lewat reset data demo.',
+      'Hanya nama, email, topik, subjek, dan pesan yang kamu isi. Data tersimpan di penyimpanan lokal browser dan dapat dihapus lewat reset data demo.',
   },
 ]
 
@@ -62,7 +64,9 @@ export function ContactPage() {
     })
   }
 
-  function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) {
     update(event.target.name as ContactField, event.target.value)
   }
 
@@ -95,12 +99,15 @@ export function ContactPage() {
       return
     }
 
+    if (!values.topic) return
+
     setStatus('submitting')
 
     try {
       const message = await repositories.contact.create({
         name: values.name.trim(),
         email: values.email.trim(),
+        topic: values.topic,
         subject: values.subject.trim(),
         message: values.message.trim(),
       })
@@ -127,11 +134,11 @@ export function ContactPage() {
     <div className="flex flex-col gap-8">
       <section
         aria-label="Pengantar kontak"
-        className="grid gap-6 rounded-lg bg-surface p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+        className="grid gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center"
       >
-        <div className="flex flex-col gap-3">
-          <p className="eyebrow text-action">Kontak</p>
-          <h1 className="text-h1 text-brown">Hubungi kami</h1>
+        <div className="flex flex-col gap-4">
+          <p className="eyebrow-chip">Kontak</p>
+          <h1 className="max-w-2xl text-h1 text-brown">Hubungi kami</h1>
           <p className="max-w-2xl text-lg text-ink">
             Kirim pertanyaan, masukan, atau laporan tentang resep. Formulir ini adalah bagian dari
             demo Phase 1.
@@ -154,8 +161,9 @@ export function ContactPage() {
           {status === 'success' && sent ? (
             <Card padding="lg" className="flex flex-col gap-5">
               <Alert tone="success" title="Pesan terkirim (demo)">
-                Pesan dengan subjek “{sent.subject}” tersimpan di kotak masuk demo. Pengelola dapat
-                melihatnya di panel admin. Tidak ada email yang benar-benar dikirim.
+                Pesan dengan topik “{contactTopicLabel(sent.topic)}” dan subjek “{sent.subject}”
+                tersimpan di kotak masuk demo. Pengelola dapat melihatnya di panel admin. Tidak ada
+                email yang benar-benar dikirim.
               </Alert>
               <div>
                 <Button variant="secondary" onClick={resetForm}>
@@ -220,21 +228,41 @@ export function ContactPage() {
                   </FormField>
                 </div>
 
-                <FormField
-                  id="contact-subject"
-                  label="Subjek"
-                  required
-                  error={errors.subject}
-                  hint={`${CONTACT_LIMITS.subjectMin}–${CONTACT_LIMITS.subjectMax} karakter.`}
-                >
-                  <Input
-                    name="subject"
-                    value={values.subject}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('subject')}
-                    disabled={submitting}
-                  />
-                </FormField>
+                <div className="grid gap-5 sm:grid-cols-[220px_minmax(0,1fr)]">
+                  <FormField
+                    id="contact-topic"
+                    label="Topik pesan"
+                    required
+                    error={errors.topic}
+                    hint="Pilih topik yang paling sesuai."
+                  >
+                    <Select
+                      name="topic"
+                      value={values.topic}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('topic')}
+                      options={CONTACT_TOPIC_OPTIONS}
+                      placeholder="Pilih topik"
+                      disabled={submitting}
+                    />
+                  </FormField>
+
+                  <FormField
+                    id="contact-subject"
+                    label="Subjek"
+                    required
+                    error={errors.subject}
+                    hint={`${CONTACT_LIMITS.subjectMin}–${CONTACT_LIMITS.subjectMax} karakter.`}
+                  >
+                    <Input
+                      name="subject"
+                      value={values.subject}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('subject')}
+                      disabled={submitting}
+                    />
+                  </FormField>
+                </div>
 
                 <FormField
                   id="contact-message"
@@ -291,7 +319,7 @@ export function ContactPage() {
           <Card padding="lg" className="flex flex-col gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brown"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-action"
             >
               <Mail className="h-5 w-5" />
             </span>
@@ -305,7 +333,7 @@ export function ContactPage() {
           <Card padding="lg" className="flex flex-col gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brown"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-action"
             >
               <CircleHelp className="h-5 w-5" />
             </span>

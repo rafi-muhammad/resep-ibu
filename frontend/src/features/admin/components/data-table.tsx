@@ -81,7 +81,7 @@ export function DataTable<T>({
         {rows.map((row) => (
           <li
             key={getRowKey(row)}
-            className="flex flex-col gap-3 rounded-md border border-border bg-white p-4 shadow-sm"
+            className="flex flex-col gap-3 rounded-lg border border-border bg-white p-4 shadow-sm"
           >
             {primary ? <div className="min-w-0">{primary.cell(row)}</div> : null}
             {rest.length > 0 ? (

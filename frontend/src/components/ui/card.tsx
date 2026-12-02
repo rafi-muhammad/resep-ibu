@@ -28,7 +28,7 @@ export function Card({
     <Component
       {...rest}
       className={cn(
-        'rounded-md border border-border bg-white',
+        'rounded-lg border border-border bg-white shadow-sm',
         paddings[padding],
         interactive &&
           'transition-shadow duration-fast hover:shadow-md focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus',

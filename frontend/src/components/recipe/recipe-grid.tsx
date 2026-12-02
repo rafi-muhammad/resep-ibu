@@ -17,7 +17,7 @@ export interface RecipeGridProps {
 
 function RecipeCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-border bg-white shadow-sm">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-white shadow-sm">
       <Skeleton rounded="sm" className="aspect-[4/3] w-full" />
       <div className="flex flex-col gap-3 p-5">
         <div className="flex gap-3">

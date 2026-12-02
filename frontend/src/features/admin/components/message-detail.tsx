@@ -2,6 +2,7 @@ import { MailOpen, Trash2 } from 'lucide-react'
 
 import { Badge, Button, EmptyState } from '@/components/ui'
 import type { ContactMessage } from '@/lib/api/types'
+import { contactTopicLabel } from '@/lib/contact-topics'
 
 export interface MessageDetailProps {
   message: ContactMessage | null
@@ -41,16 +42,17 @@ export function MessageDetail({
       className="flex flex-col gap-5 rounded-lg border border-border bg-white p-4 shadow-sm sm:p-6"
     >
       <header className="flex flex-col gap-3 border-b border-border pb-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-1">
-            <h2 className="text-h3 break-words text-brown">{message.subject}</h2>
-            <p className="text-small break-words text-muted">
-              Dari <span className="font-bold text-brown">{message.name}</span> · {message.email}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone="neutral">{contactTopicLabel(message.topic)}</Badge>
           <Badge tone={message.read ? 'neutral' : 'accent'}>
             {message.read ? 'Sudah dibaca' : 'Belum dibaca'}
           </Badge>
+        </div>
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 className="text-h3 break-words text-brown">{message.subject}</h2>
+          <p className="text-small break-words text-muted">
+            Dari <span className="font-bold text-brown">{message.name}</span> · {message.email}
+          </p>
         </div>
         <time dateTime={message.createdAt} className="text-label text-muted">
           {dateFormatter.format(new Date(message.createdAt))}

@@ -3,6 +3,7 @@ import type {
   AdminSummary,
   Category,
   ContactMessage,
+  ContactTopic,
   IngredientGroup,
   Paginated,
   Recipe,
@@ -62,6 +63,7 @@ export interface UpdateProfileInput {
 export interface CreateContactMessageInput {
   name: string
   email: string
+  topic: ContactTopic
   subject: string
   message: string
 }

@@ -19,8 +19,10 @@ export function DesktopNav() {
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-11 items-center rounded-sm px-3 text-small font-bold transition-colors duration-fast',
-                  active ? 'bg-surface text-brown' : 'text-brown hover:bg-surface/60',
+                  'inline-flex min-h-11 items-center rounded-full px-4 text-small font-bold transition-colors duration-fast',
+                  active
+                    ? 'bg-surface-strong text-brown'
+                    : 'text-brown/85 hover:bg-surface hover:text-brown',
                 )}
               >
                 {item.label}

@@ -89,7 +89,7 @@ export function MyRecipesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-action">Akun</p>
+        <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Resep saya</h1>
         <p className="text-body text-muted">Resep yang kamu bagikan dari form kontribusi.</p>
       </div>

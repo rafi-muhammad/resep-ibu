@@ -43,6 +43,7 @@ describe('admin pesan kontak', () => {
     await screen.findByRole('heading', { level: 1, name: 'Hubungi kami' })
     await user.type(screen.getByLabelText(/^Nama/), 'Sari Penguji')
     await user.type(screen.getByLabelText(/^Email/), 'sari@contoh.com')
+    await user.selectOptions(screen.getByLabelText(/^Topik pesan/), 'pertanyaan-resep')
     await user.type(screen.getByLabelText(/^Subjek/), 'Pertanyaan resep baru')
     await user.type(screen.getByLabelText(/^Pesan/), 'Apakah soto bisa disimpan semalaman?')
     await user.click(screen.getByRole('checkbox', { name: /Saya setuju/ }))
@@ -127,7 +128,9 @@ describe('admin konten tentang', () => {
 
     expect(await screen.findByText('Judul harus 3–80 karakter.')).toBeVisible()
     expect(title).toHaveFocus()
-    expect((await repositories.content.getAbout()).title).toBe('Tentang Resep Ibu')
+    expect((await repositories.content.getAbout()).title).toBe(
+      'Resep rumahan, warisan rasa untuk keluarga tercinta.',
+    )
   })
 
   it('menyimpan perubahan tentang dan menampilkannya di halaman publik', async () => {
@@ -196,7 +199,7 @@ describe('admin konten tentang', () => {
     const user = userEvent.setup()
     renderAt('/admin/tentang')
 
-    await user.click(await screen.findByRole('button', { name: 'Ubah Redaksi Resep Ibu' }))
+    await user.click(await screen.findByRole('button', { name: 'Ubah Rafi Muhammad' }))
     const editDialog = await screen.findByRole('dialog')
     const role = within(editDialog).getByLabelText(/^Peran/)
     await user.clear(role)
@@ -206,26 +209,26 @@ describe('admin konten tentang', () => {
     expect(await screen.findByText('Anggota tim diperbarui')).toBeVisible()
     await waitFor(async () => {
       const stored = await repositories.content.listTeam()
-      expect(stored.find((member) => member.name === 'Redaksi Resep Ibu')?.role).toBe(
+      expect(stored.find((member) => member.name === 'Rafi Muhammad')?.role).toBe(
         'Penyunting utama',
       )
     })
 
-    await user.click(screen.getByRole('button', { name: 'Naikkan Dapur Uji Resep' }))
+    await user.click(screen.getByRole('button', { name: 'Naikkan Ardar Azizah' }))
     expect(await screen.findByText('Urutan tim diperbarui')).toBeVisible()
     await waitFor(async () => {
       const stored = await repositories.content.listTeam()
-      expect(stored[0]?.name).toBe('Dapur Uji Resep')
+      expect(stored[0]?.name).toBe('Ardar Azizah')
     })
 
-    await user.click(screen.getByRole('button', { name: 'Hapus Komunitas Resep Ibu' }))
+    await user.click(screen.getByRole('button', { name: 'Hapus Muhammad Rahmad Jalaludin' }))
     const deleteDialog = await screen.findByRole('dialog')
     await user.click(within(deleteDialog).getByRole('button', { name: 'Hapus anggota' }))
 
     expect(await screen.findByText('Anggota tim dihapus')).toBeVisible()
     await waitFor(async () => {
       const stored = await repositories.content.listTeam()
-      expect(stored.some((member) => member.name === 'Komunitas Resep Ibu')).toBe(false)
+      expect(stored.some((member) => member.name === 'Muhammad Rahmad Jalaludin')).toBe(false)
     })
   })
 })

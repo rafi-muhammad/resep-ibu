@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
 import type { ContactMessage } from '@/lib/api/types'
+import { contactTopicLabel } from '@/lib/contact-topics'
 
 export interface MessageListProps {
   messages: ContactMessage[]
@@ -34,7 +35,7 @@ export function MessageList({ messages, selectedId, onSelect, empty }: MessageLi
               onClick={() => onSelect(message)}
               aria-current={selected ? 'true' : undefined}
               className={cn(
-                'flex w-full items-start gap-3 rounded-md border p-3 text-left transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2',
+                'flex w-full items-start gap-3 rounded-lg border p-3 text-left transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2',
                 selected
                   ? 'border-action bg-surface'
                   : 'border-border bg-white hover:bg-surface/60',
@@ -65,7 +66,7 @@ export function MessageList({ messages, selectedId, onSelect, empty }: MessageLi
                   </time>
                 </span>
                 <span className="truncate text-label text-muted">
-                  {message.name} · {message.email}
+                  {contactTopicLabel(message.topic)} · {message.name} · {message.email}
                 </span>
                 <span className="line-clamp-1 text-label text-muted">{message.message}</span>
                 {message.read ? null : <span className="sr-only">Belum dibaca</span>}

@@ -12,6 +12,8 @@ export const STORAGE_NAMESPACE = 'resep-ibu:v1:'
 export interface ContentState {
   about: AboutContent
   team: TeamMember[]
+  /** Versi seed konten; naikkan bila konten bawaan berubah agar localStorage lama ikut diperbarui. */
+  seedVersion?: number
 }
 
 /** Sesi demo: hanya id pengguna dan waktu mulai, tanpa token. */

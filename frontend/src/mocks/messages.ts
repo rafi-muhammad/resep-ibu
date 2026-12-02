@@ -1,11 +1,12 @@
 import type { ContactMessage } from '@/lib/api/types'
 
-/** Enam pesan kontak demo dengan status baca bervariasi. */
+/** Enam pesan kontak demo dengan status baca dan topik bervariasi. */
 export const seedMessages: ContactMessage[] = [
   {
     id: 'message-1',
     name: 'Pembaca Demo',
     email: 'pembaca@example.test',
+    topic: 'pertanyaan-resep',
     subject: 'Pertanyaan takaran santan',
     message: 'Apakah santan bisa diganti dengan susu cair pada resep lodeh?',
     read: false,
@@ -15,6 +16,7 @@ export const seedMessages: ContactMessage[] = [
     id: 'message-2',
     name: 'Peserta Demo',
     email: 'peserta@example.test',
+    topic: 'saran-fitur',
     subject: 'Saran kategori',
     message: 'Mungkin bisa ditambahkan kategori masakan kukus.',
     read: false,
@@ -24,6 +26,7 @@ export const seedMessages: ContactMessage[] = [
     id: 'message-3',
     name: 'Pengunjung Demo',
     email: 'pengunjung@example.test',
+    topic: 'laporan-kesalahan',
     subject: 'Foto resep tidak tampil',
     message: 'Saya membuka halaman resep dan fotonya belum muncul.',
     read: true,
@@ -33,6 +36,7 @@ export const seedMessages: ContactMessage[] = [
     id: 'message-4',
     name: 'Pembaca Demo Dua',
     email: 'pembaca2@example.test',
+    topic: 'lainnya',
     subject: 'Terima kasih',
     message: 'Resep sup jagungnya mudah diikuti. Terima kasih.',
     read: true,
@@ -42,6 +46,7 @@ export const seedMessages: ContactMessage[] = [
     id: 'message-5',
     name: 'Kontributor Demo',
     email: 'kontributor@example.test',
+    topic: 'pertanyaan-resep',
     subject: 'Cara mengirim resep',
     message: 'Apakah resep bisa dikirim tanpa foto?',
     read: false,
@@ -51,6 +56,7 @@ export const seedMessages: ContactMessage[] = [
     id: 'message-6',
     name: 'Pengunjung Demo Dua',
     email: 'pengunjung2@example.test',
+    topic: 'laporan-kesalahan',
     subject: 'Kesalahan ketik',
     message: 'Ada penulisan bahan yang tertukar pada salah satu resep.',
     read: true,

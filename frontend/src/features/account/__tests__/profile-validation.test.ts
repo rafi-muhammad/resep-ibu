@@ -40,10 +40,15 @@ describe('validasi profil', () => {
     expect(validateProfile({ ...validProfile, bio: 'x'.repeat(301) }).bio).toMatch(/300/)
   })
 
-  it('menolak avatar di luar preset', () => {
+  it('menolak avatar di luar preset dan unggahan', () => {
     expect(validateProfile({ ...validProfile, avatar: '/media/avatars/lain.webp' }).avatar).toMatch(
       /preset|avatar/i,
     )
+  })
+
+  it('menerima avatar hasil unggahan demo', () => {
+    const uploaded = `data:image/jpeg;base64,${'a'.repeat(64)}`
+    expect(validateProfile({ ...validProfile, avatar: uploaded })).toEqual({})
   })
 })
 

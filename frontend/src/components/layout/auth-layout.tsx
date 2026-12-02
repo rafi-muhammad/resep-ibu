@@ -1,11 +1,13 @@
 import { Link, Outlet } from 'react-router-dom'
 
+import { BrandLogo } from './brand-logo'
+
 export function AuthLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-bg lg:grid lg:grid-cols-2">
       <aside
         data-surface="inverse"
-        className="relative hidden flex-col justify-between overflow-hidden p-10 lg:flex"
+        className="relative hidden flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14"
         aria-label="Tentang Resep Ibu"
       >
         <img
@@ -21,19 +23,16 @@ export function AuthLayout() {
 
         <Link
           to="/"
-          className="relative flex items-center gap-2 rounded-sm text-h3 font-extrabold text-ink-inverse"
+          aria-label="Resep Ibu, ke beranda"
+          className="relative flex w-fit items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <span
-            aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded-full bg-accent text-label text-ink"
-          >
-            RI
-          </span>
-          Resep Ibu
+          <BrandLogo onDark className="h-10" />
         </Link>
 
         <div className="relative flex max-w-md flex-col gap-4">
-          <p className="eyebrow text-ink-inverse">Masak dengan tenang</p>
+          <p className="inline-flex w-fit items-center rounded-md border border-ink-inverse/25 bg-ink-inverse/10 px-3 py-1 eyebrow text-ink-inverse">
+            Masak dengan tenang
+          </p>
           <p className="text-h1 text-ink-inverse">
             Resep rumahan, tersimpan rapi dalam satu tempat.
           </p>
@@ -58,7 +57,9 @@ export function AuthLayout() {
             className="absolute inset-0 bg-gradient-to-t from-inverse/95 via-inverse/70 to-inverse/35"
           />
           <div className="absolute inset-0 flex flex-col justify-end gap-1 p-5">
-            <p className="eyebrow text-ink-inverse">Masak dengan tenang</p>
+            <p className="text-label font-bold tracking-[0.14em] text-ink-inverse/80 uppercase">
+              Masak dengan tenang
+            </p>
             <p className="text-h3 text-ink-inverse">Resep rumahan, tersimpan rapi.</p>
           </div>
         </div>
@@ -67,18 +68,13 @@ export function AuthLayout() {
           <div className="w-full max-w-md">
             <Link
               to="/"
-              className="mb-8 inline-flex items-center gap-2 rounded-sm text-h3 font-extrabold text-brown"
+              aria-label="Resep Ibu, ke beranda"
+              className="mb-8 inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
-              <span
-                aria-hidden="true"
-                className="grid h-9 w-9 place-items-center rounded-full bg-accent text-label text-ink"
-              >
-                RI
-              </span>
-              Resep Ibu
+              <BrandLogo className="h-9" />
             </Link>
             <Outlet />
-            <p className="mt-8 rounded-sm border border-border bg-surface px-4 py-3 text-small text-muted">
+            <p className="mt-8 rounded-md border border-border bg-surface px-4 py-3 text-small text-muted">
               Mode demo: sesi disimpan di browser ini. Ini bukan autentikasi nyata dan tidak boleh
               dipakai untuk data sungguhan.
             </p>

@@ -10,7 +10,7 @@ const PUBLIC_PAGES = [
   { name: 'detail-resep', path: '/resep/rendang-daging-sapi', heading: /Rendang Daging Sapi/ },
   { name: 'kategori', path: '/kategori', heading: /^Kategori$/ },
   { name: 'detail-kategori', path: '/kategori/minuman', heading: /^Minuman$/ },
-  { name: 'tentang', path: '/tentang', heading: /Tentang Resep Ibu/ },
+  { name: 'tentang', path: '/tentang', heading: /Resep rumahan, warisan rasa/ },
   { name: 'kontak', path: '/kontak', heading: /Hubungi kami/ },
   { name: 'masuk', path: '/masuk', heading: /^Masuk$/ },
   { name: 'daftar', path: '/daftar', heading: /Daftar akun/ },

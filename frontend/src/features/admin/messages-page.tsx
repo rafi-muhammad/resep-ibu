@@ -16,6 +16,7 @@ import type { ContactMessage } from '@/lib/api/types'
 import { MessageDetail } from './components/message-detail'
 import { MessageList } from './components/message-list'
 import { TableToolbar } from './components/table-toolbar'
+import { notifyMessagesChanged } from './use-unread-messages'
 
 const readFilterOptions = [
   { value: 'all', label: 'Semua pesan' },
@@ -93,6 +94,7 @@ export function AdminMessagesPage() {
     try {
       const updated = await repositories.contact.markRead(message.id, true)
       setMessages((items) => items.map((item) => (item.id === updated.id ? updated : item)))
+      notifyMessagesChanged()
     } catch (cause) {
       toast({
         title: 'Status baca gagal disimpan',
@@ -110,6 +112,7 @@ export function AdminMessagesPage() {
     try {
       const updated = await repositories.contact.markRead(message.id, !message.read)
       setMessages((items) => items.map((item) => (item.id === updated.id ? updated : item)))
+      notifyMessagesChanged()
       toast({
         title: updated.read ? 'Pesan ditandai sudah dibaca' : 'Pesan ditandai belum dibaca',
         description: `Status baca “${updated.subject}” sudah diperbarui.`,
@@ -143,6 +146,7 @@ export function AdminMessagesPage() {
         description: `Pesan “${deleteTarget.subject}” sudah dihapus dari kotak masuk.`,
         tone: 'success',
       })
+      notifyMessagesChanged()
       setDeleteTarget(null)
     } catch (cause) {
       toast({

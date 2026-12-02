@@ -229,15 +229,15 @@ export function ShareRecipePage() {
   }))
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <p className="eyebrow text-action">Kontribusi</p>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
+      <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <p className="eyebrow-chip">Kontribusi</p>
         <h1 className="text-h1 text-brown">Bagikan resep</h1>
-        <p className="text-body text-muted">
+        <p className="measure text-lg text-muted">
           Tulis resep rumahan kamu dengan bahan dan langkah yang jelas. Data hanya tersimpan di
           browser ini.
         </p>
-      </div>
+      </section>
 
       <form className="flex flex-col gap-6" noValidate onSubmit={handleSubmit}>
         {formError ? (
@@ -246,7 +246,10 @@ export function ShareRecipePage() {
           </Alert>
         ) : null}
 
-        <section className="flex flex-col gap-4" aria-labelledby="share-basic-title">
+        <section
+          className="flex flex-col gap-4 rounded-lg border border-border bg-white p-5 shadow-sm sm:p-6"
+          aria-labelledby="share-basic-title"
+        >
           <h2 id="share-basic-title" className="text-h3 text-brown">
             Informasi dasar
           </h2>
@@ -375,7 +378,10 @@ export function ShareRecipePage() {
           </FormField>
         </section>
 
-        <section className="flex flex-col gap-4" aria-labelledby="share-detail-title">
+        <section
+          className="flex flex-col gap-4 rounded-lg border border-border bg-white p-5 shadow-sm sm:p-6"
+          aria-labelledby="share-detail-title"
+        >
           <h2 id="share-detail-title" className="text-h3 text-brown">
             Detail resep
           </h2>
@@ -463,7 +469,10 @@ export function ShareRecipePage() {
           </div>
         </section>
 
-        <section className="flex flex-col gap-4" aria-labelledby="share-photo-title">
+        <section
+          className="flex flex-col gap-4 rounded-lg border border-border bg-white p-5 shadow-sm sm:p-6"
+          aria-labelledby="share-photo-title"
+        >
           <h2 id="share-photo-title" className="text-h3 text-brown">
             Foto resep
           </h2>

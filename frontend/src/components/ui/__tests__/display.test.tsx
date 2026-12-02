@@ -14,7 +14,7 @@ describe('Card', () => {
 
     const card = screen.getByText('Isi kartu').closest('article')
     expect(card).not.toBeNull()
-    expect(card).toHaveClass('rounded-md')
+    expect(card).toHaveClass('rounded-lg')
     expect(card).toHaveClass('p-5')
   })
 
@@ -34,7 +34,7 @@ describe('Card', () => {
 describe('Badge', () => {
   it.each([
     ['neutral', 'bg-surface'],
-    ['accent', 'bg-accent'],
+    ['accent', 'bg-action'],
     ['success', 'bg-success'],
     ['danger', 'bg-danger'],
   ] as const)('menerapkan kelas tone %s', (tone, expected) => {
@@ -52,7 +52,7 @@ describe('Badge', () => {
 
   /*
    * Rasio kontras terukur (WCAG AA, minimal 4,5:1 untuk teks kecil):
-   * neutral 13,90:1 · accent 6,14:1 · success 5,90:1 · danger 6,87:1.
+   * neutral 13,90:1 · accent 5,34:1 · success 5,90:1 · danger 6,87:1.
    * Semua kombinasi teks/latar badge lulus AA.
    */
   it('mempertahankan pasangan warna teks dan latar untuk kontras AA', () => {
@@ -67,7 +67,7 @@ describe('Badge', () => {
 
     const badges = Array.from(container.querySelectorAll('span'))
     expect(badges[0]).toHaveClass('text-ink')
-    expect(badges[1]).toHaveClass('text-ink')
+    expect(badges[1]).toHaveClass('text-ink-inverse')
     expect(badges[2]).toHaveClass('text-ink-inverse')
     expect(badges[3]).toHaveClass('text-ink-inverse')
   })

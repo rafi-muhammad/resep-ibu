@@ -27,8 +27,8 @@ export function AccountLayout() {
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'flex min-h-11 items-center rounded-sm px-3 text-small font-bold transition-colors duration-fast',
-                        active ? 'bg-surface text-brown' : 'text-brown hover:bg-surface/60',
+                        'flex min-h-11 items-center rounded-full px-4 text-small font-bold transition-colors duration-fast',
+                        active ? 'bg-surface-strong text-brown' : 'text-brown hover:bg-surface/60',
                       )}
                     >
                       {item.label}

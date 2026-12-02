@@ -4,18 +4,18 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 ## Ketentuan global
 
-| Aspek | Aturan |
-| --- | --- |
-| Judul dokumen | `${Judul Halaman} · Resep Ibu` |
-| Landmark | Satu `<main>`, header dan footer semantik, skip link ke konten |
-| Fokus | Setelah navigasi, fokus pindah ke `h1` atau awal `<main>` |
-| Scroll | Kembali ke atas saat route berubah, kecuali navigasi dengan state |
-| Loading | Skeleton untuk daftar; spinner pada tombol submit |
-| Error | Pesan manusiawi + tombol coba lagi; tidak menampilkan stack trace |
-| Empty | Ilustrasi/ikon ringan + penjelasan + aksi keluar dari kondisi kosong |
-| Responsif | 390, 768, 1024, 1440 px tanpa overflow horizontal |
-| Bahasa | Indonesia, nada hangat dan langsung |
-| Data | Hanya lewat repository; tidak ada fixture di komponen |
+| Aspek         | Aturan                                                               |
+| ------------- | -------------------------------------------------------------------- |
+| Judul dokumen | `${Judul Halaman} · Resep Ibu`                                       |
+| Landmark      | Satu `<main>`, header dan footer semantik, skip link ke konten       |
+| Fokus         | Setelah navigasi, fokus pindah ke `h1` atau awal `<main>`            |
+| Scroll        | Kembali ke atas saat route berubah, kecuali navigasi dengan state    |
+| Loading       | Skeleton untuk daftar; spinner pada tombol submit                    |
+| Error         | Pesan manusiawi + tombol coba lagi; tidak menampilkan stack trace    |
+| Empty         | Ilustrasi/ikon ringan + penjelasan + aksi keluar dari kondisi kosong |
+| Responsif     | 390, 768, 1024, 1440 px tanpa overflow horizontal                    |
+| Bahasa        | Indonesia, nada hangat dan langsung                                  |
+| Data          | Hanya lewat repository; tidak ada fixture di komponen                |
 
 ---
 
@@ -24,6 +24,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** memperkenalkan Resep Ibu dan mengantar ke pencarian atau kategori.
 
 **Section**
+
 1. Hero dua kolom: teks (eyebrow, H1, lead, search) + foto besar. Di mobile foto di atas atau di belakang teks dengan scrim.
 2. Statistik ringkas: jumlah resep dan kategori dari data.
 3. Resep populer: 5 kartu + tautan "Lihat semua".
@@ -48,6 +49,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** menelusuri, mencari, dan memfilter seluruh resep.
 
 **Layout**
+
 - Page header: H1 "Semua resep", jumlah hasil.
 - Toolbar: panel putih berisi search (debounce 300 ms), select kategori, select urutan (Terbaru, Populer, A–Z), tombol reset, lalu baris chip "Filter cepat" dengan jumlah resep per kategori.
 - Grid 12 kartu per halaman.
@@ -84,6 +86,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** menyajikan resep lengkap dan mendorong pengguna menyimpan atau membagikan.
 
 **Layout**
+
 1. Breadcrumb: Beranda / Kategori / Judul.
 2. Header: badge kategori, H1, penulis + tanggal, aksi simpan dan salin tautan.
 3. Foto utama 4:3.
@@ -94,6 +97,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 8. Resep terkait: 3 kartu dari kategori sama.
 
 **Interaksi**
+
 - Simpan: jika belum login → `/masuk?returnTo=/resep/:slug`; jika sudah → toggle dan toast.
 - Salin tautan: `navigator.clipboard` dengan fallback dan toast.
 - Kategori membuka `/kategori/:slug`.
@@ -137,14 +141,15 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** menjelaskan misi dan orang di balik Resep Ibu.
 
 **Section**
+
 1. Hero dua kolom: H1, paragraf pembuka, CTA "Jelajahi resep"/"Kirim masukan", dan foto suasana dapur.
 2. Statistik dari data demo: jumlah resep aktif, kategori, dan anggota tim.
 3. Cerita proyek (2–3 paragraf, tanpa klaim yang tidak terbukti).
 4. Nilai: 3 kartu (mis. "Resep yang bisa diikuti", "Bahan sehari-hari", "Ditulis dengan jujur").
-5. Tim: 3 kartu placeholder netral (foto inisial/ilustrasi, nama peran, deskripsi singkat).
+5. Tim: 3 kartu anggota (foto, nama, peran, deskripsi singkat, keahlian).
 6. Banner CTA ke `/kontak`.
 
-**Catatan:** tidak ada alamat, nomor telepon, atau nama orang yang belum dikonfirmasi. Data tim berasal dari mock dan ditandai placeholder di admin.
+**Catatan:** tidak ada alamat atau nomor telepon yang ditampilkan. Nama dan peran tim mengikuti konten halaman Tentang yang telah dikonfirmasi: Rafi Muhammad (Full Stack Developer), Ardar Azizah (System Analyst), dan Muhammad Rahmad Jalaludin (UI/UX Designer). Data tim tetap berasal dari mock dan dapat diubah lewat admin.
 
 **AC:** tidak ada gambar rusak; tautan kontak bekerja.
 
@@ -204,7 +209,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **Layout:** sidebar akun (Data pribadi, Keamanan, Resep saya, Disimpan) + panel form.
 
-**Field:** nama, email (read-only atau dapat diubah dengan validasi), bio (maks 300), avatar (pilihan preset, bukan upload nyata).
+**Field:** nama, email (read-only atau dapat diubah dengan validasi), bio (maks 300), avatar (pilihan preset atau unggah foto demo yang disimpan sebagai data URL di browser).
 
 **Aksi:** simpan; reset ke nilai awal; toast sukses.
 
@@ -249,6 +254,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 **Tujuan:** mengumpulkan resep dari pengguna.
 
 **Section form**
+
 1. Informasi dasar: judul, kategori, ringkasan.
 2. Detail: waktu persiapan, waktu masak, porsi, kesulitan.
 3. Bahan: repeater baris teks + tombol tambah/hapus; minimal 3.
@@ -313,11 +319,11 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 ## 20. Admin — pesan — `/admin/pesan`
 
-**Isi:** daftar pesan (pengirim, subjek, tanggal, status baca) + panel detail.
+**Isi:** daftar pesan (pengirim, subjek, tanggal, status baca) + panel detail. Menu **Pesan** di sidebar admin menampilkan lencana angka pesan yang belum dibaca dan diperbarui langsung setelah status baca berubah.
 
 **Aksi:** tandai dibaca/belum, hapus dengan konfirmasi, tautan mailto opsional (jika email valid).
 
-**AC:** status baca bertahan; pesan baru dari `/kontak` muncul paling atas.
+**AC:** status baca bertahan; lencana belum dibaca akurat; pesan baru dari `/kontak` muncul paling atas.
 
 ---
 

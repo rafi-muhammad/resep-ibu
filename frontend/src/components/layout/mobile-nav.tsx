@@ -17,7 +17,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
   const logout = useLogout()
 
   const accountLinkClass =
-    'flex min-h-11 items-center rounded-sm px-3 text-body font-bold text-brown hover:bg-surface/60'
+    'flex min-h-11 items-center rounded-full px-4 text-body font-bold text-brown hover:bg-surface/60'
 
   return (
     <Dialog open={open} onClose={onClose} title="Menu navigasi" size="sm">
@@ -33,8 +33,8 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   onClick={onClose}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center rounded-sm px-3 text-body font-bold transition-colors duration-fast',
-                    active ? 'bg-surface text-brown' : 'text-brown hover:bg-surface/60',
+                    'flex min-h-11 items-center rounded-full px-4 text-body font-bold transition-colors duration-fast',
+                    active ? 'bg-surface-strong text-brown' : 'text-brown hover:bg-surface/60',
                   )}
                 >
                   {item.label}

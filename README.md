@@ -2,12 +2,12 @@
 
 Modernisasi situs resep masakan rumahan **Resep Ibu** dari Vanilla PHP/MySQL menjadi aplikasi web modern.
 
-Pengembangan dibagi dua fase dan **hanya Phase 1 yang sedang dikerjakan**:
+Pengembangan dibagi dua fase. **Phase 1 sudah selesai** dan siap menjadi acuan handoff; Phase 2 belum dijalankan sebagai bagian dari penutupan ini.
 
-| Fase | Isi | Status |
-| --- | --- | --- |
-| Phase 1 | Frontend React + TypeScript + Vite + Tailwind, data mock | Perencanaan selesai, implementasi belum dimulai |
-| Phase 2 | Backend Laravel + SQLite + API + autentikasi | Belum dimulai |
+| Fase    | Isi                                                      | Status                                                              |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
+| Phase 1 | Frontend React + TypeScript + Vite + Tailwind, data mock | **Selesai** — lihat [laporan QA](docs/project/phase-1-qa-report.md) |
+| Phase 2 | Backend Laravel + database + API + autentikasi           | Belum dijalankan                                                    |
 
 ## Struktur repositori
 
@@ -15,8 +15,8 @@ Pengembangan dibagi dua fase dan **hanya Phase 1 yang sedang dikerjakan**:
 resep-ibu/
   legacy/      Arsip situs PHP asli, tidak diubah isinya
   frontend/    Aplikasi React (Phase 1)
-  docs/        Audit, PRD, desain, arsitektur, traceability
-  backend/     Laravel (Phase 2, belum dibuat)
+  docs/        Audit, PRD, desain, arsitektur, traceability, laporan QA
+  backend/     Fondasi Laravel (Phase 2, belum diaktifkan oleh frontend Phase 1)
 ```
 
 `legacy/` dipertahankan sebagai bukti historis dan sumber audit. Jangan menjalankan atau men-deploy kode legacy.
@@ -33,6 +33,7 @@ resep-ibu/
 - [Inventaris komponen](docs/design/component-inventory.md)
 - [Arsitektur frontend](docs/architecture/frontend-architecture.md)
 - [Traceability issue](docs/project/issue-traceability.md)
+- [Laporan QA & handoff Phase 1](docs/project/phase-1-qa-report.md)
 
 ## Prasyarat
 
@@ -40,7 +41,7 @@ resep-ibu/
 - npm 10 atau lebih baru
 - Git
 
-Perintah frontend akan tersedia setelah issue `M1-01` selesai:
+Perintah frontend:
 
 ```bash
 cd frontend

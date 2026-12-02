@@ -45,10 +45,10 @@ describe('Pagination', () => {
     await user.click(screen.getByRole('button', { name: 'Halaman 5' }))
     expect(onChange).toHaveBeenCalledWith(5)
 
-    await user.click(screen.getByRole('button', { name: 'Halaman berikutnya' }))
+    await user.click(screen.getByRole('button', { name: 'Selanjutnya' }))
     expect(onChange).toHaveBeenCalledWith(5)
 
-    await user.click(screen.getByRole('button', { name: 'Halaman sebelumnya' }))
+    await user.click(screen.getByRole('button', { name: 'Sebelumnya' }))
     expect(onChange).toHaveBeenCalledWith(3)
   })
 
@@ -64,11 +64,11 @@ describe('Pagination', () => {
 
   it('menonaktifkan tombol sebelumnya dan berikutnya di batas', () => {
     const { rerender } = render(<Pagination page={1} totalPages={3} onChange={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Halaman sebelumnya' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Halaman berikutnya' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Sebelumnya' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Selanjutnya' })).toBeEnabled()
 
     rerender(<Pagination page={3} totalPages={3} onChange={() => {}} />)
-    expect(screen.getByRole('button', { name: 'Halaman berikutnya' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Selanjutnya' })).toBeDisabled()
   })
 
   it('tidak merender apa pun bila hanya satu halaman', () => {

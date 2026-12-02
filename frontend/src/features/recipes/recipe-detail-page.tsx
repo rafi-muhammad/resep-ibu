@@ -154,7 +154,7 @@ export function RecipeDetailPage() {
   ]
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
       <Breadcrumbs
         items={[
           { label: 'Beranda', to: '/' },
@@ -163,43 +163,45 @@ export function RecipeDetailPage() {
         ]}
       />
 
-      <header className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-3">
-          {category ? (
-            <Link
-              to={`/kategori/${category.slug}`}
-              className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              <Badge tone="accent">{category.name}</Badge>
-            </Link>
-          ) : (
-            <Badge tone="accent">Resep</Badge>
-          )}
-          <span className="text-small text-muted">Diterbitkan {published}</span>
-          <RecipeRating rating={recipe.rating} ratingCount={recipe.ratingCount} />
-        </div>
-
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex max-w-3xl flex-col gap-3">
-            <h1 className="text-h1 text-brown">{recipe.title}</h1>
-            <p className="text-lg text-muted">{recipe.excerpt}</p>
-
-            {author ? (
-              <div className="mt-1 flex items-center gap-3">
-                <img
-                  src={author.avatar}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-full object-cover"
-                />
-                <div className="flex flex-col">
-                  <span className="text-small font-bold text-brown">{author.name}</span>
-                  <span className="text-small text-muted">Kontributor resep</span>
-                </div>
-              </div>
-            ) : null}
+      <section
+        aria-label="Ringkasan hidangan"
+        className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center"
+      >
+        <header className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center gap-3">
+            {category ? (
+              <Link
+                to={`/kategori/${category.slug}`}
+                className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <Badge tone="accent">{category.name}</Badge>
+              </Link>
+            ) : (
+              <Badge tone="accent">Resep</Badge>
+            )}
+            <RecipeRating rating={recipe.rating} ratingCount={recipe.ratingCount} />
           </div>
+
+          <h1 className="max-w-2xl text-h1 text-brown">{recipe.title}</h1>
+          <p className="measure text-lg text-muted">{recipe.excerpt}</p>
+
+          {author ? (
+            <div className="flex items-center gap-3">
+              <img
+                src={author.avatar}
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 rounded-full border-2 border-white object-cover shadow-sm"
+              />
+              <div className="flex flex-col">
+                <span className="text-small font-bold text-brown">{author.name}</span>
+                <span className="text-label text-muted">Diterbitkan {published}</span>
+              </div>
+            </div>
+          ) : (
+            <span className="text-small text-muted">Diterbitkan {published}</span>
+          )}
 
           <div className="flex flex-wrap gap-3">
             <SaveRecipeButton
@@ -210,30 +212,38 @@ export function RecipeDetailPage() {
             />
             <ShareRecipeButton onCopy={() => void handleShare()} />
           </div>
-        </div>
-      </header>
+        </header>
 
-      <img
-        src={recipe.image}
-        alt={`Foto hidangan untuk resep ${recipe.title}`}
-        width={1200}
-        height={900}
-        className="aspect-[4/3] max-h-[560px] w-full rounded-lg object-cover"
-      />
+        <div className="relative overflow-hidden rounded-2xl border-4 border-white shadow-lg">
+          <img
+            src={recipe.image}
+            alt={`Foto hidangan untuk resep ${recipe.title}`}
+            width={1200}
+            height={900}
+            className="aspect-[4/3] h-full w-full object-cover"
+          />
+        </div>
+      </section>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6">
           <section aria-label="Tentang resep" className="flex flex-col gap-3">
             <h2 className="text-h2 text-brown">Tentang resep ini</h2>
-            <p className="text-body text-ink">{recipe.story}</p>
+            <p className="measure text-body leading-relaxed text-ink">{recipe.story}</p>
           </section>
 
-          <section aria-label="Bahan-bahan" className="flex flex-col gap-4">
+          <section
+            aria-label="Bahan-bahan"
+            className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-7"
+          >
             <h2 className="text-h2 text-brown">Bahan-bahan</h2>
             <IngredientList groups={recipe.ingredients} />
           </section>
 
-          <section aria-label="Langkah memasak" className="flex flex-col gap-4">
+          <section
+            aria-label="Langkah memasak"
+            className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-7"
+          >
             <h2 className="text-h2 text-brown">Langkah memasak</h2>
             <StepList steps={recipe.steps} />
           </section>
@@ -243,7 +253,7 @@ export function RecipeDetailPage() {
           aria-label="Ringkasan resep"
           className="order-first lg:sticky lg:top-24 lg:order-none"
         >
-          <Card className="flex flex-col gap-3">
+          <Card padding="lg" className="flex flex-col gap-4">
             <h2 className="text-h3 text-brown">Ringkasan</h2>
             <RecipeRating
               rating={recipe.rating}
@@ -268,6 +278,7 @@ export function RecipeDetailPage() {
       {related.length > 0 ? (
         <section aria-label="Resep terkait" className="flex flex-col gap-5">
           <SectionHeader
+            eyebrow="Lanjut Memasak"
             title="Resep terkait"
             description="Masakan lain dari kategori yang sama."
             action={

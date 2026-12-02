@@ -52,7 +52,17 @@ export function RecipeListPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader eyebrow="Katalog" title="Semua resep" description={resultLabel} />
+      <PageHeader
+        eyebrow="Katalog Resep"
+        title="Semua resep rumahan"
+        description={
+          <>
+            Temukan aneka masakan lezat sehari-hari dari dapur Nusantara. Tersedia{' '}
+            <strong className="font-extrabold text-brown">{resultLabel}</strong> untuk kehangatan
+            meja makan keluarga Anda.
+          </>
+        }
+      />
 
       <RecipeFilters
         q={params.q}
