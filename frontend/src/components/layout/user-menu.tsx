@@ -5,6 +5,7 @@ import { Avatar, LinkButton } from '@/components/ui'
 export interface UserMenuUser {
   name: string
   role: 'user' | 'admin'
+  avatar?: string
 }
 
 export interface UserMenuProps {
@@ -19,12 +20,12 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
       <div className="flex items-center gap-2">
         <Link
           to="/masuk"
-          className="inline-flex min-h-11 items-center rounded-sm px-2 text-small font-bold text-brown hover:underline"
+          className="inline-flex min-h-11 items-center rounded-full px-3 text-small font-bold text-brown hover:bg-surface"
         >
           Masuk
         </Link>
-        <LinkButton to="/daftar" size="sm" variant="secondary">
-          Daftar
+        <LinkButton to="/daftar" size="sm" variant="primary">
+          Daftar Gratis
         </LinkButton>
       </div>
     )
@@ -35,16 +36,16 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
       {user.role === 'admin' ? (
         <Link
           to="/admin"
-          className="inline-flex min-h-11 items-center rounded-sm px-2 text-small font-bold text-brown hover:underline"
+          className="inline-flex min-h-11 items-center rounded-full px-3 text-small font-bold text-brown hover:bg-surface"
         >
           Admin
         </Link>
       ) : null}
       <Link
         to="/profil"
-        className="inline-flex min-h-11 items-center gap-2 rounded-sm px-2 text-small font-bold text-brown hover:bg-surface/60"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-small font-bold text-brown hover:bg-surface/60"
       >
-        <Avatar name={user.name} size="sm" />
+        <Avatar src={user.avatar} name={user.name} size="sm" />
         <span className="hidden max-w-32 truncate xl:inline" title={user.name}>
           {user.name}
         </span>
@@ -53,7 +54,7 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
         <button
           type="button"
           onClick={onLogout}
-          className="inline-flex min-h-11 items-center rounded-sm px-2 text-small font-bold text-brown hover:underline"
+          className="inline-flex min-h-11 items-center rounded-full px-3 text-small font-bold text-brown hover:bg-surface"
         >
           Keluar
         </button>

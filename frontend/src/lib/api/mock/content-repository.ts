@@ -8,11 +8,24 @@ import { simulateLatency } from './latency'
 import type { DemoStore } from './store'
 import { createId } from './utils'
 
-const contentSeed: ContentState = { about: seedAbout, team: seedTeam }
+const CONTENT_SEED_VERSION = 2
+const contentSeed: ContentState = {
+  about: seedAbout,
+  team: seedTeam,
+  seedVersion: CONTENT_SEED_VERSION,
+}
 
 export function createContentRepository(store: DemoStore): ContentRepository {
   function readContent() {
-    return store.read('content', contentSeed)
+    const content = store.read('content', contentSeed)
+
+    // Data lama (sebelum konten tim dikonfirmasi) diganti sekali dengan seed terbaru.
+    if (content.seedVersion !== CONTENT_SEED_VERSION) {
+      writeContent(contentSeed)
+      return contentSeed
+    }
+
+    return content
   }
 
   function writeContent(content: ContentState) {

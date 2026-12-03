@@ -1,55 +1,57 @@
 import type { AboutContent, TeamMember } from '@/lib/api/types'
 
 export const seedAbout: AboutContent = {
-  title: 'Tentang Resep Ibu',
+  title: 'Resep rumahan, warisan rasa untuk keluarga tercinta.',
   intro:
-    'Resep Ibu adalah kumpulan resep masakan rumahan yang disusun agar mudah diikuti siapa saja.',
+    'Resep Ibu adalah kumpulan resep masakan rumahan autentik yang disusun terstruktur agar mudah diikuti siapa saja. Dimulai dari kepedulian mendalam terhadap resep-resep keluarga yang seringkali tersimpan dalam catatan kertas usang dan ingatan para ibu.',
   story: [
-    'Situs ini dibangun kembali dari arsip lama menjadi antarmuka yang lebih rapi dan mudah diakses.',
-    'Setiap resep menampilkan bahan dan langkah dalam bentuk terstruktur, sehingga bisa dibaca dengan nyaman di ponsel maupun desktop.',
-    'Seluruh data pada Phase 1 adalah data demo. Tidak ada klaim, angka, atau nama orang nyata di dalamnya.',
+    'Situs ini dibangun kembali dari arsip resep lama menjadi antarmuka ramah pengguna yang rapi dan mudah diakses. Setiap resep menampilkan bahan dan tahapan dalam format terstruktur, sehingga bisa dibaca dengan nyaman di ponsel saat memasak di dapur maupun layar laptop.',
+    '"Setiap hidangan memiliki cerita, dan setiap dapur rumah adalah tempat kenangan hangat tercipta."',
   ],
   values: [
     {
-      title: 'Jelas',
-      description: 'Bahan dan langkah ditulis ringkas agar mudah diikuti.',
+      title: 'Jelas & Teruji',
+      description:
+        'Bahan dan langkah ditulis ringkas, takaran presisi dengan bahan lokal yang mudah dijumpai di pasar dekat rumah agar ramah pemula.',
     },
     {
-      title: 'Ramah keluarga',
-      description: 'Porsi dan waktu memasak disesuaikan untuk masakan sehari-hari.',
+      title: 'Ramah Keluarga',
+      description:
+        'Porsi, tingkat kepedasan, dan estimasi waktu memasak disesuaikan untuk kebutuhan santap harian seluruh anggota keluarga.',
     },
     {
-      title: 'Terbuka',
-      description: 'Konten demo dapat diubah dan diuji tanpa backend.',
+      title: 'Terbuka & Berbagi',
+      description:
+        'Khazanah rasa dirawat secara inklusif. Resep dapat diakses bebas tanpa sekat, dan siapa pun dapat mengirimkan resep khas daerahnya.',
     },
   ],
 }
 
-/** Tiga anggota tim placeholder netral, tanpa nama orang nyata. */
+/** Tiga anggota tim di balik layar Resep Ibu. */
 export const seedTeam: TeamMember[] = [
   {
-    id: 'team-redaksi',
-    name: 'Redaksi Resep Ibu',
-    role: 'Penyunting resep',
-    bio: 'Menyusun dan merapikan naskah resep.',
+    id: 'team-rafi',
+    name: 'Rafi Muhammad',
+    role: 'Full Stack Developer',
+    bio: 'Pengembang aplikasi dan infrastruktur web Resep Ibu secara menyeluruh dari antarmuka pengguna hingga sistem database.',
     avatar: '/media/avatars/default.webp',
     status: 'active',
     order: 1,
   },
   {
-    id: 'team-dapur',
-    name: 'Dapur Uji Resep',
-    role: 'Penguji resep',
-    bio: 'Menguji takaran dan langkah memasak.',
+    id: 'team-ardar',
+    name: 'Ardar Azizah',
+    role: 'System Analyst',
+    bio: 'Menganalisis kebutuhan sistem, arsitektur data resep, dan alur integrasi fitur agar platform berjalan optimal dan terstruktur.',
     avatar: '/media/avatars/default.webp',
     status: 'active',
     order: 2,
   },
   {
-    id: 'team-komunitas',
-    name: 'Komunitas Resep Ibu',
-    role: 'Komunitas',
-    bio: 'Mengumpulkan masukan dari pembaca.',
+    id: 'team-rahmad',
+    name: 'Muhammad Rahmad Jalaludin',
+    role: 'UI/UX Designer',
+    bio: 'Merancang pengalaman pengguna yang intuitif, tata letak visual hangat bertema kuliner Nusantara, dan sistem desain yang konsisten.',
     avatar: '/media/avatars/default.webp',
     status: 'active',
     order: 3,

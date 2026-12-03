@@ -24,6 +24,7 @@ export function createContactRepository(store: DemoStore): ContactRepository {
         id: createId('message'),
         name: input.name.trim(),
         email: input.email.trim().toLowerCase(),
+        topic: input.topic,
         subject: input.subject.trim(),
         message: input.message.trim(),
         read: false,

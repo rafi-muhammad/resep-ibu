@@ -144,6 +144,8 @@ export function createRecipeRepository(store: DemoStore): RecipeRepository {
         steps: input.steps,
         status: input.status ?? 'draft',
         popularity: 0,
+        rating: 0,
+        ratingCount: 0,
         publishedAt: nowIso(),
       }
 

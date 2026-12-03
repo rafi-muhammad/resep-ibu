@@ -1,3 +1,5 @@
+import { isUploadedAvatar } from '@/lib/image-upload'
+
 export const PROFILE_LIMITS = {
   nameMin: 2,
   nameMax: 80,
@@ -28,7 +30,7 @@ export interface AvatarPreset {
   label: string
 }
 
-/** Preset avatar bawaan; Phase 1 tidak mengunggah berkas pengguna. */
+/** Preset avatar bawaan; selain preset, pengguna dapat mengunggah foto demo. */
 export const AVATAR_PRESETS: AvatarPreset[] = [
   { src: '/media/avatars/default.webp', label: 'Avatar bawaan' },
   { src: '/media/avatars/preset-1.webp', label: 'Preset satu' },
@@ -67,8 +69,9 @@ export function validateProfile(values: ProfileValues): ProfileErrors {
     errors.bio = `Bio maksimal ${PROFILE_LIMITS.bioMax} karakter.`
   }
 
-  if (!AVATAR_PRESETS.some((preset) => preset.src === values.avatar)) {
-    errors.avatar = 'Pilih salah satu avatar yang tersedia.'
+  const isPreset = AVATAR_PRESETS.some((preset) => preset.src === values.avatar)
+  if (!isPreset && !isUploadedAvatar(values.avatar)) {
+    errors.avatar = 'Pilih salah satu avatar yang tersedia atau unggah foto baru.'
   }
 
   return errors

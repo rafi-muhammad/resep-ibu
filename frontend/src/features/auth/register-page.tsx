@@ -107,7 +107,7 @@ export function RegisterPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <p className="eyebrow text-action">Akun</p>
+        <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Daftar akun</h1>
         <p className="text-body text-muted">
           Buat akun demo untuk menyimpan resep dan mengirim kontribusi.

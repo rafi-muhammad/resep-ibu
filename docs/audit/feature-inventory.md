@@ -92,7 +92,7 @@ Dokumen ini memetakan setiap fitur yang terbukti ada, rusak, atau hanya tersirat
 
 ## 7. Fitur yang sengaja tidak dibawa
 
-- Rating bintang dan ulasan.
+- Input rating bintang dan ulasan interaktif. Rating demo read-only (`rating`, `ratingCount`) ditambahkan pada M6-01 untuk ditampilkan saja.
 - Komentar.
 - Penghitung dan metrik viewer.
 - Lupa password, reset password, verifikasi email.

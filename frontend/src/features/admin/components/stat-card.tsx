@@ -15,7 +15,7 @@ export function StatCard({ label, value, hint, icon: Icon, className }: StatCard
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 rounded-md border border-border bg-white p-5 shadow-sm',
+        'flex flex-col gap-3 rounded-lg border border-border bg-white p-5 shadow-sm',
         className,
       )}
     >

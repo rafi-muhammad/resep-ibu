@@ -215,10 +215,15 @@ export function AdminUsersPage() {
             onQueryChange={setQuery}
             queryLabel="Cari pengguna"
             queryPlaceholder="Cari nama atau email…"
-            filterLabel="Status akun"
-            filterValue={statusFilter}
-            filterOptions={statusOptions}
-            onFilterChange={setStatusFilter}
+            filters={[
+              {
+                id: 'admin-user-status',
+                label: 'Status akun',
+                value: statusFilter,
+                options: statusOptions,
+                onChange: setStatusFilter,
+              },
+            ]}
             resultLabel={`${filtered.length} dari ${users.length} pengguna`}
           />
 

@@ -1,19 +1,11 @@
-import { Mail, ShieldCheck } from 'lucide-react'
+import { CircleHelp, Mail, ShieldCheck } from 'lucide-react'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 
-import {
-  Alert,
-  Button,
-  Card,
-  Checkbox,
-  FormField,
-  Input,
-  PageHeader,
-  Textarea,
-} from '@/components/ui'
+import { Alert, Button, Card, Checkbox, FormField, Input, Select, Textarea } from '@/components/ui'
 import { repositories } from '@/lib/api'
 import type { ContactMessage } from '@/lib/api/types'
+import { CONTACT_TOPIC_OPTIONS, contactTopicLabel } from '@/lib/contact-topics'
 
 import {
   CONTACT_FIELD_ORDER,
@@ -27,10 +19,29 @@ import {
 const initialValues: ContactFormValues = {
   name: '',
   email: '',
+  topic: '',
   subject: '',
   message: '',
   consent: false,
 }
+
+const faqItems = [
+  {
+    question: 'Apakah pesan benar-benar terkirim?',
+    answer:
+      'Tidak. Pada Phase 1 pesan hanya disimpan di perangkat ini untuk ditinjau di panel admin demo.',
+  },
+  {
+    question: 'Kapan saya mendapat balasan?',
+    answer:
+      'Belum ada balasan email karena layanan email belum tersedia. Formulir ini hanya untuk menguji alur demo.',
+  },
+  {
+    question: 'Data apa yang disimpan?',
+    answer:
+      'Hanya nama, email, topik, subjek, dan pesan yang kamu isi. Data tersimpan di penyimpanan lokal browser dan dapat dihapus lewat reset data demo.',
+  },
+]
 
 type SubmitStatus = 'idle' | 'submitting' | 'success'
 
@@ -53,7 +64,9 @@ export function ContactPage() {
     })
   }
 
-  function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+  function handleChange(
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) {
     update(event.target.name as ContactField, event.target.value)
   }
 
@@ -86,12 +99,15 @@ export function ContactPage() {
       return
     }
 
+    if (!values.topic) return
+
     setStatus('submitting')
 
     try {
       const message = await repositories.contact.create({
         name: values.name.trim(),
         email: values.email.trim(),
+        topic: values.topic,
         subject: values.subject.trim(),
         message: values.message.trim(),
       })
@@ -116,19 +132,38 @@ export function ContactPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        eyebrow="Kontak"
-        title="Hubungi kami"
-        description="Kirim pertanyaan, masukan, atau laporan tentang resep. Formulir ini adalah bagian dari demo Phase 1."
-      />
+      <section
+        aria-label="Pengantar kontak"
+        className="grid gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+      >
+        <div className="flex flex-col gap-4">
+          <p className="eyebrow-chip">Kontak</p>
+          <h1 className="max-w-2xl text-h1 text-brown">Hubungi kami</h1>
+          <p className="max-w-2xl text-lg text-ink">
+            Kirim pertanyaan, masukan, atau laporan tentang resep. Formulir ini adalah bagian dari
+            demo Phase 1.
+          </p>
+        </div>
+        <ul className="flex flex-col gap-2 text-small text-brown">
+          {['Tanpa email nyata', 'Tersimpan di perangkat ini', 'Ditinjau di panel admin demo'].map(
+            (item) => (
+              <li key={item} className="flex items-center gap-2">
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 text-action" />
+                {item}
+              </li>
+            ),
+          )}
+        </ul>
+      </section>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
         <div className="flex flex-col gap-5">
           {status === 'success' && sent ? (
             <Card padding="lg" className="flex flex-col gap-5">
               <Alert tone="success" title="Pesan terkirim (demo)">
-                Pesan dengan subjek “{sent.subject}” tersimpan di kotak masuk demo. Pengelola dapat
-                melihatnya di panel admin. Tidak ada email yang benar-benar dikirim.
+                Pesan dengan topik “{contactTopicLabel(sent.topic)}” dan subjek “{sent.subject}”
+                tersimpan di kotak masuk demo. Pengelola dapat melihatnya di panel admin. Tidak ada
+                email yang benar-benar dikirim.
               </Alert>
               <div>
                 <Button variant="secondary" onClick={resetForm}>
@@ -156,56 +191,78 @@ export function ContactPage() {
                   </Alert>
                 ) : null}
 
-                <FormField
-                  id="contact-name"
-                  label="Nama"
-                  required
-                  error={errors.name}
-                  hint={`${CONTACT_LIMITS.nameMin}–${CONTACT_LIMITS.nameMax} karakter.`}
-                >
-                  <Input
-                    name="name"
-                    value={values.name}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('name')}
-                    autoComplete="name"
-                    disabled={submitting}
-                  />
-                </FormField>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FormField
+                    id="contact-name"
+                    label="Nama"
+                    required
+                    error={errors.name}
+                    hint={`${CONTACT_LIMITS.nameMin}–${CONTACT_LIMITS.nameMax} karakter.`}
+                  >
+                    <Input
+                      name="name"
+                      value={values.name}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('name')}
+                      autoComplete="name"
+                      disabled={submitting}
+                    />
+                  </FormField>
 
-                <FormField
-                  id="contact-email"
-                  label="Email"
-                  required
-                  error={errors.email}
-                  hint="Dipakai hanya untuk membalas pesan demo ini."
-                >
-                  <Input
-                    name="email"
-                    type="email"
-                    value={values.email}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('email')}
-                    autoComplete="email"
-                    disabled={submitting}
-                  />
-                </FormField>
+                  <FormField
+                    id="contact-email"
+                    label="Email"
+                    required
+                    error={errors.email}
+                    hint="Dipakai hanya untuk membalas pesan demo ini."
+                  >
+                    <Input
+                      name="email"
+                      type="email"
+                      value={values.email}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('email')}
+                      autoComplete="email"
+                      disabled={submitting}
+                    />
+                  </FormField>
+                </div>
 
-                <FormField
-                  id="contact-subject"
-                  label="Subjek"
-                  required
-                  error={errors.subject}
-                  hint={`${CONTACT_LIMITS.subjectMin}–${CONTACT_LIMITS.subjectMax} karakter.`}
-                >
-                  <Input
-                    name="subject"
-                    value={values.subject}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('subject')}
-                    disabled={submitting}
-                  />
-                </FormField>
+                <div className="grid gap-5 sm:grid-cols-[220px_minmax(0,1fr)]">
+                  <FormField
+                    id="contact-topic"
+                    label="Topik pesan"
+                    required
+                    error={errors.topic}
+                    hint="Pilih topik yang paling sesuai."
+                  >
+                    <Select
+                      name="topic"
+                      value={values.topic}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('topic')}
+                      options={CONTACT_TOPIC_OPTIONS}
+                      placeholder="Pilih topik"
+                      disabled={submitting}
+                    />
+                  </FormField>
+
+                  <FormField
+                    id="contact-subject"
+                    label="Subjek"
+                    required
+                    error={errors.subject}
+                    hint={`${CONTACT_LIMITS.subjectMin}–${CONTACT_LIMITS.subjectMax} karakter.`}
+                  >
+                    <Input
+                      name="subject"
+                      value={values.subject}
+                      onChange={handleChange}
+                      onBlur={() => handleBlur('subject')}
+                      disabled={submitting}
+                    />
+                  </FormField>
+                </div>
 
                 <FormField
                   id="contact-message"
@@ -259,10 +316,10 @@ export function ContactPage() {
         </div>
 
         <aside aria-label="Informasi kontak" className="flex flex-col gap-4">
-          <Card className="flex flex-col gap-3">
+          <Card padding="lg" className="flex flex-col gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brown"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-action"
             >
               <Mail className="h-5 w-5" />
             </span>
@@ -273,17 +330,36 @@ export function ContactPage() {
             </p>
           </Card>
 
-          <Card className="flex flex-col gap-3">
+          <Card padding="lg" className="flex flex-col gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brown"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface text-action"
             >
-              <ShieldCheck className="h-5 w-5" />
+              <CircleHelp className="h-5 w-5" />
             </span>
-            <h2 className="text-h3 text-brown">Data yang dikirim</h2>
+            <h2 className="text-h3 text-brown">Pertanyaan umum</h2>
+            <div className="flex flex-col divide-y divide-border">
+              {faqItems.map((item, index) => (
+                <details key={item.question} className="group py-2" open={index === 0}>
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-small font-bold text-brown focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                    {item.question}
+                    <span
+                      aria-hidden="true"
+                      className="text-action transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-2 text-small text-muted">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </Card>
+
+          <Card padding="lg" className="flex flex-col gap-3">
+            <h2 className="text-h3 text-brown">Kenali kami</h2>
             <p className="text-body text-muted">
-              Hanya nama, email, subjek, dan pesan yang kamu isi. Data tersimpan di penyimpanan
-              lokal browser dan dapat dihapus lewat reset data demo.
+              Cerita, nilai, dan tim di balik Resep Ibu tersedia di halaman tentang.
             </p>
             <Link
               to="/tentang"

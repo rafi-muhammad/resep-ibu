@@ -5,6 +5,7 @@ import { validateContact, type ContactFormValues } from '../contact-validation'
 const valid: ContactFormValues = {
   name: 'Sari Penguji',
   email: 'sari@contoh.com',
+  topic: 'pertanyaan-resep',
   subject: 'Pertanyaan resep',
   message: 'Apakah soto bisa disimpan semalaman?',
   consent: true,
@@ -33,6 +34,10 @@ describe('validasi form kontak', () => {
 
   it('mewajibkan persetujuan', () => {
     expect(validateContact({ ...valid, consent: false }).consent).toMatch(/persetujuan/i)
+  })
+
+  it('mewajibkan topik pesan', () => {
+    expect(validateContact({ ...valid, topic: '' }).topic).toMatch(/topik/i)
   })
 
   it('mengabaikan spasi di awal dan akhir', () => {

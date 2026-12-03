@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
 
-import { repositories } from '@/lib/api'
+import { useSavedRecipes } from './use-saved-recipes'
 
 export interface SavedRecipeState {
   saved: boolean
@@ -10,66 +10,19 @@ export interface SavedRecipeState {
   toggle: () => Promise<boolean | null>
 }
 
-/** Status simpan resep untuk pengguna aktif; tamu selalu `false`. */
-export function useSavedRecipe(
-  recipeId: string | undefined,
-  userId: string | undefined,
-): SavedRecipeState {
-  const [saved, setSaved] = useState(false)
-  const [checking, setChecking] = useState(false)
-  const [busy, setBusy] = useState(false)
+/** Status simpan resep dari provider global; tamu selalu `false`. */
+export function useSavedRecipe(recipeId: string | undefined): SavedRecipeState {
+  const { ready, isSaved, isBusy, toggle } = useSavedRecipes()
 
-  useEffect(() => {
-    let active = true
+  const toggleRecipe = useCallback(async () => {
+    if (!recipeId) return null
+    return toggle(recipeId)
+  }, [recipeId, toggle])
 
-    if (!recipeId || !userId) {
-      // oxlint-disable-next-line react/set-state-in-effect
-      setSaved(false)
-      setChecking(false)
-      return () => {
-        active = false
-      }
-    }
-
-    // oxlint-disable-next-line react/set-state-in-effect
-    setChecking(true)
-
-    repositories.recipes
-      .listSaved(userId)
-      .then((items) => {
-        if (!active) return
-        setSaved(items.some((item) => item.id === recipeId))
-        setChecking(false)
-      })
-      .catch(() => {
-        if (!active) return
-        setChecking(false)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [recipeId, userId])
-
-  const toggle = useCallback(async () => {
-    if (!recipeId || !userId) return null
-
-    setBusy(true)
-
-    try {
-      if (saved) {
-        await repositories.recipes.unsave(userId, recipeId)
-        setSaved(false)
-        return false
-      }
-
-      await repositories.recipes.save(userId, recipeId)
-      setSaved(true)
-      return true
-    } finally {
-      setBusy(false)
-    }
-  }, [recipeId, userId, saved])
-
-  return { saved, checking, busy, toggle }
+  return {
+    saved: recipeId ? isSaved(recipeId) : false,
+    checking: !ready,
+    busy: recipeId ? isBusy(recipeId) : false,
+    toggle: toggleRecipe,
+  }
 }

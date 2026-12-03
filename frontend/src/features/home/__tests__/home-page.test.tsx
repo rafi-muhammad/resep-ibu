@@ -4,11 +4,16 @@ import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { routes } from '@/app/router'
+import { AppProviders } from '@/app/providers'
 import { repositories } from '@/lib/api'
 
 function renderHome() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
-  const view = render(<RouterProvider router={router} />)
+  const view = render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
   return { router, ...view }
 }
 
@@ -57,20 +62,19 @@ describe('beranda', () => {
     expect(router.state.location.search).toBe('?q=soto')
   })
 
-  it('menampilkan 5 populer, 7 kategori, dan 6 terbaru dengan tautan benar', async () => {
+  it('menampilkan 4 populer, 7 kategori, dan 6 terbaru dengan tautan benar', async () => {
     renderHome()
 
     const popular = region('Resep populer')
     const popularCards = await popular.findAllByRole('article')
-    expect(popularCards).toHaveLength(5)
+    expect(popularCards).toHaveLength(4)
     expect(
       within(popularCards[0] as HTMLElement).getByRole('heading', { level: 3 }),
     ).toHaveTextContent('Soto Ayam Kampung')
-    expect(within(popularCards[0] as HTMLElement).getByRole('link')).toHaveAttribute(
-      'href',
-      '/resep/soto-ayam-kampung',
-    )
-    expect(popular.getByRole('link', { name: 'Lihat semua' })).toHaveAttribute(
+    expect(
+      within(popularCards[0] as HTMLElement).getByRole('link', { name: 'Lihat resep' }),
+    ).toHaveAttribute('href', '/resep/soto-ayam-kampung')
+    expect(popular.getByRole('link', { name: 'Lihat semua populer' })).toHaveAttribute(
       'href',
       '/resep/populer',
     )
@@ -85,7 +89,10 @@ describe('beranda', () => {
 
     const latest = region('Resep terbaru')
     expect(await latest.findAllByRole('article')).toHaveLength(6)
-    expect(latest.getByRole('link', { name: 'Semua resep' })).toHaveAttribute('href', '/resep')
+    expect(latest.getByRole('link', { name: 'Lihat semua katalog' })).toHaveAttribute(
+      'href',
+      '/resep',
+    )
   })
 
   it('menampilkan CTA berbagi dan tidak ada gambar rusak', async () => {
@@ -93,10 +100,9 @@ describe('beranda', () => {
 
     await screen.findAllByRole('article')
 
-    expect(region('Bagikan resep').getByRole('link', { name: 'Bagikan resep' })).toHaveAttribute(
-      'href',
-      '/bagikan',
-    )
+    expect(
+      region('Bagikan resep').getByRole('link', { name: 'Bagikan resep sekarang' }),
+    ).toHaveAttribute('href', '/bagikan')
 
     for (const image of Array.from(document.querySelectorAll('img'))) {
       expect(image.getAttribute('src')).toMatch(/^\/media\//)
@@ -121,6 +127,6 @@ describe('beranda', () => {
 
     await user.click(popular.getByRole('button', { name: 'Coba lagi' }))
 
-    expect(await popular.findAllByRole('article')).toHaveLength(5)
+    expect(await popular.findAllByRole('article')).toHaveLength(4)
   })
 })

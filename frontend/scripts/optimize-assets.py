@@ -24,6 +24,7 @@ BRAND = {
     "logo.png": ("WebAset/Logo.png", "copy"),
     "logo-small.png": ("WebAset/Logobl.png", "copy"),
     "bowl-motif.webp": ("WebAset/Frame105.png", "hero"),
+    "auth-background.webp": ("WebAset/BackgroundAuthentikasi.png", "auth"),
 }
 
 # Slug kategori -> berkas tile legacy.
@@ -74,7 +75,7 @@ AVATARS = {
 }
 
 # Batas ukuran berdasarkan issue #9.
-LIMITS_KB = {"category": 40, "recipe": 120, "hero": 250, "avatar": 60, "copy": None}
+LIMITS_KB = {"category": 40, "recipe": 120, "hero": 250, "auth": 320, "avatar": 60, "copy": None}
 
 
 def load(path: Path) -> Image.Image:
@@ -116,6 +117,8 @@ def main() -> int:
 
         if mode == "copy":
             copy_brand(source, destination)
+        elif mode == "auth":
+            save_webp(fit(load(source), (1200, 1600)), destination, LIMITS_KB["auth"])
         else:
             save_webp(load(source), destination, LIMITS_KB["hero"])
 

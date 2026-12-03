@@ -4,18 +4,24 @@ import { RouterProvider, createMemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { routes } from '@/app/router'
+import { AppProviders } from '@/app/providers'
 import { repositories } from '@/lib/api'
 import type { ContactMessage } from '@/lib/api/types'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
+  render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
   return router
 }
 
 async function fillContactForm(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/^Nama/), 'Sari Penguji')
   await user.type(screen.getByLabelText(/^Email/), 'sari@contoh.com')
+  await user.selectOptions(screen.getByLabelText(/^Topik pesan/), 'pertanyaan-resep')
   await user.type(screen.getByLabelText(/^Subjek/), 'Pertanyaan resep')
   await user.type(screen.getByLabelText(/^Pesan/), 'Apakah soto bisa disimpan semalaman?')
   await user.click(screen.getByRole('checkbox', { name: /Saya setuju/ }))
@@ -32,30 +38,35 @@ afterEach(() => {
 })
 
 describe('halaman tentang', () => {
-  it('menampilkan cerita, nilai, tim placeholder, dan CTA kontak', async () => {
+  it('menampilkan cerita, nilai, tim, dan CTA kontak', async () => {
     renderAt('/tentang')
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Tentang Resep Ibu' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Resep rumahan, warisan rasa untuk keluarga tercinta.',
+      }),
     ).toBeVisible()
     expect(
       screen.getByText(
-        'Resep Ibu adalah kumpulan resep masakan rumahan yang disusun agar mudah diikuti siapa saja.',
+        'Resep Ibu adalah kumpulan resep masakan rumahan autentik yang disusun terstruktur agar mudah diikuti siapa saja. Dimulai dari kepedulian mendalam terhadap resep-resep keluarga yang seringkali tersimpan dalam catatan kertas usang dan ingatan para ibu.',
       ),
     ).toBeVisible()
 
-    expect(screen.getByRole('heading', { name: 'Cerita kami' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Cerita Kami' })).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Nilai yang kami pegang' })).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Tim di balik layar' })).toBeVisible()
 
-    for (const value of ['Jelas', 'Ramah keluarga', 'Terbuka']) {
+    for (const value of ['Jelas & Teruji', 'Ramah Keluarga', 'Terbuka & Berbagi']) {
       expect(screen.getByRole('heading', { level: 3, name: value })).toBeVisible()
     }
 
-    for (const member of ['Redaksi Resep Ibu', 'Dapur Uji Resep', 'Komunitas Resep Ibu']) {
+    for (const member of ['Rafi Muhammad', 'Ardar Azizah', 'Muhammad Rahmad Jalaludin']) {
       expect(screen.getByRole('heading', { level: 3, name: member })).toBeVisible()
     }
-    expect(screen.getByText(/placeholder demo, bukan orang nyata/)).toBeVisible()
+    expect(screen.getByText('Frontend & Backend')).toBeVisible()
+    expect(screen.getByText('Arsitektur Sistem')).toBeVisible()
+    expect(screen.getByText('Desain Produk')).toBeVisible()
 
     expect(screen.getByRole('link', { name: 'Hubungi kami' })).toHaveAttribute('href', '/kontak')
     expect(screen.queryByRole('link', { name: /mailto:|tel:/ })).toBeNull()
@@ -74,7 +85,10 @@ describe('halaman tentang', () => {
     await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Tentang Resep Ibu' }),
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Resep rumahan, warisan rasa untuk keluarga tercinta.',
+      }),
     ).toBeVisible()
   })
 })
@@ -102,8 +116,8 @@ describe('halaman kontak', () => {
     await screen.findByRole('heading', { level: 1, name: 'Hubungi kami' })
     await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
-    expect(screen.getByText('5 kolom perlu diperbaiki sebelum pesan bisa dikirim.')).toBeVisible()
-    expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(5)
+    expect(screen.getByText('6 kolom perlu diperbaiki sebelum pesan bisa dikirim.')).toBeVisible()
+    expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(6)
     expect(screen.getByLabelText(/^Nama/)).toHaveFocus()
     expect(create).not.toHaveBeenCalled()
   })
@@ -177,6 +191,7 @@ describe('halaman kontak', () => {
       id: 'message-uji',
       name: 'Sari Penguji',
       email: 'sari@contoh.com',
+      topic: 'pertanyaan-resep',
       subject: 'Pertanyaan resep',
       message: 'Apakah soto bisa disimpan semalaman?',
       read: false,

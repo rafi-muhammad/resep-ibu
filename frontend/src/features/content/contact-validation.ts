@@ -1,6 +1,9 @@
+import type { ContactTopic } from '@/lib/api/types'
+
 export interface ContactFormValues {
   name: string
   email: string
+  topic: ContactTopic | ''
   subject: string
   message: string
   consent: boolean
@@ -13,6 +16,7 @@ export type ContactErrors = Partial<Record<ContactField, string>>
 export const CONTACT_FIELD_ORDER: ContactField[] = [
   'name',
   'email',
+  'topic',
   'subject',
   'message',
   'consent',
@@ -45,6 +49,10 @@ export function validateContact(values: ContactFormValues): ContactErrors {
     errors.email = 'Email wajib diisi.'
   } else if (!EMAIL_PATTERN.test(email)) {
     errors.email = 'Format email belum benar, contoh: nama@contoh.com.'
+  }
+
+  if (!values.topic) {
+    errors.topic = 'Pilih topik pesan.'
   }
 
   if (subject.length < CONTACT_LIMITS.subjectMin || subject.length > CONTACT_LIMITS.subjectMax) {

@@ -3,9 +3,16 @@ import { useCallback, useEffect, useState } from 'react'
 import { repositories } from '@/lib/api'
 import type { AboutContent, TeamMember } from '@/lib/api/types'
 
+export interface AboutStats {
+  recipes: number
+  categories: number
+  team: number
+}
+
 export interface AboutData {
   about: AboutContent
   team: TeamMember[]
+  stats: AboutStats
 }
 
 export interface AboutState {
@@ -33,10 +40,24 @@ export function useAbout(): AboutState {
     setLoading(true)
     setError(null)
 
-    Promise.all([repositories.content.getAbout(), repositories.content.listTeam()])
-      .then(([about, team]) => {
+    Promise.all([
+      repositories.content.getAbout(),
+      repositories.content.listTeam(),
+      repositories.recipes.list({ perPage: 1, status: 'active' }),
+      repositories.categories.list(),
+    ])
+      .then(([about, team, recipes, categories]) => {
         if (!active) return
-        setData({ about, team: team.filter((member) => member.status === 'active') })
+        const activeTeam = team.filter((member) => member.status === 'active')
+        setData({
+          about,
+          team: activeTeam,
+          stats: {
+            recipes: recipes.total,
+            categories: categories.length,
+            team: activeTeam.length,
+          },
+        })
         setLoading(false)
       })
       .catch((cause: unknown) => {

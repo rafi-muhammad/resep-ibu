@@ -10,17 +10,20 @@ export interface RecipeGridProps {
   loading?: boolean
   skeletonCount?: number
   variant?: 'default' | 'compact'
+  /** Teruskan ke kartu; matikan pada pratinjau tanpa aksi simpan. */
+  showSave?: boolean
   className?: string
 }
 
 function RecipeCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-white shadow-sm">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-white shadow-sm">
       <Skeleton rounded="sm" className="aspect-[4/3] w-full" />
       <div className="flex flex-col gap-3 p-5">
-        <div className="flex gap-2">
-          <Skeleton width={72} height={20} rounded="full" />
-          <Skeleton width={88} height={20} rounded="full" />
+        <div className="flex gap-3">
+          <Skeleton width={72} height={16} />
+          <Skeleton width={64} height={16} />
+          <Skeleton width={56} height={16} />
         </div>
         <Skeleton height={22} />
         <Skeleton width="80%" height={22} />
@@ -38,6 +41,7 @@ export function RecipeGrid({
   loading = false,
   skeletonCount = 6,
   variant = 'default',
+  showSave = true,
   className,
 }: RecipeGridProps) {
   const categoryById = new Map(categories.map((category) => [category.id, category]))
@@ -54,6 +58,7 @@ export function RecipeGrid({
               recipe={recipe}
               category={categoryById.get(recipe.categoryId)}
               variant={variant}
+              showSave={showSave}
             />
           ))}
     </div>

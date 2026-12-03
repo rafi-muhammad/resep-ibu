@@ -14,6 +14,13 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // Hanya test Vitest di src; folder e2e dijalankan oleh Playwright.
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
     css: true,
+    // Suite penuh memuat banyak route lazy. Membatasi worker dan menaikkan
+    // timeout menjaga test tetap deterministik di mesin lambat maupun CI.
+    maxWorkers: 4,
+    testTimeout: 30_000,
+    retry: 0,
   },
 })

@@ -24,7 +24,7 @@ export function AdminShell() {
           <p className="text-small font-bold text-brown">Admin</p>
           <Link
             to="/"
-            className="ml-auto inline-flex min-h-11 items-center rounded-sm px-2 text-small font-bold text-brown hover:underline"
+            className="ml-auto inline-flex min-h-11 items-center rounded-full px-4 text-small font-bold text-brown hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             Lihat situs
           </Link>
