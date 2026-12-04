@@ -31,7 +31,7 @@ php artisan migrate:fresh --seed
 php artisan serve --host localhost --port 8000
 ```
 
-`DemoSeeder` mirrors the frontend fixtures: 4 users, 7 categories, 24 recipes, 48 ratings, 6 contact messages, 3 team members, and About content. It is idempotent, so running it again does not duplicate rows. Demo accounts use password `resepibu123`:
+`DemoSeeder` mirrors the frontend fixtures: 4 users, 7 categories, 24 recipes, 48 ratings, 8 comments (one hidden for moderation), 6 contact messages, 3 team members, and About content. It is idempotent, so running it again does not duplicate rows. Demo accounts use password `resepibu123`:
 
 | Role | Email |
 | --- | --- |
@@ -95,6 +95,13 @@ Validation errors return HTTP `422` with `message` and a field-keyed `errors` ob
 | `GET` | `/api/v1/recipes/{slug}` | Public recipe detail with `rating` and `ratingCount` |
 | `POST` | `/api/v1/recipes/{slug}/ratings` | Authenticated active user; `{score: 1..5}`; upserts one rating per user, author cannot rate own recipe |
 | `DELETE` | `/api/v1/recipes/{slug}/ratings` | Authenticated active user; removes own rating |
+| `GET` | `/api/v1/recipes/{slug}/comments` | Public; visible comments newest first, 5 per page by default (max 50) |
+| `POST` | `/api/v1/recipes/{slug}/comments` | Authenticated active user; `{body: 3..1000}`; one user may post many comments |
+| `PATCH` | `/api/v1/comments/{id}` | Author only; updates own comment |
+| `DELETE` | `/api/v1/comments/{id}` | Author or admin |
+| `GET` | `/api/v1/admin/comments` | Admin; filters `q`, `status=all\|visible\|hidden`, paginated |
+| `PATCH` | `/api/v1/admin/comments/{id}` | Admin; `{status: visible\|hidden}` |
+| `DELETE` | `/api/v1/admin/comments/{id}` | Admin; permanent delete |
 | `GET` | `/api/v1/categories` | Public active categories; `page`, `perPage` |
 | `GET` | `/api/v1/categories/{slug}` | Public active category |
 | `GET` | `/api/v1/authors/{id}` | Public author summary |
@@ -201,7 +208,7 @@ php artisan test
 vendor\bin\pint --test
 ```
 
-Current backend suite: 60 tests, 486 assertions (rating, avatar upload, demo seeder, error handling, public/owned/admin APIs).
+Current backend suite: 69 tests, 553 assertions (rating, comments and moderation, avatar upload, demo seeder, error handling, public/owned/admin APIs).
 
 Frontend unit and integration checks (run from `frontend/`):
 
@@ -214,6 +221,6 @@ VITE_USE_MOCK=false VITE_API_BASE_URL=http://localhost:8000/api/v1 `
   npx playwright test e2e/backend-integration.spec.ts
 ```
 
-The Playwright integration suite expects the backend on `:8000` with a seeded database; it runs 8 flows and uses its own Vite server on `:4173`.
+The Playwright integration suite expects the backend on `:8000` with a seeded database; it runs 11 flows (including rating input and comment moderation) and uses its own Vite server on `:4173`.
 
 `RefreshDatabase` modifies the configured test database. Never point it at a development or production database. CI runs the same suite against an ephemeral MySQL 8.0 service; MariaDB may be useful for local development but does not replace the MySQL CI run.

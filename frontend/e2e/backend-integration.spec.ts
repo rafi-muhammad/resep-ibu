@@ -65,6 +65,68 @@ test.describe.serial('Integrasi backend Laravel', () => {
     await expect(saveButton).toBeVisible()
   })
 
+  test('pembaca memberi, mengubah, dan menghapus rating', async ({ page }) => {
+    await login(page, READER)
+    await page.goto('/resep/soto-ayam-kampung')
+
+    await page.getByRole('button', { name: 'Beri 5 bintang' }).click()
+    await expect(page.getByText('Penilaian tersimpan.')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Beri 5 bintang' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    await page.reload()
+    await expect(page.getByText(/Kamu memberi 5 dari 5 bintang/)).toBeVisible()
+
+    await page.getByRole('button', { name: 'Beri 4 bintang' }).click()
+    await expect(page.getByText(/Kamu memberi 4 dari 5 bintang/)).toBeVisible()
+
+    await page.getByRole('button', { name: 'Hapus penilaian' }).click()
+    await expect(page.getByText('Penilaian dihapus.')).toBeVisible()
+  })
+
+  test('pembaca menulis, mengubah, dan menghapus komentar', async ({ page }) => {
+    await login(page, READER)
+    await page.goto('/resep/soto-ayam-kampung')
+
+    const unique = `Komentar integrasi ${Date.now()}`
+    await page.getByLabel('Tulis komentar').fill(unique)
+    await page.getByRole('button', { name: 'Kirim komentar' }).click()
+
+    await expect(page.getByText(unique)).toBeVisible()
+
+    const item = page.locator('li', { hasText: unique })
+    await item.getByRole('button', { name: 'Ubah' }).click()
+    const edited = `${unique} (diubah)`
+    await item.getByLabel('Ubah isi komentar').fill(edited)
+    await item.getByRole('button', { name: 'Simpan', exact: true }).click()
+    await expect(page.getByText(edited)).toBeVisible()
+
+    await page.locator('li', { hasText: edited }).getByRole('button', { name: 'Hapus' }).click()
+    await page.getByRole('button', { name: 'Hapus komentar' }).click()
+    await expect(page.getByText('Komentar dihapus.')).toBeVisible()
+    await expect(page.getByText(edited)).toHaveCount(0)
+  })
+
+  test('admin menyembunyikan dan menampilkan kembali komentar', async ({ page }) => {
+    await login(page, ADMIN)
+    await page.goto('/admin/komentar')
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Moderasi komentar' })).toBeVisible()
+
+    const target = page.locator('li', { hasText: 'Kuahnya segar dan tidak terlalu berat.' }).first()
+    await expect(target).toBeVisible()
+
+    await target.getByRole('button', { name: 'Sembunyikan' }).click()
+    await expect(page.getByText('Komentar disembunyikan.')).toBeVisible()
+    await expect(target.getByText('Disembunyikan')).toBeVisible()
+
+    await target.getByRole('button', { name: 'Tampilkan' }).click()
+    await expect(page.getByText('Komentar ditampilkan kembali.')).toBeVisible()
+    await expect(target.getByText('Tampil')).toBeVisible()
+  })
+
   test('admin melihat dasbor dengan angka dari database', async ({ page }) => {
     await login(page, ADMIN)
     await page.goto('/admin')
