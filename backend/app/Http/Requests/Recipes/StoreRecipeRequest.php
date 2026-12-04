@@ -21,7 +21,7 @@ class StoreRecipeRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:3', 'max:100'],
             'excerpt' => ['required', 'string', 'min:10', 'max:200'],
-            'story' => ['nullable', 'string', 'min:20', 'max:1000'],
+            'story' => ['required', 'string', 'min:20', 'max:1000'],
             'categoryId' => [
                 'required',
                 'integer',

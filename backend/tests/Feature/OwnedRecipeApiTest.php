@@ -35,7 +35,7 @@ class OwnedRecipeApiTest extends TestCase
             ->assertJsonPath('data.authorId', (string) $owner->id)
             ->assertJsonPath('data.categoryId', (string) $category->id)
             ->assertJsonPath('data.status', 'active')
-            ->assertJsonPath('data.story', '')
+            ->assertJsonPath('data.story', 'Cerita resep uji coba yang cukup panjang.')
             ->assertJsonPath('data.steps.0', 'Cuci bahan.')
             ->assertJsonPath('data.ingredients.0.title', 'Bahan utama');
 
@@ -43,7 +43,7 @@ class OwnedRecipeApiTest extends TestCase
         $this->assertSame('resep-uji-coba', $recipe->slug);
         $this->assertSame('active', $recipe->status);
         $this->assertSame($owner->id, $recipe->author_id);
-        $this->assertNull($recipe->story);
+        $this->assertSame('Cerita resep uji coba yang cukup panjang.', $recipe->story);
         $this->assertNotNull($recipe->published_at);
         $this->assertSame(0, $recipe->popularity);
         $this->assertSame(3, $recipe->ingredientGroups()->withCount('ingredients')->firstOrFail()->ingredients_count);
@@ -322,7 +322,7 @@ class OwnedRecipeApiTest extends TestCase
         return [
             'title' => 'Resep Uji Coba',
             'excerpt' => 'Ringkasan resep yang memenuhi batas.',
-            'story' => '',
+            'story' => 'Cerita resep uji coba yang cukup panjang.',
             'categoryId' => (string) $categoryId,
             'prepMinutes' => 10,
             'cookMinutes' => 20,
