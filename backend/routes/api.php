@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Catalog\AuthorController;
 use App\Http\Controllers\Api\V1\Catalog\CategoryController;
+use App\Http\Controllers\Api\V1\Catalog\RatingController;
 use App\Http\Controllers\Api\V1\Catalog\RecipeController;
 use App\Http\Controllers\Api\V1\Contact\ContactController;
 use App\Http\Controllers\Api\V1\Content\AboutController;
@@ -38,6 +39,8 @@ Route::middleware(['auth:sanctum', EnsureActiveAccount::class])->group(function 
     Route::patch('/profile', [ProfileController::class, 'update']);
     Route::patch('/profile/password', [ProfileController::class, 'changePassword']);
     Route::post('/recipes', [RecipeController::class, 'store']);
+    Route::post('/recipes/{slug}/ratings', [RatingController::class, 'store']);
+    Route::delete('/recipes/{slug}/ratings', [RatingController::class, 'destroy']);
     Route::get('/me/recipes', [OwnedRecipeController::class, 'index']);
     Route::delete('/me/recipes/{recipe}', [OwnedRecipeController::class, 'destroy'])->whereNumber('recipe');
     Route::get('/me/saved', [SavedRecipeController::class, 'index']);

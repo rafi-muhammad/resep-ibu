@@ -31,12 +31,13 @@ class RecipeController extends Controller
     {
         $filters = $request->validated();
         $query = Recipe::query()
+            ->withRatingAggregates()
             ->where('status', 'active')
             ->whereHas('category', fn (Builder $categoryQuery) => $categoryQuery->where('status', 'active'))
             ->with(['ingredientGroups.ingredients', 'steps']);
 
         if (($search = $filters['q'] ?? '') !== '') {
-            $query->where('title', 'like', "%{$search}%");
+            $query->search($search);
         }
 
         if (($category = $filters['category'] ?? '') !== '') {
@@ -72,6 +73,7 @@ class RecipeController extends Controller
     public function show(string $slug, Request $request): JsonResponse
     {
         $recipe = Recipe::query()
+            ->withRatingAggregates()
             ->where('slug', $slug)
             ->where('status', 'active')
             ->whereHas('category', fn (Builder $categoryQuery) => $categoryQuery->where('status', 'active'))

@@ -18,13 +18,10 @@ class RecipeController extends Controller
     public function index(AdminRecipeIndexRequest $request): JsonResponse
     {
         $filters = $request->validated();
-        $query = Recipe::query()->with(['ingredientGroups.ingredients', 'steps']);
+        $query = Recipe::query()->withRatingAggregates()->with(['ingredientGroups.ingredients', 'steps']);
 
         if (($search = $filters['q'] ?? '') !== '') {
-            $query->where(function (Builder $recipes) use ($search): void {
-                $recipes->where('title', 'like', "%{$search}%")
-                    ->orWhere('excerpt', 'like', "%{$search}%");
-            });
+            $query->search($search);
         }
 
         if (($status = $filters['status'] ?? '') !== '' && $status !== 'all') {
@@ -67,7 +64,7 @@ class RecipeController extends Controller
         $recipe->status = $status;
         $recipe->save();
 
-        $recipe->load(['ingredientGroups.ingredients', 'steps']);
+        $recipe->load(['ingredientGroups.ingredients', 'steps'])->loadRatingAggregates();
 
         return ApiResponse::success((new RecipeResource($recipe))->resolve($request));
     }

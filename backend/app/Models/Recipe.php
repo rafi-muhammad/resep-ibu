@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -57,5 +58,43 @@ class Recipe extends Model
     {
         return $this->belongsToMany(User::class, 'saved_recipes')
             ->withPivot('created_at');
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
+    }
+
+    /**
+     * Menambahkan agregat rating (`ratings_avg_score`, `ratings_count`) ke query
+     * agar setiap response resep selalu memuat `rating` dan `ratingCount`.
+     */
+    public function scopeWithRatingAggregates(Builder $query): Builder
+    {
+        return $query->withAvg('ratings', 'score')->withCount('ratings');
+    }
+
+    /**
+     * Pencarian resep yang sama dengan mock frontend: judul, ringkasan,
+     * cerita, judul grup bahan, dan nama bahan.
+     */
+    public function scopeSearch(Builder $query, string $term): Builder
+    {
+        $like = '%'.$term.'%';
+
+        return $query->where(function (Builder $recipes) use ($like): void {
+            $recipes->where('title', 'like', $like)
+                ->orWhere('excerpt', 'like', $like)
+                ->orWhere('story', 'like', $like)
+                ->orWhereHas('ingredientGroups', function (Builder $groups) use ($like): void {
+                    $groups->where('title', 'like', $like)
+                        ->orWhereHas('ingredients', fn (Builder $ingredients) => $ingredients->where('item', 'like', $like));
+                });
+        });
+    }
+
+    public function loadRatingAggregates(): static
+    {
+        return $this->loadAvg('ratings', 'score')->loadCount('ratings');
     }
 }

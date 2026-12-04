@@ -40,6 +40,8 @@ class RecipeResource extends JsonResource
             'steps' => $this->steps->pluck('body')->all(),
             'status' => $this->status,
             'popularity' => (int) $this->popularity,
+            'rating' => round((float) ($this->ratings_avg_score ?? 0), 1),
+            'ratingCount' => (int) ($this->ratings_count ?? 0),
             'publishedAt' => ($this->published_at ?? $this->created_at)->toIso8601String(),
         ];
     }

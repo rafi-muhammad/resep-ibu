@@ -47,4 +47,9 @@ class User extends Authenticatable
         return $this->belongsToMany(Recipe::class, 'saved_recipes')
             ->withPivot('created_at');
     }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
+    }
 }

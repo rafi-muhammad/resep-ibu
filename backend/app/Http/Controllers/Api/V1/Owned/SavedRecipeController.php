@@ -17,6 +17,7 @@ class SavedRecipeController extends Controller
     public function index(PublicPaginationRequest $request): JsonResponse
     {
         $query = Recipe::query()
+            ->withRatingAggregates()
             ->whereHas('savedBy', fn (Builder $users) => $users->whereKey($request->user()->getKey()))
             ->with(['ingredientGroups.ingredients', 'steps'])
             ->orderBy('recipes.id');

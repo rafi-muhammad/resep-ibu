@@ -17,6 +17,7 @@ class OwnedRecipeController extends Controller
     public function index(PublicPaginationRequest $request): JsonResponse
     {
         $query = Recipe::query()
+            ->withRatingAggregates()
             ->whereBelongsTo($request->user(), 'author')
             ->with(['ingredientGroups.ingredients', 'steps'])
             ->orderByRaw('COALESCE(published_at, created_at) DESC')
