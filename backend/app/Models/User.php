@@ -19,6 +19,11 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $attributes = [
+        'role' => 'user',
+        'status' => 'active',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -41,5 +46,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Recipe::class, 'saved_recipes')
             ->withPivot('created_at');
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
     }
 }

@@ -65,8 +65,8 @@ export function AdminRecipesPage() {
     setError(false)
 
     Promise.all([
-      repositories.recipes.list({ perPage: 200, sort: 'terbaru' }),
-      repositories.categories.list(),
+      repositories.recipes.list({ perPage: 200, sort: 'terbaru', scope: 'admin' }),
+      repositories.categories.list({ scope: 'admin' }),
     ])
       .then(([recipePage, categoryList]) => {
         if (!active) return
@@ -146,7 +146,7 @@ export function AdminRecipesPage() {
     setBusy(true)
 
     try {
-      await repositories.recipes.remove(deleteTarget.id)
+      await repositories.recipes.remove(deleteTarget.id, { scope: 'admin' })
       setRecipes((items) => items.filter((item) => item.id !== deleteTarget.id))
       toast({
         title: 'Resep dihapus',

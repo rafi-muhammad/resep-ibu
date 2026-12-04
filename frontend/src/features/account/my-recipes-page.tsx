@@ -67,7 +67,7 @@ export function MyRecipesPage() {
     setDeleting(true)
 
     try {
-      await repositories.recipes.remove(selected.id)
+      await repositories.recipes.remove(selected.id, { scope: 'owned' })
       setRecipes((items) => items.filter((recipe) => recipe.id !== selected.id))
       toast({
         title: 'Resep dihapus',

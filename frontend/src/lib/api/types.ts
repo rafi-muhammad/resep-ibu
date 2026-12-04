@@ -13,6 +13,13 @@ export interface User {
   joinedAt: string
 }
 
+/** DTO publik penulis resep; tidak memuat email/role/status. */
+export interface Author {
+  id: string
+  name: string
+  avatar: string
+}
+
 export interface Category {
   id: string
   name: string

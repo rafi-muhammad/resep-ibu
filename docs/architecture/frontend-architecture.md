@@ -366,6 +366,7 @@ Quality gate: `npm run typecheck && npm run lint && npm run format:check && npm 
 | Buat resep | `POST /api/v1/recipes` |
 | Resep saya | `GET /api/v1/me/recipes` |
 | Simpan | `POST/DELETE /api/v1/me/saved/{recipe}` |
+| Rating | `POST/DELETE /api/v1/recipes/{slug}/ratings` |
 | Kontak | `POST /api/v1/contact` |
 | Admin | `/api/v1/admin/*` |
 
@@ -383,8 +384,18 @@ Bentuk error:
 
 - Autentikasi: Sanctum cookie-based SPA.
 - Adapter HTTP memetakan response ke tipe domain; halaman tidak berubah.
-- Upload foto di Phase 2 memakai multipart; Phase 1 hanya preview.
-- Ganti adapter lewat `VITE_USE_MOCK=false` dan `VITE_API_BASE_URL`.
+- Upload foto memakai multipart; data URL hasil kompresi di frontend diubah menjadi `Blob` sebelum dikirim.
+- Ganti adapter lewat `VITE_USE_MOCK=false`, `VITE_API_BASE_URL`, dan `VITE_CSRF_URL`. Contoh ada di `frontend/.env.example`.
+
+### 16.1 Adapter HTTP (`src/lib/api/http/`)
+
+- `client.ts` menangani URL, cookie CSRF, timeout 20 detik, envelope `{data, meta}`, dan pemetaan status ke `ApiError`.
+- Pemetaan status: `422`/`400` → `VALIDATION` (+ `fields`), `401` → `UNAUTHORIZED`, `403` → `FORBIDDEN`, `404` → `NOT_FOUND`, `405` → `NOT_AVAILABLE`, `409` → `CONFLICT`, `419` → `CSRF` (sekali refresh cookie lalu ulangi), `429` → `RATE_LIMIT` (+ `retryAfter`), `500`/`502` → `SERVER`, `503`/`504` → `UNAVAILABLE`, gagal jaringan → `NETWORK`, timeout → `TIMEOUT`.
+- Metode yang mengembalikan array (kategori, pengguna, pesan, tim, resep milik, simpanan) mengambil semua halaman sampai `meta.totalPages` lalu menggabungkannya.
+- Hanya `getSession` yang mengubah `401` menjadi `null`; error server/network tetap dilempar agar sesi tidak terhapus diam-diam.
+- Detail yang tidak ditemukan (`getBySlug`, `getById`) mengembalikan `null`.
+- Repository admin memakai `scope: 'admin'` / `'owned'` agar path endpoint tidak ditebak dari UI.
+- Pengujian unit: `src/lib/api/__tests__/http-adapter.test.ts`; uji integrasi nyata: `e2e/backend-integration.spec.ts`.
 
 ## 17. Keputusan arsitektur (ADR)
 

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import { repositories } from '@/lib/api'
-import type { Category, Recipe, User } from '@/lib/api/types'
+import type { Author, Category, Recipe } from '@/lib/api/types'
 
 export interface RecipeDetail {
   recipe: Recipe
   category: Category | null
-  author: User | null
+  author: Author | null
   related: Recipe[]
 }
 

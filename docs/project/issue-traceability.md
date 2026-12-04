@@ -234,3 +234,28 @@ Label bawaan `documentation` dan `accessibility` juga dipakai.
 2. Jangan mengubah nomor issue; tautkan issue baru bila scope berubah.
 3. Jika dependensi berubah, perbarui issue terkait dan tabel ini.
 4. Status di sini harus sama dengan status di GitHub.
+
+## 8. Status pengembangan backend
+
+Peta dan jumlah 24 issue pada bagian sebelumnya tetap mencakup lingkup frontend. Pengembangan backend Laravel + MySQL dilacak terpisah melalui issue #25–#32.
+
+| Issue | Lingkup | Status | Commit utama |
+| ----- | ------- | ------ | ------------ |
+| [#25](https://github.com/rafi-muhammad/resep-ibu/issues/25) | Keputusan kontrak dan semantik API | **CLOSED** | `dc332ba`, `ff5e9d1` |
+| [#26](https://github.com/rafi-muhammad/resep-ibu/issues/26) | Fondasi Laravel, schema, dan MySQL | **CLOSED** | `14f32c8` |
+| [#27](https://github.com/rafi-muhammad/resep-ibu/issues/27) | Sanctum auth, profil, dan password | **CLOSED** | `f83dcc5` |
+| [#28](https://github.com/rafi-muhammad/resep-ibu/issues/28) | API katalog publik dan kontak | **CLOSED** | `424d6b3` |
+| [#29](https://github.com/rafi-muhammad/resep-ibu/issues/29) | Resep milik pengguna, simpanan, dan upload | **CLOSED** | `8fddc55` |
+| [#30](https://github.com/rafi-muhammad/resep-ibu/issues/30) | API pengelolaan admin | **CLOSED** | `9c90b17` |
+| [#31](https://github.com/rafi-muhammad/resep-ibu/issues/31) | Runbook dan verifikasi MySQL mandiri | **CLOSED** | `83aeabd`, `1f87e3c`, `66c7015` |
+| [#32](https://github.com/rafi-muhammad/resep-ibu/issues/32) | Tracker delivery backend | **CLOSED** | — |
+| [#38](https://github.com/rafi-muhammad/resep-ibu/issues/38) | Kontrak rating dan komentar (Phase 2) | **CLOSED** | `8d0132a` |
+| [#39](https://github.com/rafi-muhammad/resep-ibu/issues/39) | Rating schema, agregat, dan API tulis | **CLOSED** | `b7c9f51` |
+| [#40](https://github.com/rafi-muhammad/resep-ibu/issues/40) | Topik kontak dan upload avatar | **CLOSED** | `07513d1` |
+| [#41](https://github.com/rafi-muhammad/resep-ibu/issues/41) | Demo seeder untuk integrasi frontend | **CLOSED** | `b7bd941` |
+| [#42](https://github.com/rafi-muhammad/resep-ibu/issues/42) | Konsistensi API dan error handling | **CLOSED** | `e951831` |
+| [#43](https://github.com/rafi-muhammad/resep-ibu/issues/43) | HTTP adapter dan error mapping frontend | **CLOSED** | `a480cdb` |
+| [#44](https://github.com/rafi-muhammad/resep-ibu/issues/44) | Verifikasi alur dan error API | **CLOSED** | `fb0ab6e` |
+| [#45](https://github.com/rafi-muhammad/resep-ibu/issues/45) | Sinkronisasi dokumentasi dan traceability | **CLOSED** | commit dokumen ini |
+
+Verifikasi terakhir (4 Desember 2026): backend `60 test / 486 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `286 test` lulus, `typecheck` dan `oxlint` bersih; Playwright integrasi nyata `8/8` lulus terhadap backend `:8000` dengan database demo. Integrasi memakai `VITE_USE_MOCK=false` dan adapter `frontend/src/lib/api/http/`; mock tetap menjadi default.

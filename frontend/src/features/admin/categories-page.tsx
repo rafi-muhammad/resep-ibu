@@ -53,7 +53,7 @@ export function AdminCategoriesPage() {
     setError(false)
 
     repositories.categories
-      .list()
+      .list({ scope: 'admin' })
       .then((items) => {
         if (!active) return
         setCategories(items)

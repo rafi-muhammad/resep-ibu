@@ -43,7 +43,7 @@ export function AdminDashboardPage() {
     Promise.all([
       repositories.admin.getSummary(),
       repositories.contact.list(),
-      repositories.recipes.list({ sort: 'terbaru', perPage: 5 }),
+      repositories.recipes.list({ sort: 'terbaru', perPage: 5, scope: 'admin' }),
     ])
       .then(([summary, messages, recipes]) => {
         if (!active) return
