@@ -221,6 +221,6 @@ VITE_USE_MOCK=false VITE_API_BASE_URL=http://localhost:8000/api/v1 `
   npx playwright test e2e/backend-integration.spec.ts
 ```
 
-The Playwright integration suite expects the backend on `:8000` with a seeded database; it runs 11 flows (including rating input and comment moderation) and uses its own Vite server on `:4173`.
+The Playwright integration suite expects the backend on `:8000` with a seeded database; it runs 11 flows (including rating input and comment moderation) and uses its own Vite server on `:4173`. Run it with `VITE_USE_MOCK=false`; otherwise it is skipped automatically so the mock-mode CI job stays green.
 
 `RefreshDatabase` modifies the configured test database. Never point it at a development or production database. CI runs the same suite against an ephemeral MySQL 8.0 service; MariaDB may be useful for local development but does not replace the MySQL CI run.

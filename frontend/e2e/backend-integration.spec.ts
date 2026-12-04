@@ -10,9 +10,16 @@ import { ADMIN, login, READER } from './support'
  *
  *   VITE_USE_MOCK=false CI=1 npx playwright test e2e/backend-integration.spec.ts
  *
- * Test berjalan serial karena memakai satu database bersama.
+ * Suite ini di-skip otomatis saat frontend berjalan dengan mock (default
+ * `npm run test:e2e` di CI), karena assertion-nya memakai data hasil seeder
+ * MySQL yang tidak tersedia di mode mock. Test berjalan serial karena
+ * memakai satu database bersama.
  */
+const usesRealBackend = process.env.VITE_USE_MOCK === 'false'
+
 test.describe.serial('Integrasi backend Laravel', () => {
+  test.skip(!usesRealBackend, 'Butuh backend Laravel aktif dan VITE_USE_MOCK=false')
+
   test('katalog publik dimuat dari database', async ({ page }) => {
     await page.goto('/resep')
 
