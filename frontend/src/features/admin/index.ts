@@ -9,6 +9,7 @@ export { TableToolbar, type TableFilter, type TableToolbarProps } from './compon
 export { TeamEditor, type TeamEditorProps } from './components/team-editor'
 export { AdminAboutPage } from './about-page'
 export { AdminCategoriesPage } from './categories-page'
+export { AdminCommentsPage } from './comments-page'
 export { AdminDashboardPage } from './dashboard-page'
 export { AdminMessagesPage } from './messages-page'
 export { AdminRecipesPage } from './recipes-page'

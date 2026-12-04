@@ -16,6 +16,8 @@ export interface RecipeDetailState {
   notFound: boolean
   error: Error | null
   retry: () => void
+  /** Ganti data resep setelah rating berubah tanpa memuat ulang halaman. */
+  updateRecipe: (recipe: Recipe) => void
 }
 
 /** Memuat detail resep aktif beserta kategori, penulis, dan tiga resep terkait. */
@@ -91,5 +93,9 @@ export function useRecipeDetail(slug: string | undefined): RecipeDetailState {
     }
   }, [slug, attempt])
 
-  return { data, loading, notFound, error, retry }
+  const updateRecipe = useCallback((recipe: Recipe) => {
+    setData((current) => (current ? { ...current, recipe } : current))
+  }, [])
+
+  return { data, loading, notFound, error, retry, updateRecipe }
 }

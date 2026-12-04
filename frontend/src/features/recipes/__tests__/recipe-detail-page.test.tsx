@@ -178,6 +178,36 @@ describe('halaman detail resep', () => {
     expect(writeText).toHaveBeenCalledWith(window.location.href)
   })
 
+  it('menampilkan komentar publik tanpa komentar tersembunyi', async () => {
+    renderDetail('/resep/rendang-daging-sapi')
+
+    expect(
+      await screen.findByText(/Rendangnya kaya rempah\./, undefined, { timeout: 5000 }),
+    ).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Masuk untuk berkomentar' })).toBeVisible()
+    expect(screen.queryByText(/Komentar contoh yang disembunyikan/)).toBeNull()
+  })
+
+  it('mengirim komentar dan memberi rating sebagai pengguna aktif', async () => {
+    const user = userEvent.setup()
+    seedSession('user-pembaca-1')
+    renderDetail('/resep/rendang-daging-sapi')
+
+    const input = await screen.findByLabelText('Tulis komentar', undefined, { timeout: 5000 })
+    await user.type(input, 'Mantap sekali resepnya.')
+    await user.click(screen.getByRole('button', { name: 'Kirim komentar' }))
+
+    expect(await screen.findByText('Mantap sekali resepnya.')).toBeVisible()
+
+    await user.click(screen.getByRole('button', { name: 'Beri 4 bintang' }))
+
+    expect(await screen.findByText('Penilaian tersimpan.')).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Beri 4 bintang' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+
   it('menampilkan error dan memuat ulang detail', async () => {
     const user = userEvent.setup()
     vi.spyOn(repositories.recipes, 'getBySlug').mockRejectedValueOnce(new Error('gagal'))

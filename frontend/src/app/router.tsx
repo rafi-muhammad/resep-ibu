@@ -21,6 +21,7 @@ import { RouteErrorBoundary } from './error-boundary'
 import {
   AdminAboutPage,
   AdminCategoriesPage,
+  AdminCommentsPage,
   AdminDashboardPage,
   AdminMessagesPage,
   AdminRecipesPage,
@@ -152,6 +153,14 @@ export const routes: RouteObject[] = [
             element: (
               <AdminRoute>
                 <AdminUsersPage />
+              </AdminRoute>
+            ),
+          },
+          {
+            path: 'admin/komentar',
+            element: (
+              <AdminRoute>
+                <AdminCommentsPage />
               </AdminRoute>
             ),
           },
