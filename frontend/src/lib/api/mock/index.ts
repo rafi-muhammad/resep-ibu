@@ -2,6 +2,7 @@ import type { Repositories } from '../repositories'
 import { createAdminRepository } from './admin-repository'
 import { createAuthRepository } from './auth-repository'
 import { createCategoryRepository } from './category-repository'
+import { createCommentRepository } from './comment-repository'
 import { createContactRepository } from './contact-repository'
 import { createContentRepository } from './content-repository'
 import { createDemoRepository } from './demo-repository'
@@ -23,6 +24,7 @@ export function createMockRepositories(store: DemoStore = getDemoStore()): Repos
     admin: createAdminRepository(store),
     auth: createAuthRepository(store),
     demo: createDemoRepository(store),
+    comments: createCommentRepository(store),
   }
 }
 

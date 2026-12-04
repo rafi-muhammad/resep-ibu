@@ -31,6 +31,17 @@ export function createRecipeRepository(store: DemoStore): RecipeRepository {
     store.write('recipes', recipes)
   }
 
+  function viewerRating(recipeId: string): number | null {
+    const userId = store.read('session', null)?.userId
+    if (!userId) return null
+    const ratings = store.read('viewerRatings', {})
+    return ratings[userId]?.[recipeId] ?? null
+  }
+
+  function withViewerRating(recipe: Recipe): Recipe {
+    return { ...recipe, viewerRating: viewerRating(recipe.id) }
+  }
+
   return {
     async list(query: RecipeQuery = {}) {
       await simulateLatency()
@@ -77,7 +88,7 @@ export function createRecipeRepository(store: DemoStore): RecipeRepository {
       const start = (page - 1) * perPage
 
       return {
-        items: items.slice(start, start + perPage),
+        items: items.slice(start, start + perPage).map(withViewerRating),
         page,
         perPage,
         total,
@@ -87,7 +98,8 @@ export function createRecipeRepository(store: DemoStore): RecipeRepository {
 
     async getBySlug(slug: string) {
       await simulateLatency()
-      return readRecipes().find((recipe) => recipe.slug === slug) ?? null
+      const recipe = readRecipes().find((item) => item.slug === slug) ?? null
+      return recipe ? withViewerRating(recipe) : null
     },
 
     async listByAuthor(authorId: string) {
@@ -232,6 +244,91 @@ export function createRecipeRepository(store: DemoStore): RecipeRepository {
         ...saved,
         [userId]: current.filter((id) => id !== recipeId),
       })
+    },
+
+    async rate(slug: string, score: number) {
+      await simulateLatency()
+
+      const userId = store.read('session', null)?.userId
+      if (!userId) throw new ApiError('UNAUTHORIZED', 'Masuk untuk memberi penilaian.')
+      if (!Number.isInteger(score) || score < 1 || score > 5) {
+        throw new ApiError('VALIDATION', 'Pilih 1 sampai 5 bintang.', {
+          score: 'Pilih 1 sampai 5 bintang.',
+        })
+      }
+
+      const recipes = readRecipes()
+      const index = recipes.findIndex((recipe) => recipe.slug === slug)
+      if (index === -1) throw new ApiError('NOT_FOUND', 'Resep tidak ditemukan.')
+
+      const recipe = recipes[index]
+      if (!recipe) throw new ApiError('NOT_FOUND', 'Resep tidak ditemukan.')
+      if (recipe.authorId === userId) {
+        throw new ApiError('FORBIDDEN', 'Kamu tidak dapat menilai resep milikmu sendiri.')
+      }
+
+      const ratings = store.read('viewerRatings', {})
+      const own = ratings[userId] ?? {}
+      const previous = own[recipe.id]
+      const baseCount = recipe.ratingCount - (previous ? 1 : 0)
+      const baseTotal = recipe.rating * recipe.ratingCount - (previous ?? 0)
+      const ratingCount = baseCount + 1
+
+      const updated: Recipe = {
+        ...recipe,
+        rating: Number(((baseTotal + score) / ratingCount).toFixed(1)),
+        ratingCount,
+        viewerRating: score,
+      }
+
+      recipes[index] = updated
+      writeRecipes(recipes)
+      store.write('viewerRatings', {
+        ...ratings,
+        [userId]: { ...own, [recipe.id]: score },
+      })
+
+      return updated
+    },
+
+    async removeRating(slug: string) {
+      await simulateLatency()
+
+      const userId = store.read('session', null)?.userId
+      if (!userId) throw new ApiError('UNAUTHORIZED', 'Masuk untuk mengubah penilaian.')
+
+      const recipes = readRecipes()
+      const index = recipes.findIndex((recipe) => recipe.slug === slug)
+      if (index === -1) throw new ApiError('NOT_FOUND', 'Resep tidak ditemukan.')
+
+      const recipe = recipes[index]
+      if (!recipe) throw new ApiError('NOT_FOUND', 'Resep tidak ditemukan.')
+      const ratings = store.read('viewerRatings', {})
+      const own = ratings[userId] ?? {}
+      const previous = own[recipe.id]
+
+      if (previous === undefined) {
+        return { ...recipe, viewerRating: null }
+      }
+
+      const ratingCount = Math.max(0, recipe.ratingCount - 1)
+      const total = recipe.rating * recipe.ratingCount - previous
+
+      const updated: Recipe = {
+        ...recipe,
+        rating: ratingCount > 0 ? Number((total / ratingCount).toFixed(1)) : 0,
+        ratingCount,
+        viewerRating: null,
+      }
+
+      recipes[index] = updated
+      writeRecipes(recipes)
+
+      const nextOwn = { ...own }
+      delete nextOwn[recipe.id]
+      store.write('viewerRatings', { ...ratings, [userId]: nextOwn })
+
+      return updated
     },
   }
 }

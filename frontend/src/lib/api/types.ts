@@ -55,7 +55,24 @@ export interface Recipe {
   /** Rating demo read-only; 0 bila belum ada penilaian. */
   rating: number
   ratingCount: number
+  /** Nilai rating pengguna yang sedang login, bila ada. */
+  viewerRating?: number | null
   publishedAt: string
+}
+
+export type CommentStatus = 'visible' | 'hidden'
+
+export interface RecipeComment {
+  id: string
+  recipeId: string
+  authorId: string
+  author: Author
+  body: string
+  status: CommentStatus
+  createdAt: string
+  updatedAt: string
+  /** Konteks resep untuk daftar moderasi admin. */
+  recipe?: { id: string; slug: string; title: string }
 }
 
 export type ContactTopic =

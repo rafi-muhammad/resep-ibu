@@ -5,9 +5,11 @@ import type {
   Category,
   ContactMessage,
   ContactTopic,
+  CommentStatus,
   IngredientGroup,
   Paginated,
   Recipe,
+  RecipeComment,
   RecipeSort,
   RecipeStatus,
   Status,
@@ -100,6 +102,24 @@ export interface RecipeRepository {
   listSaved(userId: string): Promise<Recipe[]>
   save(userId: string, recipeId: string): Promise<void>
   unsave(userId: string, recipeId: string): Promise<void>
+  rate(slug: string, score: number): Promise<Recipe>
+  removeRating(slug: string): Promise<Recipe>
+}
+
+export interface CommentQuery {
+  status?: 'all' | CommentStatus
+  q?: string
+  page?: number
+  perPage?: number
+}
+
+export interface CommentRepository {
+  list(recipeSlug: string, page?: number, perPage?: number): Promise<Paginated<RecipeComment>>
+  create(recipeSlug: string, body: string): Promise<RecipeComment>
+  update(id: string, body: string): Promise<RecipeComment>
+  remove(id: string): Promise<void>
+  listForAdmin(query?: CommentQuery): Promise<Paginated<RecipeComment>>
+  setStatus(id: string, status: CommentStatus): Promise<RecipeComment>
 }
 
 export interface CategoryRepository {
@@ -163,4 +183,5 @@ export interface Repositories {
   admin: AdminRepository
   auth: AuthRepository
   demo: DemoRepository
+  comments: CommentRepository
 }

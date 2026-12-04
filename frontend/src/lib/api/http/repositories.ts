@@ -2,6 +2,8 @@ import { ApiError } from '../errors'
 import type {
   AuthRepository,
   CategoryRepository,
+  CommentQuery,
+  CommentRepository,
   ContactRepository,
   ContentRepository,
   CreateCategoryInput,
@@ -23,9 +25,11 @@ import type {
   AdminSummary,
   Author,
   Category,
+  CommentStatus,
   ContactMessage,
   Paginated,
   Recipe,
+  RecipeComment,
   RecipeStatus,
   Status,
   TeamMember,
@@ -70,6 +74,17 @@ function mapAuthor(author: Author): Author {
     id: String(author.id),
     name: author.name,
     avatar: author.avatar,
+  }
+}
+
+function mapComment(comment: RecipeComment): RecipeComment {
+  return {
+    ...comment,
+    id: String(comment.id),
+    recipeId: String(comment.recipeId),
+    authorId: String(comment.authorId),
+    author: comment.author ? mapAuthor(comment.author) : comment.author,
+    recipe: comment.recipe ? { ...comment.recipe, id: String(comment.recipe.id) } : comment.recipe,
   }
 }
 
@@ -286,6 +301,97 @@ function createRecipeRepository(): RecipeRepository {
     async unsave(_userId: string, recipeId: string) {
       await request<null>(`/me/saved/${recipeId}`, { method: 'DELETE', csrf: true })
     },
+
+    async rate(slug: string, score: number) {
+      return mapRecipe(
+        await request<Recipe>(`/recipes/${encodeURIComponent(slug)}/ratings`, {
+          method: 'POST',
+          body: { score },
+          csrf: true,
+        }),
+      )
+    },
+
+    async removeRating(slug: string) {
+      return mapRecipe(
+        await request<Recipe>(`/recipes/${encodeURIComponent(slug)}/ratings`, {
+          method: 'DELETE',
+          csrf: true,
+        }),
+      )
+    },
+  }
+}
+
+function createCommentRepository(): CommentRepository {
+  return {
+    async list(recipeSlug, page = 1, perPage = 5) {
+      const result = await requestEnvelope<RecipeComment[]>(
+        `/recipes/${encodeURIComponent(recipeSlug)}/comments`,
+        { query: { page, perPage } },
+      )
+
+      return {
+        items: (result.data ?? []).map(mapComment),
+        page: Number(result.meta.page ?? page),
+        perPage: Number(result.meta.perPage ?? perPage),
+        total: Number(result.meta.total ?? 0),
+        totalPages: Number(result.meta.totalPages ?? 0),
+      } satisfies Paginated<RecipeComment>
+    },
+
+    async create(recipeSlug, body) {
+      return mapComment(
+        await request<RecipeComment>(`/recipes/${encodeURIComponent(recipeSlug)}/comments`, {
+          method: 'POST',
+          body: { body },
+          csrf: true,
+        }),
+      )
+    },
+
+    async update(id, body) {
+      return mapComment(
+        await request<RecipeComment>(`/comments/${id}`, {
+          method: 'PATCH',
+          body: { body },
+          csrf: true,
+        }),
+      )
+    },
+
+    async remove(id) {
+      await request<null>(`/comments/${id}`, { method: 'DELETE', csrf: true })
+    },
+
+    async listForAdmin(query: CommentQuery = {}) {
+      const result = await requestEnvelope<RecipeComment[]>('/admin/comments', {
+        query: {
+          q: query.q,
+          status: query.status,
+          page: query.page,
+          perPage: query.perPage ?? 25,
+        },
+      })
+
+      return {
+        items: (result.data ?? []).map(mapComment),
+        page: Number(result.meta.page ?? query.page ?? 1),
+        perPage: Number(result.meta.perPage ?? query.perPage ?? 25),
+        total: Number(result.meta.total ?? 0),
+        totalPages: Number(result.meta.totalPages ?? 0),
+      } satisfies Paginated<RecipeComment>
+    },
+
+    async setStatus(id, status: CommentStatus) {
+      return mapComment(
+        await request<RecipeComment>(`/admin/comments/${id}`, {
+          method: 'PATCH',
+          body: { status },
+          csrf: true,
+        }),
+      )
+    },
   }
 }
 
@@ -478,5 +584,6 @@ export function createHttpRepositories(): Repositories {
     admin: createAdminRepository(),
     auth: createAuthRepository(),
     demo: createDemoRepository(),
+    comments: createCommentRepository(),
   }
 }
