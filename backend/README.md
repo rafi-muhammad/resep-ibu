@@ -1,12 +1,12 @@
 # Resep Ibu Backend
 
-Laravel API backend using MySQL. This application runs independently; the React frontend still uses its mock repositories and is not integrated.
+Laravel API backend using MySQL. The React frontend keeps mock repositories by default and can switch to this API through the HTTP adapter in `frontend/src/lib/api/http/` (`VITE_USE_MOCK=false`).
 
 ## Requirements
 
-- PHP 8.4.1 or newer with `pdo_mysql`
+- PHP 8.4 or newer with `pdo_mysql`
 - Composer
-- MySQL 8.0 or a compatible MySQL server
+- MySQL 8.0 or a compatible server (local verification uses MariaDB 10.11)
 
 ## Local setup
 
@@ -24,12 +24,22 @@ Create a MySQL database and user, then set `DB_HOST`, `DB_PORT`, `DB_DATABASE`, 
 CREATE DATABASE resep_ibu CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Run migrations and start Laravel:
+Run migrations and seed the demo data, then start Laravel:
 
 ```powershell
-php artisan migrate
-php artisan serve
+php artisan migrate:fresh --seed
+php artisan serve --host localhost --port 8000
 ```
+
+`DemoSeeder` mirrors the frontend fixtures: 4 users, 7 categories, 24 recipes, 48 ratings, 6 contact messages, 3 team members, and About content. It is idempotent, so running it again does not duplicate rows. Demo accounts use password `resepibu123`:
+
+| Role | Email |
+| --- | --- |
+| Admin | `admin@resepibu.test` |
+| Reader (active) | `pembaca1@resepibu.test` |
+| Reader (inactive) | `pembaca2@resepibu.test` |
+
+These accounts and all seeded data are demo-only. Never run `migrate:fresh` against shared or production data.
 
 Laravel's health endpoint is `GET /up`. Versioned API routes use `/api/v1`; API resources use `data` and `meta`, and validation errors use `message` and `errors`.
 
@@ -48,9 +58,9 @@ The CSRF bootstrap route is `GET /sanctum/csrf-cookie`, outside the `/api/v1` pr
 | `PATCH` | `/api/v1/profile` | Authenticated user's own profile |
 | `PATCH` | `/api/v1/profile/password` | Authenticated user; requires current password |
 
-Profile request properties follow the frontend contract: `name`, `email`, `bio`, and `avatar`; password changes use `currentPassword` and `newPassword`. The response maps database `avatar_path` to `avatar`, IDs to strings, and `created_at` to `joinedAt`. Only the four documented preset avatar paths are accepted. Validation errors use HTTP `422` with `message` and `errors`; invalid login returns a generic `401`. An unauthenticated `GET /api/v1/auth/me` returns `401`, which an eventual frontend adapter should map to `null`.
+Profile request properties follow the frontend contract: `name`, `email`, `bio`, and `avatar`; password changes use `currentPassword` and `newPassword`. The response maps database `avatar_path` to `avatar`, IDs to strings, and `created_at` to `joinedAt`. `avatar` accepts one of the documented presets or a multipart JPG/JPEG/PNG/WEBP file up to 2,048 KB; uploaded files are stored server-side and returned as public URLs. Validation errors use HTTP `422` with `message` and `errors`; invalid login returns a generic `401`. An unauthenticated `GET /api/v1/auth/me` returns `401`, which the frontend adapter maps to `null`.
 
-The frontend is intentionally not connected in this stage. The CSRF and browser settings prepare the backend for later integration; no frontend files or demo-auth behavior are changed.
+The frontend adapter is available but opt-in. Without `VITE_USE_MOCK=false` the UI keeps using mock repositories, so Phase 1 tests stay deterministic.
 
 ## API contract and endpoint map
 
@@ -81,13 +91,15 @@ Validation errors return HTTP `422` with `message` and a field-keyed `errors` ob
 
 | Method | Endpoint | Access and notes |
 | --- | --- | --- |
-| `GET` | `/api/v1/recipes` | Public; `q` searches titles, `category` accepts ID or slug, `sort=terbaru\|populer\|az`, `page`, `perPage` |
-| `GET` | `/api/v1/recipes/{slug}` | Public recipe detail |
+| `GET` | `/api/v1/recipes` | Public; `q` searches title, excerpt, story, ingredient group titles, and ingredient items; `category` accepts ID or slug, `sort=terbaru\|populer\|az`, `page`, `perPage` |
+| `GET` | `/api/v1/recipes/{slug}` | Public recipe detail with `rating` and `ratingCount` |
+| `POST` | `/api/v1/recipes/{slug}/ratings` | Authenticated active user; `{score: 1..5}`; upserts one rating per user, author cannot rate own recipe |
+| `DELETE` | `/api/v1/recipes/{slug}/ratings` | Authenticated active user; removes own rating |
 | `GET` | `/api/v1/categories` | Public active categories; `page`, `perPage` |
 | `GET` | `/api/v1/categories/{slug}` | Public active category |
 | `GET` | `/api/v1/authors/{id}` | Public author summary |
 | `GET` | `/api/v1/content/about`, `/api/v1/content/team` | Public content; team list is paginated |
-| `POST` | `/api/v1/contact` | Public contact submission; rate limited |
+| `POST` | `/api/v1/contact` | Public contact submission; requires `topic` (`pertanyaan-resep`, `saran-fitur`, `laporan-kesalahan`, `kerja-sama`, `lainnya`); rate limited |
 | `POST` | `/api/v1/recipes` | Authenticated; multipart recipe contribution and image upload (JPG/JPEG/PNG, max 5 MB) |
 | `GET/DELETE` | `/api/v1/me/recipes`, `/api/v1/me/recipes/{id}` | Authenticated user's own recipes |
 | `GET` | `/api/v1/me/saved` | Authenticated user's saved recipes |
@@ -105,19 +117,32 @@ Admin list filters: recipes accept `q`, `status`, and `category`; categories, us
 
 ## Run and smoke-test without the frontend
 
-Start the backend after setting up the database:
+Start the backend after setting up the database. Use `migrate:fresh --seed` only for a disposable local database; it rebuilds and seeds the demo data.
 
 ```powershell
-php artisan migrate --seed
+php artisan migrate:fresh --seed
 php artisan serve --host 127.0.0.1 --port 8000
 ```
 
-For a disposable local database only, `php artisan migrate:fresh --seed` rebuilds all tables and seeds the local test account. It drops existing tables; never run it against shared or production data.
-
-The seeder creates a local test account using the factory's default password (`password`). This is for disposable local development only; never seed it into a shared or production database. To exercise admin routes locally, register a local account first, then promote only that local account with Tinker:
+Sign in with a demo account instead of creating one by hand. The active reader can use every non-admin flow; the admin can use `/api/v1/admin/*`:
 
 ```powershell
-php artisan tinker --execute="App\Models\User::where('email', 'local-admin@example.com')->firstOrFail()->forceFill(['role' => 'admin'])->save();"
+$baseUrl = 'http://127.0.0.1:8000'
+$webSession = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/sanctum/csrf-cookie" -WebSession $webSession | Out-Null
+$xsrfCookie = $webSession.Cookies.GetCookies([Uri]$baseUrl) |
+    Where-Object { $_.Name -eq 'XSRF-TOKEN' } |
+    Select-Object -First 1
+$headers = @{
+    Accept = 'application/json'
+    'X-XSRF-TOKEN' = [Uri]::UnescapeDataString($xsrfCookie.Value)
+}
+$loginBody = @{
+    email = 'admin@resepibu.test'
+    password = 'resepibu123'
+} | ConvertTo-Json
+Invoke-RestMethod -Uri "$baseUrl/api/v1/auth/login" -Method Post `
+    -WebSession $webSession -Headers $headers -ContentType 'application/json' -Body $loginBody
 ```
 
 Make a public API request and inspect the response envelope:
@@ -127,31 +152,33 @@ $baseUrl = 'http://127.0.0.1:8000'
 Invoke-RestMethod -Uri "$baseUrl/api/v1/recipes?sort=terbaru&page=1&perPage=10"
 ```
 
-For cookie-session authentication, bootstrap CSRF outside the API prefix, retain the cookies, and send the decoded `XSRF-TOKEN` as `X-XSRF-TOKEN` on state-changing requests:
+## Frontend integration
+
+The frontend adapter is opt-in. Create `frontend/.env.local` (or set the variables in the shell) and start Vite:
 
 ```powershell
-$webSession = New-Object Microsoft.PowerShell.Commands.WebRequestSession
-Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/sanctum/csrf-cookie" -WebSession $webSession | Out-Null
-$xsrfCookie = $webSession.Cookies.GetCookies([Uri]$baseUrl) |
-    Where-Object { $_.Name -eq 'XSRF-TOKEN' } |
-    Select-Object -First 1
-$headers = @{
-    Accept = 'application/json'
-    Origin = 'http://127.0.0.1:5173'
-    'X-XSRF-TOKEN' = [Uri]::UnescapeDataString($xsrfCookie.Value)
-}
-$registerBody = @{
-    name = 'Local API Test'
-    email = 'local-admin@example.com'
-    password = 'local-test-password-123'
-} | ConvertTo-Json
-Invoke-RestMethod -Uri "$baseUrl/api/v1/auth/register" -Method Post `
-    -WebSession $webSession -Headers $headers -ContentType 'application/json' -Body $registerBody
-Invoke-RestMethod -Uri "$baseUrl/api/v1/auth/me" -WebSession $webSession `
-    -Headers @{ Accept = 'application/json' }
+VITE_USE_MOCK=false
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_CSRF_URL=http://localhost:8000/sanctum/csrf-cookie
 ```
 
-The frontend remains on mock repositories and is not connected to these endpoints. Do not change frontend adapters, authentication, environment, or proxy settings as part of this backend runbook.
+The backend must allow the frontend origin in `SANCTUM_STATEFUL_DOMAINS` and `CORS_ALLOWED_ORIGINS`. The example `.env` allows `localhost:5173` and `localhost:4173` (Vite dev and Playwright preview). The adapter sends credentials, bootstraps CSRF before state-changing requests, aggregates every paginated page where the repository returns an array, and maps HTTP errors to `ApiError`:
+
+| Status | `ApiError.code` |
+| --- | --- |
+| 400/422 | `VALIDATION` (with `fields`) |
+| 401 | `UNAUTHORIZED` |
+| 403 | `FORBIDDEN` |
+| 404 | `NOT_FOUND` |
+| 405 | `NOT_AVAILABLE` |
+| 409 | `CONFLICT` |
+| 419 | `CSRF` (refresh cookie once, then retry) |
+| 429 | `RATE_LIMIT` (with `retryAfter`) |
+| 500/502 | `SERVER` |
+| 503/504 | `UNAVAILABLE` |
+| network/timeout | `NETWORK`/`TIMEOUT` |
+
+`getSession` maps only `401` to `null`; other errors propagate. Recipe detail and author lookups map `404` to `null`. With `VITE_USE_MOCK` unset, the UI keeps using mock repositories.
 
 ## Tests
 
@@ -173,5 +200,20 @@ $env:DB_PASSWORD = '<local-test-password>'
 php artisan test
 vendor\bin\pint --test
 ```
+
+Current backend suite: 60 tests, 486 assertions (rating, avatar upload, demo seeder, error handling, public/owned/admin APIs).
+
+Frontend unit and integration checks (run from `frontend/`):
+
+```powershell
+npm run typecheck
+npm run lint
+npm run test
+VITE_USE_MOCK=false VITE_API_BASE_URL=http://localhost:8000/api/v1 `
+  VITE_CSRF_URL=http://localhost:8000/sanctum/csrf-cookie CI=1 `
+  npx playwright test e2e/backend-integration.spec.ts
+```
+
+The Playwright integration suite expects the backend on `:8000` with a seeded database; it runs 8 flows and uses its own Vite server on `:4173`.
 
 `RefreshDatabase` modifies the configured test database. Never point it at a development or production database. CI runs the same suite against an ephemeral MySQL 8.0 service; MariaDB may be useful for local development but does not replace the MySQL CI run.
