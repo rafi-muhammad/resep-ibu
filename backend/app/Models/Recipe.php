@@ -65,6 +65,11 @@ class Recipe extends Model
         return $this->hasMany(Rating::class);
     }
 
+    public function comments(): HasMany
+    {
+        return $this->hasMany(RecipeComment::class);
+    }
+
     /**
      * Menambahkan agregat rating (`ratings_avg_score`, `ratings_count`) ke query
      * agar setiap response resep selalu memuat `rating` dan `ratingCount`.
@@ -96,5 +101,17 @@ class Recipe extends Model
     public function loadRatingAggregates(): static
     {
         return $this->loadAvg('ratings', 'score')->loadCount('ratings');
+    }
+
+    /**
+     * Memuat nilai rating pengguna yang sedang login untuk response detail.
+     */
+    public function loadViewerRating(?int $userId): static
+    {
+        $this->viewer_rating = $userId === null
+            ? null
+            : $this->ratings()->where('user_id', $userId)->value('score');
+
+        return $this;
     }
 }

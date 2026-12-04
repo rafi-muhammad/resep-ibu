@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\Admin\AboutContentController as AdminAboutContentController;
 use App\Http\Controllers\Api\V1\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\V1\Admin\CommentController as AdminCommentController;
 use App\Http\Controllers\Api\V1\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\RecipeController as AdminRecipeController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Catalog\AuthorController;
 use App\Http\Controllers\Api\V1\Catalog\CategoryController;
+use App\Http\Controllers\Api\V1\Catalog\CommentController;
 use App\Http\Controllers\Api\V1\Catalog\RatingController;
 use App\Http\Controllers\Api\V1\Catalog\RecipeController;
 use App\Http\Controllers\Api\V1\Contact\ContactController;
@@ -26,6 +28,7 @@ Route::post('/auth/register', [AuthController::class, 'register']);
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::get('/recipes', [RecipeController::class, 'index']);
 Route::get('/recipes/{slug}', [RecipeController::class, 'show']);
+Route::get('/recipes/{slug}/comments', [CommentController::class, 'index']);
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/categories/{slug}', [CategoryController::class, 'show']);
 Route::get('/authors/{id}', [AuthorController::class, 'show'])->whereNumber('id');
@@ -41,6 +44,9 @@ Route::middleware(['auth:sanctum', EnsureActiveAccount::class])->group(function 
     Route::post('/recipes', [RecipeController::class, 'store']);
     Route::post('/recipes/{slug}/ratings', [RatingController::class, 'store']);
     Route::delete('/recipes/{slug}/ratings', [RatingController::class, 'destroy']);
+    Route::post('/recipes/{slug}/comments', [CommentController::class, 'store']);
+    Route::patch('/comments/{comment}', [CommentController::class, 'update'])->whereNumber('comment');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->whereNumber('comment');
     Route::get('/me/recipes', [OwnedRecipeController::class, 'index']);
     Route::delete('/me/recipes/{recipe}', [OwnedRecipeController::class, 'destroy'])->whereNumber('recipe');
     Route::get('/me/saved', [SavedRecipeController::class, 'index']);
@@ -75,6 +81,11 @@ Route::middleware(['auth:sanctum', EnsureActiveAccount::class, EnsureAdmin::clas
             ->whereNumber('message');
         Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])
             ->whereNumber('message');
+        Route::get('/comments', [AdminCommentController::class, 'index']);
+        Route::patch('/comments/{comment}', [AdminCommentController::class, 'update'])
+            ->whereNumber('comment');
+        Route::delete('/comments/{comment}', [AdminCommentController::class, 'destroy'])
+            ->whereNumber('comment');
         Route::get('/content/about', [AdminAboutContentController::class, 'show']);
         Route::put('/content/about', [AdminAboutContentController::class, 'update']);
         Route::get('/team', [AdminTeamMemberController::class, 'index']);

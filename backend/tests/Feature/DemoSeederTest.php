@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Rating;
 use App\Models\Recipe;
+use App\Models\RecipeComment;
 use App\Models\TeamMember;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
@@ -28,6 +29,8 @@ class DemoSeederTest extends TestCase
         $this->assertSame(3, TeamMember::query()->count());
         $this->assertSame(1, AboutContent::query()->count());
         $this->assertTrue(Rating::query()->exists());
+        $this->assertSame(8, RecipeComment::query()->count());
+        $this->assertSame(1, RecipeComment::query()->where('status', 'hidden')->count());
 
         $this->assertDatabaseHas('users', [
             'email' => 'admin@resepibu.test',
