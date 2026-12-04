@@ -76,7 +76,7 @@ Route aktual ada di [`frontend/src/app/router.tsx`](../../frontend/src/app/route
 
 - **DOCUMENTED melalui arahan terbaru:** Laravel + MySQL; backend boleh dibangun paralel.
 - Frontend, `frontend-architecture.md`, issue frontend dan seluruh integrasi tidak diubah.
-- Fitur backend dibatasi pada yang dibutuhkan model dan alur frontend. Rating pengguna termasuk scope Phase 2 (lihat §16 PRD). Komentar, analytics/viewer, approval, email balasan, histori versi, dan editor resep admin penuh tetap di luar scope sampai ada keputusan dan issue terpisah.
+- Fitur backend dibatasi pada yang dibutuhkan model dan alur frontend. Rating pengguna dan komentar termasuk scope Phase 2 (lihat §16 PRD). Analytics/viewer, approval, email balasan, histori versi, dan editor resep admin penuh tetap di luar scope sampai ada keputusan dan issue terpisah.
 - Kontrak empat endpoint yang eksplisit wajib dipertahankan: `PATCH /api/v1/profile`, `PATCH /api/v1/profile/password`, `POST /api/v1/me/saved/{recipe}`, dan `DELETE /api/v1/me/saved/{recipe}`.
 
 ### Keputusan owner dan hal yang ditunda
@@ -228,6 +228,13 @@ Resource tunggal: `{"data": {}, "meta": {}}`. Error: `{"message":"Data tidak val
 | `GET/POST /admin/team`, `PATCH/DELETE /admin/team/{id}` | TeamMember; create tanpa ID, update berdasarkan ID | Admin |
 | `POST /recipes/{slug}/ratings` | `{score: 1..5}` → RecipeResource terbaru beserta `rating`/`ratingCount` | Login; akun aktif; bukan penulis resep; resep dan kategori aktif |
 | `DELETE /recipes/{slug}/ratings` | Menghapus penilaian pengguna sendiri, mengembalikan agregat terbaru | Login; akun aktif |
+| `GET /recipes/{slug}/comments` | Daftar komentar `visible`, terbaru dulu, default 5 per halaman (maks. 50) | Publik; resep dan kategori aktif |
+| `POST /recipes/{slug}/comments` | `{body: 3..1000}` → komentar baru `201` | Login; akun aktif |
+| `PATCH /comments/{id}` | Mengubah isi komentar sendiri | Login; penulis komentar |
+| `DELETE /comments/{id}` | Menghapus komentar sendiri | Login; penulis atau admin |
+| `GET /admin/comments` | Daftar semua status; filter `q`, `status=all|visible|hidden`, pagination | Admin |
+| `PATCH /admin/comments/{id}` | `{status: visible|hidden}` | Admin |
+| `DELETE /admin/comments/{id}` | Hapus permanen | Admin |
 
 Endpoint selain yang tercantum eksplisit di plan frontend adalah **RECOMMENDATION** agar semua repository punya operasi yang dapat dipetakan. Empat endpoint profil/password/simpan yang diwajibkan memakai method dan path yang ditetapkan di bagian keputusan tetap.
 
@@ -240,8 +247,19 @@ Tabel `ratings`: `id`, `recipe_id` (FK cascade), `user_id` (FK cascade), `score`
 - Satu penilaian per pengguna per resep; penilaian ulang memperbarui baris yang sama (`upsert`).
 - Penulis tidak boleh menilai resepnya sendiri (`403`); resep/kategori nonaktif `404`.
 - Agregat memakai `withAvg('ratings','score')` dan `withCount('ratings')` pada setiap query resep (publik, detail, admin, milik, simpanan, create, update status).
-- `RecipeResource` selalu mengirim `rating` (float 0–5, satu desimal) dan `ratingCount` (integer).
-- Komentar belum termasuk scope sampai ada tipe/UI frontend dan keputusan moderasi.
+- `RecipeResource` selalu mengirim `rating` (float 0–5, satu desimal), `ratingCount` (integer), dan `viewerRating` (integer atau `null`) pada detail resep.
+- Menghapus rating sendiri mengembalikan `RecipeResource` terbaru dengan `viewerRating: null`.
+
+### Komentar pengguna (Phase 2)
+
+Tabel `recipe_comments`: `id`, `recipe_id` (FK cascade), `user_id` (FK cascade), `body` text, `status` (`visible`/`hidden`, default `visible`), `created_at`, `updated_at`, index `(recipe_id, status, created_at)`.
+
+- Semua pengguna aktif boleh menulis lebih dari satu komentar; tamu hanya membaca.
+- Body 3–1.000 karakter setelah `trim`, divalidasi `StoreCommentRequest`.
+- Publik hanya menerima komentar `visible`, diurutkan `created_at DESC, id DESC`, default 5 per halaman.
+- Penulis dapat mengubah/menghapus miliknya; admin dapat menyembunyikan atau menghapus komentar mana pun.
+- `RecipeCommentResource` memakai `AuthorResource` sehingga email/role/status tidak bocor; daftar admin menyertakan konteks `recipe {id, slug, title}`.
+- Komentar tidak bergantung pada rating.
 
 ### Kontrak error API
 

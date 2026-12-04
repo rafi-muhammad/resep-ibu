@@ -256,6 +256,10 @@ Peta dan jumlah 24 issue pada bagian sebelumnya tetap mencakup lingkup frontend.
 | [#42](https://github.com/rafi-muhammad/resep-ibu/issues/42) | Konsistensi API dan error handling | **CLOSED** | `e951831` |
 | [#43](https://github.com/rafi-muhammad/resep-ibu/issues/43) | HTTP adapter dan error mapping frontend | **CLOSED** | `a480cdb` |
 | [#44](https://github.com/rafi-muhammad/resep-ibu/issues/44) | Verifikasi alur dan error API | **CLOSED** | `fb0ab6e` |
-| [#45](https://github.com/rafi-muhammad/resep-ibu/issues/45) | Sinkronisasi dokumentasi dan traceability | **CLOSED** | commit dokumen ini |
+| [#45](https://github.com/rafi-muhammad/resep-ibu/issues/45) | Sinkronisasi dokumentasi dan traceability | **CLOSED** | `10d4a7b` |
+| [#46](https://github.com/rafi-muhammad/resep-ibu/issues/46) | Backend komentar pengguna dan moderasi admin | **CLOSED** | `d9feb91` |
+| [#47](https://github.com/rafi-muhammad/resep-ibu/issues/47) | Repository komentar frontend (mock dan HTTP) | **CLOSED** | `353989f` |
+| [#48](https://github.com/rafi-muhammad/resep-ibu/issues/48) | UI rating dan komentar pengguna | **CLOSED** | `e516e4b` |
+| [#49](https://github.com/rafi-muhammad/resep-ibu/issues/49) | Integrasi end-to-end rating dan komentar | **CLOSED** | commit #49 |
 
-Verifikasi terakhir (4 Desember 2026): backend `60 test / 486 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `286 test` lulus, `typecheck` dan `oxlint` bersih; Playwright integrasi nyata `8/8` lulus terhadap backend `:8000` dengan database demo. Integrasi memakai `VITE_USE_MOCK=false` dan adapter `frontend/src/lib/api/http/`; mock tetap menjadi default.
+Verifikasi terakhir (4 Desember 2026): backend `69 test / 553 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `303 test` lulus, `typecheck` dan `oxlint` bersih; Playwright integrasi nyata `11/11` lulus terhadap backend `:8000` dengan database demo. Integrasi memakai `VITE_USE_MOCK=false` dan adapter `frontend/src/lib/api/http/`; mock tetap menjadi default. Rating dan komentar telah tersedia di UI publik, dan admin memiliki halaman moderasi `/admin/komentar`.

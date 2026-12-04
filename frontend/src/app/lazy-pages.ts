@@ -19,6 +19,9 @@ export const AdminUsersPage = lazy(() =>
 export const AdminMessagesPage = lazy(() =>
   import('@/pages/admin/admin-pages').then((module) => ({ default: module.AdminMessagesPage })),
 )
+export const AdminCommentsPage = lazy(() =>
+  import('@/pages/admin/admin-pages').then((module) => ({ default: module.AdminCommentsPage })),
+)
 export const AdminAboutPage = lazy(() =>
   import('@/pages/admin/admin-pages').then((module) => ({ default: module.AdminAboutPage })),
 )

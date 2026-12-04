@@ -150,6 +150,80 @@ describe('HTTP repository adapter', () => {
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain('/admin/recipes')
   })
 
+  it('posts a rating and keeps the viewer rating on the recipe', async () => {
+    const fetchMock = useFetch(() =>
+      jsonResponse({
+        data: { id: '1', slug: 'soto-ayam', rating: '4.5', ratingCount: '3', viewerRating: 4 },
+        meta: {},
+      }),
+    )
+
+    const result = await createHttpRepositories().recipes.rate('soto ayam', 4)
+
+    expect(result).toMatchObject({ rating: 4.5, ratingCount: 3, viewerRating: 4 })
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('/recipes/soto%20ayam/ratings')
+    const init = fetchMock.mock.calls.at(-1)?.[1] as RequestInit
+    expect(init.method).toBe('POST')
+    expect(JSON.parse(String(init.body))).toEqual({ score: 4 })
+  })
+
+  it('maps comment payloads and pagination metadata', async () => {
+    const fetchMock = useFetch(() =>
+      jsonResponse({
+        data: [
+          {
+            id: 7,
+            recipeId: 2,
+            authorId: 9,
+            author: { id: 9, name: 'Pembaca', avatar: '/media/avatars/default.webp' },
+            body: 'Enak!',
+            status: 'visible',
+            createdAt: '2026-12-04T08:00:00+00:00',
+            updatedAt: '2026-12-04T08:00:00+00:00',
+          },
+        ],
+        meta: { page: 1, perPage: 5, total: 1, totalPages: 1 },
+      }),
+    )
+
+    const result = await createHttpRepositories().comments.list('soto-ayam', 1, 5)
+
+    expect(result.total).toBe(1)
+    expect(result.items[0]).toMatchObject({
+      id: '7',
+      recipeId: '2',
+      authorId: '9',
+      author: { id: '9', name: 'Pembaca' },
+    })
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('/recipes/soto-ayam/comments')
+  })
+
+  it('changes comment status through the admin endpoint', async () => {
+    const fetchMock = useFetch(() =>
+      jsonResponse({
+        data: {
+          id: 7,
+          recipeId: 2,
+          authorId: 9,
+          author: { id: 9, name: 'Pembaca', avatar: '/a.webp' },
+          body: 'Enak!',
+          status: 'hidden',
+          createdAt: '2026-12-04T08:00:00+00:00',
+          updatedAt: '2026-12-04T08:00:00+00:00',
+        },
+        meta: {},
+      }),
+    )
+
+    const updated = await createHttpRepositories().comments.setStatus('7', 'hidden')
+
+    expect(updated.status).toBe('hidden')
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).toContain('/admin/comments/7')
+    const init = fetchMock.mock.calls.at(-1)?.[1] as RequestInit
+    expect(init.method).toBe('PATCH')
+    expect(JSON.parse(String(init.body))).toEqual({ status: 'hidden' })
+  })
+
   it('sends avatar data URLs as multipart with method spoofing', async () => {
     const fetchMock = useFetch(() =>
       jsonResponse({ data: { id: '1', name: 'Pengguna' }, meta: {} }),

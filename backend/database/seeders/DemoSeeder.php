@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\Rating;
 use App\Models\Recipe;
+use App\Models\RecipeComment;
 use App\Models\TeamMember;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -41,6 +42,7 @@ class DemoSeeder extends Seeder
         $this->seedTeam($data['team']);
         $this->seedMessages($data['messages']);
         $this->seedSavedRecipes($data['recipes']);
+        $this->seedComments();
     }
 
     /**
@@ -263,6 +265,48 @@ class DemoSeeder extends Seeder
 
         if ($recipeIds !== []) {
             $reader->savedRecipes()->syncWithoutDetaching($recipeIds);
+        }
+    }
+
+    /**
+     * Komentar demo untuk beberapa resep populer. Salah satunya disembunyikan
+     * agar alur moderasi admin dapat diuji tanpa membuat data baru.
+     */
+    private function seedComments(): void
+    {
+        $samples = [
+            ['recipe' => 'rendang-daging-sapi', 'user' => 'user-pembaca-1', 'days' => 1, 'status' => 'visible', 'body' => 'Rendangnya kaya rempah. Saya masak lebih lama supaya kuahnya benar-benar menyusut.'],
+            ['recipe' => 'rendang-daging-sapi', 'user' => 'user-dapur', 'days' => 3, 'status' => 'visible', 'body' => 'Terima kasih sudah mencoba! Kalau suka pedas, cabai bisa ditambah sedikit.'],
+            ['recipe' => 'soto-ayam-kampung', 'user' => 'user-pembaca-1', 'days' => 2, 'status' => 'visible', 'body' => 'Kuahnya segar dan tidak terlalu berat. Cocok untuk makan siang keluarga.'],
+            ['recipe' => 'rawon-daging', 'user' => 'user-admin', 'days' => 4, 'status' => 'visible', 'body' => 'Kluweknya memberi warna dan rasa yang khas. Pastikan direbus sampai daging empuk.'],
+            ['recipe' => 'pisang-goreng-crispy', 'user' => 'user-pembaca-1', 'days' => 5, 'status' => 'visible', 'body' => 'Camilan favorit anak-anak. Saya tambahkan sedikit gula halus sebelum disajikan.'],
+            ['recipe' => 'es-jeruk-peras', 'user' => 'user-pembaca-1', 'days' => 6, 'status' => 'visible', 'body' => 'Segar untuk cuaca panas. Jeruknya sebaiknya diperas saat akan diminum.'],
+            ['recipe' => 'klepon-gula-merah', 'user' => 'user-admin', 'days' => 7, 'status' => 'visible', 'body' => 'Gula merahnya meleleh sempurna. Jangan lupa taburi kelapa parut setelah matang.'],
+            ['recipe' => 'soto-ayam-kampung', 'user' => 'user-admin', 'days' => 8, 'status' => 'hidden', 'body' => 'Komentar contoh yang disembunyikan admin untuk menguji moderasi.'],
+        ];
+
+        foreach ($samples as $sample) {
+            $recipe = Recipe::query()->where('slug', $sample['recipe'])->first();
+            $user = $this->users[$sample['user']] ?? null;
+
+            if ($recipe === null || $user === null) {
+                continue;
+            }
+
+            $createdAt = CarbonImmutable::now()->subDays($sample['days']);
+
+            RecipeComment::query()->firstOrCreate(
+                [
+                    'recipe_id' => $recipe->getKey(),
+                    'user_id' => $user->getKey(),
+                    'body' => $sample['body'],
+                ],
+                [
+                    'status' => $sample['status'],
+                    'created_at' => $createdAt,
+                    'updated_at' => $createdAt,
+                ],
+            );
         }
     }
 }

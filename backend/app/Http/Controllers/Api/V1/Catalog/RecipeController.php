@@ -80,6 +80,8 @@ class RecipeController extends Controller
             ->with(['ingredientGroups.ingredients', 'steps'])
             ->firstOrFail();
 
+        $recipe->loadViewerRating($request->user()?->getKey());
+
         return ApiResponse::success((new RecipeResource($recipe))->resolve($request));
     }
 }

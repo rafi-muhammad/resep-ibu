@@ -16,6 +16,8 @@ import { buildLoginPath, useAuth } from '@/features/auth'
 import type { Recipe } from '@/lib/api/types'
 import { NotFoundPage } from '@/pages/not-found-page'
 
+import { RecipeComments } from './recipe-comments'
+import { RecipeRatingInput } from './recipe-rating-input'
 import { SaveRecipeButton, ShareRecipeButton } from './recipe-actions'
 import { useRecipeDetail } from './use-recipe-detail'
 import { useSavedRecipe } from './use-saved-recipe'
@@ -81,7 +83,7 @@ export function RecipeDetailPage() {
   const navigate = useNavigate()
   const { toast } = useToast()
   const { user, status } = useAuth()
-  const { data, loading, notFound, error, retry } = useRecipeDetail(slug)
+  const { data, loading, notFound, error, retry, updateRecipe } = useRecipeDetail(slug)
   const savedRecipe = useSavedRecipe(data?.recipe.id)
 
   async function handleSave() {
@@ -272,8 +274,14 @@ export function RecipeDetailPage() {
               ))}
             </dl>
           </Card>
+
+          <div className="mt-4">
+            <RecipeRatingInput recipe={recipe} onUpdate={updateRecipe} />
+          </div>
         </aside>
       </div>
+
+      <RecipeComments slug={recipe.slug} />
 
       {related.length > 0 ? (
         <section aria-label="Resep terkait" className="flex flex-col gap-5">

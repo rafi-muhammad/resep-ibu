@@ -3,6 +3,7 @@ import type {
   Category,
   ContactMessage,
   Recipe,
+  RecipeComment,
   TeamMember,
   User,
 } from '@/lib/api/types'
@@ -30,6 +31,9 @@ export interface DemoState {
   messages: ContactMessage[]
   content: ContentState
   saved: Record<string, string[]>
+  comments: RecipeComment[]
+  /** Peta `userId` → `recipeId` → skor rating pengguna. */
+  viewerRatings: Record<string, Record<string, number>>
   /** Peta `userId` → hash demo kata sandi. */
   credentials: Record<string, string>
   session: SessionState | null
@@ -44,6 +48,8 @@ export const demoKeys: DemoKey[] = [
   'messages',
   'content',
   'saved',
+  'comments',
+  'viewerRatings',
   'credentials',
   'session',
 ]

@@ -1,4 +1,13 @@
-import { BookOpen, Info, LayoutDashboard, Mail, Tags, Users, type LucideIcon } from 'lucide-react'
+import {
+  BookOpen,
+  Info,
+  LayoutDashboard,
+  Mail,
+  MessageSquare,
+  Tags,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 
 import { Dialog } from '@/components/ui'
@@ -19,6 +28,7 @@ const adminNavItems: AdminNavItem[] = [
   { label: 'Resep', to: '/admin/resep', icon: BookOpen },
   { label: 'Kategori', to: '/admin/kategori', icon: Tags },
   { label: 'Pengguna', to: '/admin/pengguna', icon: Users },
+  { label: 'Komentar', to: '/admin/komentar', icon: MessageSquare },
   { label: 'Pesan', to: '/admin/pesan', icon: Mail },
   { label: 'Tentang', to: '/admin/tentang', icon: Info },
 ]

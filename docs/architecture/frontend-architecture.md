@@ -367,6 +367,8 @@ Quality gate: `npm run typecheck && npm run lint && npm run format:check && npm 
 | Resep saya | `GET /api/v1/me/recipes` |
 | Simpan | `POST/DELETE /api/v1/me/saved/{recipe}` |
 | Rating | `POST/DELETE /api/v1/recipes/{slug}/ratings` |
+| Komentar | `GET/POST /api/v1/recipes/{slug}/comments`, `PATCH/DELETE /api/v1/comments/{id}` |
+| Moderasi komentar | `GET/PATCH/DELETE /api/v1/admin/comments` |
 | Kontak | `POST /api/v1/contact` |
 | Admin | `/api/v1/admin/*` |
 

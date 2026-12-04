@@ -266,7 +266,10 @@ Bagian ini mencatat kontrak Phase 2. Phase 1 tetap menampilkan rating read-only 
 | Agregat rating di response resep | **CONFIRMED** — `rating` (0–5) dan `ratingCount` selalu ada |
 | API tulis rating | **CONFIRMED** — `POST /api/v1/recipes/{slug}/ratings` |
 | API hapus rating sendiri | **CONFIRMED** — `DELETE /api/v1/recipes/{slug}/ratings` |
-| Komentar dan moderasi | **DECISION REQUIRED** — belum ada tipe, repository, atau UI frontend |
+| Rating pengguna saat ini | **CONFIRMED** — `viewerRating` (1–5 atau `null`) pada detail resep |
+| Komentar publik | **CONFIRMED** — `GET/POST /api/v1/recipes/{slug}/comments` |
+| Edit/hapus komentar sendiri | **CONFIRMED** — `PATCH/DELETE /api/v1/comments/{id}` |
+| Moderasi admin | **CONFIRMED** — `GET/PATCH/DELETE /api/v1/admin/comments` |
 
 ### 16.2 Aturan rating
 
@@ -285,16 +288,32 @@ Bagian ini mencatat kontrak Phase 2. Phase 1 tetap menampilkan rating read-only 
 | --- | --- | --- |
 | `rating` | number | 0 bila belum ada penilaian, maksimum 5 |
 | `ratingCount` | integer | jumlah penilaian |
+| `viewerRating` | integer \| null | skor pengguna yang sedang login pada detail resep |
 
 Request tulis rating: `{ "score": 1..5 }`. Response memakai envelope yang sama dengan endpoint resep lain dan mengembalikan `RecipeResource` terbaru beserta agregat.
 
-### 16.4 Komentar (belum diputuskan)
+### 16.4 Aturan komentar
 
-Komentar belum diimplementasikan karena frontend final belum memiliki tipe, repository, maupun halaman komentar. Sebelum implementasi diperlukan keputusan eksplisit tentang:
+1. Semua pengguna aktif boleh berkomentar; satu pengguna boleh menulis lebih dari satu komentar pada resep yang sama.
+2. Komentar berisi 3–1.000 karakter setelah dipangkas; teks di luar batas ditolak `422`.
+3. Komentar langsung tampil (`status: visible`) tanpa antrean moderasi awal.
+4. Penulis dapat mengubah dan menghapus komentarnya sendiri. Admin dapat menyembunyikan (`hidden`) atau menghapus komentar mana pun.
+5. Komentar tersembunyi tidak muncul pada endpoint publik, tetapi tetap terlihat di daftar moderasi admin.
+6. Tamu hanya dapat membaca komentar; menulis, mengubah, atau menghapus memerlukan sesi aktif (`401`).
+7. Daftar publik diurutkan terbaru dahulu dengan pagination bawaan 5 per halaman (maksimum 50).
+8. Komentar tidak bergantung pada rating; pengguna boleh berkomentar tanpa menilai, atau sebaliknya.
+9. Menghapus resep ikut menghapus komentarnya (`ON DELETE CASCADE`). DTO penulis tidak memuat email, peran, atau status akun.
 
-- siapa yang boleh berkomentar dan apakah komentar perlu moderasi;
-- pagination dan urutan komentar;
-- batas panjang dan sanitasi konten;
-- relasi ke rating (boleh berkomentar tanpa menilai atau sebaliknya).
+### 16.5 Endpoint komentar
 
-Backend tidak boleh membuat tabel atau endpoint komentar sebelum keputusan ini disetujui.
+| Method | Path | Akses |
+| --- | --- | --- |
+| `GET` | `/api/v1/recipes/{slug}/comments` | Publik |
+| `POST` | `/api/v1/recipes/{slug}/comments` | Pengguna aktif |
+| `PATCH` | `/api/v1/comments/{id}` | Penulis komentar |
+| `DELETE` | `/api/v1/comments/{id}` | Penulis atau admin |
+| `GET` | `/api/v1/admin/comments` | Admin |
+| `PATCH` | `/api/v1/admin/comments/{id}` | Admin (`status`: `visible`/`hidden`) |
+| `DELETE` | `/api/v1/admin/comments/{id}` | Admin |
+
+Request menulis/mengubah komentar: `{ "body": "..." }`.

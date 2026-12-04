@@ -43,6 +43,7 @@ class RatingController extends Controller
         );
 
         $recipe->load(['ingredientGroups.ingredients', 'steps'])->loadRatingAggregates();
+        $recipe->loadViewerRating($user->getKey());
 
         return ApiResponse::success(
             (new RecipeResource($recipe))->resolve($request),
@@ -63,6 +64,7 @@ class RatingController extends Controller
             ->delete();
 
         $recipe->loadRatingAggregates();
+        $recipe->loadViewerRating($request->user()->getKey());
 
         return ApiResponse::success(
             (new RecipeResource($recipe))->resolve($request),

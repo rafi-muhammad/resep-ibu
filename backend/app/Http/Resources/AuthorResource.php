@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\AvatarPreset;
+use App\Support\AvatarUrl;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,7 +17,7 @@ class AuthorResource extends JsonResource
         return [
             'id' => (string) $this->id,
             'name' => $this->name,
-            'avatar' => $this->avatar_path ?? AvatarPreset::Default->value,
+            'avatar' => AvatarUrl::from($this->avatar_path ?? AvatarPreset::Default->value),
         ];
     }
 }
