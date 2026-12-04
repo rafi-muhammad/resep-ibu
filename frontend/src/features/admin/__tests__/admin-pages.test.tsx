@@ -118,9 +118,10 @@ describe('kelola pengguna admin', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Nonaktifkan' }))
 
     expect(await screen.findByText('Akun dinonaktifkan')).toBeVisible()
-    await waitFor(async () =>
-      expect((await repositories.users.getById('user-pembaca-1'))?.status).toBe('inactive'),
-    )
+    await waitFor(async () => {
+      const users = await repositories.users.list()
+      expect(users.find((candidate) => candidate.id === 'user-pembaca-1')?.status).toBe('inactive')
+    })
     expect(within(row as HTMLElement).getByText('Nonaktif')).toBeVisible()
     expect(within(row as HTMLElement).getByRole('button', { name: 'Aktifkan' })).toBeVisible()
   })

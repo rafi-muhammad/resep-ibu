@@ -1,6 +1,7 @@
 import type {
   AboutContent,
   AdminSummary,
+  Author,
   Category,
   ContactMessage,
   ContactTopic,
@@ -21,6 +22,12 @@ export interface RecipeQuery {
   page?: number
   perPage?: number
   status?: RecipeStatus
+  /** Konteks endpoint: publik (default) atau admin (semua status). */
+  scope?: 'public' | 'admin'
+}
+
+export interface RepositoryScopeOptions {
+  scope?: 'public' | 'admin'
 }
 
 export interface CreateRecipeInput {
@@ -89,14 +96,14 @@ export interface RecipeRepository {
   listByAuthor(authorId: string): Promise<Recipe[]>
   create(input: CreateRecipeInput, authorId: string): Promise<Recipe>
   updateStatus(id: string, status: RecipeStatus): Promise<Recipe>
-  remove(id: string): Promise<void>
+  remove(id: string, options?: { scope?: 'admin' | 'owned' }): Promise<void>
   listSaved(userId: string): Promise<Recipe[]>
   save(userId: string, recipeId: string): Promise<void>
   unsave(userId: string, recipeId: string): Promise<void>
 }
 
 export interface CategoryRepository {
-  list(): Promise<Category[]>
+  list(options?: RepositoryScopeOptions): Promise<Category[]>
   getBySlug(slug: string): Promise<Category | null>
   create(input: CreateCategoryInput): Promise<Category>
   update(id: string, input: UpdateCategoryInput): Promise<Category>
@@ -105,7 +112,7 @@ export interface CategoryRepository {
 
 export interface UserRepository {
   list(): Promise<User[]>
-  getById(id: string): Promise<User | null>
+  getById(id: string): Promise<Author | null>
   updateProfile(id: string, input: UpdateProfileInput): Promise<User>
   updateStatus(id: string, status: Status): Promise<User>
 }
@@ -120,7 +127,7 @@ export interface ContactRepository {
 export interface ContentRepository {
   getAbout(): Promise<AboutContent>
   updateAbout(input: AboutContent): Promise<AboutContent>
-  listTeam(): Promise<TeamMember[]>
+  listTeam(options?: RepositoryScopeOptions): Promise<TeamMember[]>
   saveTeam(input: TeamMemberInput & { id?: string }): Promise<TeamMember>
   removeTeam(id: string): Promise<void>
 }
