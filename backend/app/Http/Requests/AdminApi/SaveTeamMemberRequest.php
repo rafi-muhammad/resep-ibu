@@ -20,10 +20,12 @@ class SaveTeamMemberRequest extends FormRequest
         $required = $this->isMethod('POST') ? ['required'] : ['sometimes', 'required'];
 
         return [
-            'name' => [...$required, 'string', 'max:80'],
-            'role' => [...$required, 'string', 'max:100'],
-            'bio' => [...$required, 'string', 'max:2000'],
-            'avatar' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'name' => [...$required, 'string', 'min:3', 'max:60'],
+            'role' => [...$required, 'string', 'min:3', 'max:60'],
+            'bio' => ['sometimes', 'nullable', 'string', 'max:240'],
+            'avatar' => $this->hasFile('avatar')
+                ? ['sometimes', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048']
+                : ['sometimes', 'nullable', 'string', 'max:255'],
             'status' => ['sometimes', Rule::in(['active', 'inactive'])],
             'order' => ['sometimes', 'integer', 'min:0', 'max:65535'],
         ];

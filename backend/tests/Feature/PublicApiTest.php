@@ -19,7 +19,7 @@ class PublicApiTest extends TestCase
 
     private int $recipeIndex = 0;
 
-    public function test_recipe_listing_filters_public_records_and_searches_titles_only(): void
+    public function test_recipe_listing_filters_public_records_and_searches_titles_and_content(): void
     {
         $category = $this->category();
         $author = User::factory()->create();
@@ -48,8 +48,13 @@ class PublicApiTest extends TestCase
             ->assertJsonPath('meta.total', 1);
 
         $response = $this->getJson('/api/v1/recipes?q=rawon');
-        $this->assertSame(1, $response->assertOk()->json('meta.total'));
+        $this->assertSame(2, $response->assertOk()->json('meta.total'));
         $this->assertSame('Rawon Daging', $response->json('data.0.title'));
+
+        $this->getJson('/api/v1/recipes?q=rawon+spice')
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.id', (string) $match->id);
 
         $this->getJson('/api/v1/recipes?sort=popular')
             ->assertUnprocessable()
@@ -194,14 +199,17 @@ class PublicApiTest extends TestCase
         $this->postJson('/api/v1/contact', [
             'name' => 'Pengunjung',
             'email' => 'pengunjung@example.com',
+            'topic' => 'pertanyaan-resep',
             'subject' => 'Pertanyaan resep',
             'message' => 'Saya ingin bertanya tentang resep ini.',
         ])->assertCreated()
             ->assertJsonPath('data.name', 'Pengunjung')
+            ->assertJsonPath('data.topic', 'pertanyaan-resep')
             ->assertJsonPath('data.read', false);
 
         $this->assertDatabaseHas('contact_messages', [
             'email' => 'pengunjung@example.com',
+            'topic' => 'pertanyaan-resep',
             'read_at' => null,
         ]);
 
@@ -211,7 +219,16 @@ class PublicApiTest extends TestCase
             'subject' => '',
             'message' => 'short',
         ])->assertUnprocessable()
-            ->assertJsonStructure(['message', 'errors' => ['name', 'email', 'subject', 'message']]);
+            ->assertJsonStructure(['message', 'errors' => ['name', 'email', 'subject', 'message', 'topic']]);
+
+        $this->postJson('/api/v1/contact', [
+            'name' => 'Pengunjung',
+            'email' => 'pengunjung@example.com',
+            'topic' => 'tidak-ada',
+            'subject' => 'Pertanyaan resep',
+            'message' => 'Saya ingin bertanya tentang resep ini.',
+        ])->assertUnprocessable()
+            ->assertJsonStructure(['message', 'errors' => ['topic']]);
     }
 
     public function test_contact_submission_is_rate_limited_per_ip(): void
@@ -221,6 +238,7 @@ class PublicApiTest extends TestCase
         $payload = [
             'name' => 'Pengunjung',
             'email' => 'pengunjung@example.com',
+            'topic' => 'lainnya',
             'subject' => 'Pertanyaan resep',
             'message' => 'Saya ingin bertanya tentang resep ini.',
         ];

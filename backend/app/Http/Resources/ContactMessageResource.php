@@ -16,6 +16,7 @@ class ContactMessageResource extends JsonResource
             'id' => (string) $this->id,
             'name' => $this->name,
             'email' => $this->email,
+            'topic' => $this->topic,
             'subject' => $this->subject,
             'message' => $this->message,
             'read' => $this->read_at !== null,

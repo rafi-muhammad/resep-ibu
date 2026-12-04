@@ -9,6 +9,7 @@ class ContactMessage extends Model
     protected $fillable = [
         'name',
         'email',
+        'topic',
         'subject',
         'message',
         'read_at',

@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources;
 
-use App\Enums\AvatarPreset;
+use App\Support\AvatarUrl;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -18,7 +18,7 @@ class TeamMemberResource extends JsonResource
             'name' => $this->name,
             'role' => $this->role,
             'bio' => $this->bio,
-            'avatar' => $this->avatar_path ?? AvatarPreset::Default->value,
+            'avatar' => AvatarUrl::from($this->avatar_path),
             'status' => $this->status,
             'order' => (int) $this->position,
         ];

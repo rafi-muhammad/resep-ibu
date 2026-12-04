@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
+use App\Actions\Avatars\StoreAvatar;
 use App\Enums\AvatarPreset;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminApi\AdminTeamIndexRequest;
@@ -45,15 +46,23 @@ class TeamMemberController extends Controller
         );
     }
 
-    public function store(SaveTeamMemberRequest $request): JsonResponse
+    public function store(SaveTeamMemberRequest $request, StoreAvatar $storeAvatar): JsonResponse
     {
         $data = $request->validated();
         $position = $data['order'] ?? ((int) TeamMember::query()->max('position') + 1);
+        $avatarPath = AvatarPreset::Default->value;
+
+        if ($request->hasFile('avatar')) {
+            $avatarPath = $storeAvatar->handle($request->file('avatar'));
+        } elseif (isset($data['avatar']) && $data['avatar'] !== '') {
+            $avatarPath = $data['avatar'];
+        }
+
         $member = TeamMember::create([
             'name' => $data['name'],
             'role' => $data['role'],
-            'bio' => $data['bio'],
-            'avatar_path' => $data['avatar'] ?? AvatarPreset::Default->value,
+            'bio' => $data['bio'] ?? '',
+            'avatar_path' => $avatarPath,
             'status' => $data['status'] ?? 'active',
             'position' => $position,
         ]);
@@ -61,7 +70,7 @@ class TeamMemberController extends Controller
         return ApiResponse::success((new TeamMemberResource($member))->resolve($request), status: 201);
     }
 
-    public function update(SaveTeamMemberRequest $request, TeamMember $member): JsonResponse
+    public function update(SaveTeamMemberRequest $request, TeamMember $member, StoreAvatar $storeAvatar): JsonResponse
     {
         $data = $request->validated();
         $attributes = [];
@@ -72,8 +81,10 @@ class TeamMemberController extends Controller
             }
         }
 
-        if (array_key_exists('avatar', $data)) {
-            $attributes['avatar_path'] = $data['avatar'];
+        if ($request->hasFile('avatar')) {
+            $attributes['avatar_path'] = $storeAvatar->handle($request->file('avatar'), $member->avatar_path);
+        } elseif (array_key_exists('avatar', $data)) {
+            $attributes['avatar_path'] = $data['avatar'] ?? AvatarPreset::Default->value;
         }
 
         if (array_key_exists('order', $data)) {
@@ -85,9 +96,11 @@ class TeamMemberController extends Controller
         return ApiResponse::success((new TeamMemberResource($member->refresh()))->resolve($request));
     }
 
-    public function destroy(TeamMember $member): JsonResponse
+    public function destroy(TeamMember $member, StoreAvatar $storeAvatar): JsonResponse
     {
+        $avatarPath = $member->avatar_path;
         $member->delete();
+        $storeAvatar->delete($avatarPath);
 
         return ApiResponse::success(null);
     }

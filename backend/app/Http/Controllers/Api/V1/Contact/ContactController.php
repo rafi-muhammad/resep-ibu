@@ -16,6 +16,7 @@ class ContactController extends Controller
         $message = ContactMessage::create($request->safe()->only([
             'name',
             'email',
+            'topic',
             'subject',
             'message',
         ]));

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Profile;
 
+use App\Actions\Avatars\StoreAvatar;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Profile\ChangePasswordRequest;
 use App\Http\Requests\Profile\UpdateProfileRequest;
@@ -12,19 +13,19 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    public function update(UpdateProfileRequest $request): JsonResponse
+    public function update(UpdateProfileRequest $request, StoreAvatar $storeAvatar): JsonResponse
     {
         $profile = $request->safe()->only([
             'name',
             'email',
             'bio',
-            'avatar',
         ]);
         $user = $request->user();
 
-        if (array_key_exists('avatar', $profile)) {
-            $profile['avatar_path'] = $profile['avatar'];
-            unset($profile['avatar']);
+        if ($request->hasFile('avatar')) {
+            $profile['avatar_path'] = $storeAvatar->handle($request->file('avatar'), $user->avatar_path);
+        } elseif ($request->filled('avatar')) {
+            $profile['avatar_path'] = (string) $request->input('avatar');
         }
 
         $user->fill($profile)->save();

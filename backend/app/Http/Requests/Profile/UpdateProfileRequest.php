@@ -50,7 +50,9 @@ class UpdateProfileRequest extends FormRequest
                 Rule::unique('users', 'email')->ignore($this->user()->getAuthIdentifier()),
             ],
             'bio' => ['sometimes', 'nullable', 'string', 'max:300'],
-            'avatar' => ['sometimes', 'required', 'string', Rule::in(AvatarPreset::values())],
+            'avatar' => $this->hasFile('avatar')
+                ? ['sometimes', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'max:2048']
+                : ['sometimes', 'required', 'string', Rule::in(AvatarPreset::values())],
         ];
     }
 }
