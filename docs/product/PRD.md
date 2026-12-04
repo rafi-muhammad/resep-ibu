@@ -254,3 +254,47 @@ Phase 1 dinyatakan selesai jika:
 5. Review responsif dan aksesibilitas selesai.
 6. Pemilik produk menyetujui hasil visual.
 7. `docs/project/issue-traceability.md` memperbarui status.
+
+## 16. Rating dan komentar (Phase 2)
+
+Bagian ini mencatat kontrak Phase 2. Phase 1 tetap menampilkan rating read-only dari data demo dan tidak memiliki input rating atau komentar.
+
+### 16.1 Status
+
+| Item | Status |
+| --- | --- |
+| Agregat rating di response resep | **CONFIRMED** — `rating` (0–5) dan `ratingCount` selalu ada |
+| API tulis rating | **CONFIRMED** — `POST /api/v1/recipes/{slug}/ratings` |
+| API hapus rating sendiri | **CONFIRMED** — `DELETE /api/v1/recipes/{slug}/ratings` |
+| Komentar dan moderasi | **DECISION REQUIRED** — belum ada tipe, repository, atau UI frontend |
+
+### 16.2 Aturan rating
+
+1. Skor berupa bilangan bulat 1–5; nilai lain ditolak `422`.
+2. Setiap akun hanya memiliki satu penilaian per resep. Penilaian ulang memperbarui skor (`upsert`), bukan menambah baris baru.
+3. Hanya akun aktif yang boleh menilai; akun nonaktif ditolak `401`.
+4. Hanya resep aktif dalam kategori aktif yang dapat dinilai; selain itu `404`.
+5. Penulis tidak boleh menilai resep miliknya sendiri (`403`).
+6. Pengguna boleh menghapus penilaiannya sendiri; agregat dihitung ulang.
+7. Agregat dihitung dari tabel `ratings` (`AVG(score)` dan `COUNT(*)`), bukan angka statis. `rating` dibulatkan satu desimal; `ratingCount` bilangan bulat.
+8. Penghapusan resep menghapus penilaiannya (`ON DELETE CASCADE`).
+
+### 16.3 Bentuk data
+
+| Field | Tipe | Catatan |
+| --- | --- | --- |
+| `rating` | number | 0 bila belum ada penilaian, maksimum 5 |
+| `ratingCount` | integer | jumlah penilaian |
+
+Request tulis rating: `{ "score": 1..5 }`. Response memakai envelope yang sama dengan endpoint resep lain dan mengembalikan `RecipeResource` terbaru beserta agregat.
+
+### 16.4 Komentar (belum diputuskan)
+
+Komentar belum diimplementasikan karena frontend final belum memiliki tipe, repository, maupun halaman komentar. Sebelum implementasi diperlukan keputusan eksplisit tentang:
+
+- siapa yang boleh berkomentar dan apakah komentar perlu moderasi;
+- pagination dan urutan komentar;
+- batas panjang dan sanitasi konten;
+- relasi ke rating (boleh berkomentar tanpa menilai atau sebaliknya).
+
+Backend tidak boleh membuat tabel atau endpoint komentar sebelum keputusan ini disetujui.

@@ -51,8 +51,8 @@ Route aktual ada di [`frontend/src/app/router.tsx`](../../frontend/src/app/route
 | Urutan fase | Pedoman lama dapat dibaca sebagai Phase 1 harus selesai dulu. | Arahan terbaru mengizinkan persiapan backend paralel. | Persetujuan plan backend menjadi gerbang; backend mandiri boleh dikerjakan paralel. Integrasi frontend tetap ditunda. |
 | Profil/password | Kontrak frontend: `PATCH /api/v1/profile`, `PATCH /api/v1/profile/password`. | Auth repository memanggil `updateProfile` dan `changePassword`. | Backend memakai method/path persis di atas, bukan `/me/profile`. |
 | Simpan resep | Kontrak frontend: `POST` dan `DELETE /api/v1/me/saved/{recipe}`. | Recipe repository menyediakan `save`, `unsave`, `listSaved`. | Backend memakai path kontrak tersebut; daftar simpan diusulkan sebagai `GET /api/v1/me/saved`. |
-| Pencarian | PRD menyebut pencarian judul; route query frontend: `q`, `kategori`, `urutan`, `halaman`. | Mock mencari judul, ringkasan, cerita, judul grup bahan dan item bahan; test mock juga mencari bahan. | **CONFIRMED (owner):** backend hanya mencari judul mengikuti PRD. Perbedaan dari mock dicatat; frontend tidak diubah. |
-| Cerita resep | Spesifikasi halaman menyebut cerita opsional. | Validator saat ini mewajibkan 20–1.000 karakter; model TypeScript mendeklarasikan `story: string`. | **CONFIRMED (owner):** cerita opsional. Input omitted, `null`, atau string kosong setelah trim disimpan sebagai `NULL`; cerita nonkosong harus 20–1.000 karakter. API memetakan `NULL` menjadi `""`; validator frontend yang lebih ketat tidak diubah. |
+| Pencarian | PRD menyebut pencarian judul; route query frontend: `q`, `kategori`, `urutan`, `halaman`. | Mock mencari judul, ringkasan, cerita, judul grup bahan dan item bahan; test mock juga mencari bahan. | **CONFIRMED (owner, Phase 2):** backend menyesuaikan dengan perilaku mock. `q` mencari judul, ringkasan, cerita, judul grup bahan, dan item bahan. |
+| Cerita resep | Spesifikasi halaman menyebut cerita opsional. | Validator frontend mewajibkan 20–1.000 karakter; model TypeScript mendeklarasikan `story: string`. | **CONFIRMED (owner, Phase 2):** cerita wajib 20–1.000 karakter; string kosong atau `null` ditolak `422`. |
 | `publishedAt` | Tipe frontend dan halaman mengharapkan tanggal string. | Mock memberi timestamp saat pembuatan, termasuk draft; sorting memakai tanggal tersebut. | **CONFIRMED (owner):** `published_at` diisi saat pertama kali resep menjadi aktif dan dipertahankan ketika resep dinonaktifkan/diaktifkan ulang. Bila belum pernah dipublikasi, response memakai `created_at` agar `publishedAt` tetap string; sorting publik memakai tanggal publikasi lalu ID. |
 | Status resep baru | Spesifikasi halaman menyatakan resep hasil submit langsung tampil di publik; tidak ada approval workflow. | Form mengirim `status: 'active'`; mock repository akan memakai `draft` bila pemanggil tidak memberi status. | Backend mengikuti requirement produk: kontribusi user baru langsung aktif; abaikan status yang dikirim user. Tidak membuat approval. |
 | Status publik | Hanya resep aktif yang boleh tampil di katalog publik. | Hook daftar mengirim `status: 'active'`; hook detail menolak status selain aktif. Mock `getBySlug` sendiri dapat mengembalikan nonaktif, lalu hook menyaringnya. | Backend menyaring status aktif di query dan detail; tidak mengandalkan penyaringan di UI. |
@@ -66,7 +66,7 @@ Route aktual ada di [`frontend/src/app/router.tsx`](../../frontend/src/app/route
 | Identitas publik penulis | `RecipeDetail` meminta `User` melalui `users.getById`. | Tipe `User` berisi email/role/status meski halaman detail hanya perlu data publik penulis; halaman admin saat ini memakai row dari daftar, bukan fetch `getById`. | Endpoint publik memakai DTO aman `{id,name,avatar}` dan tidak mengirim email/role/status. Adaptasi DTO ke tipe repository frontend ditunda ke issue integrasi; jangan menambah data privat untuk menyamakan tipe. |
 | List kategori/tim | Repository kategori dipakai publik dan admin; kontrak `listTeam()` mendukung halaman Tentang. | Kategori admin memakai `categories.list()` yang sama dengan publik. `listTeam()` saat ini dipakai publik; halaman admin konten masih placeholder (#21). | API menyediakan koleksi publik aktif dan koleksi admin lengkap pada endpoint terpisah. Adapter memilih konteks dari call site, bukan role saja; pemetaan ini ditunda ke issue integrasi karena admin juga dapat membuka halaman publik. |
 | Pagination/admin list | Repository frontend mengembalikan array untuk kategori, user, pesan dan tim; resep memiliki `Paginated<T>`. | Admin resep meminta `perPage: 200` lalu filter di klien; halaman admin lain memuat daftar lalu filter di klien. | **RECOMMENDATION (backend):** semua endpoint koleksi dipaginasi; publik default 12/maksimum 100, admin default 25/maksimum 200 untuk memenuhi permintaan UI `perPage: 200`. Adapter array-based kelak menggabungkan seluruh halaman dan memisahkan endpoint publik/admin; angka ini adalah batas teknis backend, bukan perubahan UI/repository. |
-| Batas About/Team | Issue #21 meminta konten wajib tervalidasi tetapi belum memiliki batas karakter. | Halaman admin terkait masih placeholder; repository mock menerima objek tanpa batas panjang. | **CONFIRMED (owner):** About title 120, intro 2.000, story maksimal 20 paragraf × 5.000, value title 100/description 500; Team name 80, role 100, bio 2.000. Semua batas diterapkan pada API admin. |
+| Batas About/Team | Batas karakter mengikuti aturan produk final. | Batas divalidasi di form admin frontend. | **CONFIRMED (owner, Phase 2):** About title 3–80, intro 10–300, cerita 10–400 per paragraf (maksimal 20 paragraf), maksimal 6 nilai, value title 2–40, description 5–160; Team name 3–60, role 3–60, bio maksimal 240. Semua batas diterapkan pada API admin. |
 | Upload file melebihi batas persistensi demo | Arsitektur menyebut multipart pada Phase 2. | Form menampilkan preview file hingga 5 MB, tetapi jika data URL lebih panjang dari 1.500.000 karakter mock menggantinya dengan gambar fallback. | Adapter tidak bisa memulihkan file asli dari fallback. Backend mendukung multipart, tetapi upload asli pada skenario ini memerlukan keputusan/perubahan integrasi agar file tetap tersedia; bukan jaminan yang bisa diberikan adapter saja. |
 | README status Phase 1 | README sempat menyebut implementasi belum dimulai. | README sudah diperbarui: Phase 1 selesai dan menautkan laporan QA; #20–#24, #36, dan #37 selesai. | Pertahankan README dan traceability sebagai sumber status; perbarui saat Phase 2 dimulai. |
 
@@ -76,12 +76,12 @@ Route aktual ada di [`frontend/src/app/router.tsx`](../../frontend/src/app/route
 
 - **DOCUMENTED melalui arahan terbaru:** Laravel + MySQL; backend boleh dibangun paralel.
 - Frontend, `frontend-architecture.md`, issue frontend dan seluruh integrasi tidak diubah.
-- Fitur backend dibatasi pada yang dibutuhkan model dan alur frontend; tanpa rating, komentar, analytics/viewer, approval, email balasan, histori versi, atau editor resep admin penuh.
+- Fitur backend dibatasi pada yang dibutuhkan model dan alur frontend. Rating pengguna termasuk scope Phase 2 (lihat §16 PRD). Komentar, analytics/viewer, approval, email balasan, histori versi, dan editor resep admin penuh tetap di luar scope sampai ada keputusan dan issue terpisah.
 - Kontrak empat endpoint yang eksplisit wajib dipertahankan: `PATCH /api/v1/profile`, `PATCH /api/v1/profile/password`, `POST /api/v1/me/saved/{recipe}`, dan `DELETE /api/v1/me/saved/{recipe}`.
 
 ### Keputusan owner dan hal yang ditunda
 
-**CONFIRMED oleh owner pada 29 November 2026:** cerita resep opsional dengan input kosong menjadi `NULL`; input nonkosong 20–1.000 karakter; API merespons `""` untuk nilai `NULL`. Pencarian hanya judul mengikuti PRD. `published_at` mencatat publikasi pertama dan tidak berubah saat status berikutnya berubah; response draft yang belum pernah terbit memakai `created_at` agar `publishedAt` tetap string. Hanya resep aktif yang dapat disimpan baru; simpanan lama tetap terlihat oleh pemilik dan dapat dilepas. Resep dalam kategori nonaktif tidak tampil di katalog/detail publik, tetapi simpanan yang sudah ada tetap dapat dikelola pemilik. Batas About/Team mengikuti tabel temuan di atas.
+**CONFIRMED oleh owner (Phase 2):** cerita resep wajib 20–1.000 karakter. Pencarian mengikuti perilaku mock: judul, ringkasan, cerita, judul grup bahan, dan item bahan. `published_at` mencatat publikasi pertama dan tidak berubah saat status berikutnya berubah; response draft yang belum pernah terbit memakai `created_at` agar `publishedAt` tetap string. Hanya resep aktif yang dapat disimpan baru; simpanan lama tetap terlihat oleh pemilik dan dapat dilepas. Resep dalam kategori nonaktif tidak tampil di katalog/detail publik, tetapi simpanan yang sudah ada tetap dapat dikelola pemilik. Batas About/Team mengikuti tabel temuan di atas.
 
 **DEFERRED ke tahap integrasi frontend:** author publik hanya DTO `{id,name,avatar}`; pemetaan ke `RecipeDetail.author: User` dibahas terpisah dan tidak membocorkan email/role/status. Endpoint publik dan admin dipisah; adapter menentukan konteks untuk repository method yang saat ini sama-sama dipakai publik/admin. Adapter array-based menggabungkan semua halaman; perubahan tipe/UI tidak termasuk pekerjaan backend.
 
@@ -110,7 +110,7 @@ backend/
 - Controllers mengatur HTTP; Form Requests memvalidasi; API Resources memetakan snake_case database ke kontrak JSON camelCase.
 - Eloquent Models/relasi menangani query; service dipakai untuk operasi transaksional seperti membuat resep dan semua anak datanya.
 - Policies membatasi akses berdasarkan role dan kepemilikan. Guard frontend bukan kontrol keamanan.
-- Laravel Sanctum memakai cookie session SPA + CSRF. Cookie/session lebih aman daripada token di `localStorage`; konfigurasi domain/CORS disiapkan backend tetapi integrasi browser belum dilakukan.
+- Laravel Sanctum memakai cookie session SPA + CSRF. Cookie/session lebih aman daripada token di `localStorage`; domain/CORS `localhost:5173` dan `localhost:4173` disiapkan dan integrasi browser diuji lewat Playwright.
 - Role pendaftaran selalu `user`; field role/status dari request publik diabaikan. Hash password Laravel; jangan serialisasi password/hash.
 - Login/register/contact diberi rate limit. Akun nonaktif ditolak saat login dan akses berikutnya; sesi invalid perlu ditangani saat status berubah.
 - **Default teknis backend:** endpoint kontak dibatasi 5 request per menit per IP melalui cache rate limiter yang berumur pendek. Ini mitigasi abuse awal, bukan batas bisnis yang sudah ditetapkan pemilik; sesuaikan jika pemantauan operasional menunjukkan kebutuhan berbeda. IP tidak disimpan pada record kontak.
@@ -226,12 +226,28 @@ Resource tunggal: `{"data": {}, "meta": {}}`. Error: `{"message":"Data tidak val
 | `GET /admin/messages`, `GET /admin/messages/{id}`, `PATCH /admin/messages/{id}`, `DELETE /admin/messages/{id}` | List menerima `read=all|read|unread`, `page`, `perPage`; `read` boolean pada request, diserialisasi dari `read_at` | Admin |
 | `GET/PUT /admin/content/about` | AboutContent lengkap | Admin |
 | `GET/POST /admin/team`, `PATCH/DELETE /admin/team/{id}` | TeamMember; create tanpa ID, update berdasarkan ID | Admin |
+| `POST /recipes/{slug}/ratings` | `{score: 1..5}` → RecipeResource terbaru beserta `rating`/`ratingCount` | Login; akun aktif; bukan penulis resep; resep dan kategori aktif |
+| `DELETE /recipes/{slug}/ratings` | Menghapus penilaian pengguna sendiri, mengembalikan agregat terbaru | Login; akun aktif |
 
 Endpoint selain yang tercantum eksplisit di plan frontend adalah **RECOMMENDATION** agar semua repository punya operasi yang dapat dipetakan. Empat endpoint profil/password/simpan yang diwajibkan memakai method dan path yang ditetapkan di bagian keputusan tetap.
 
 `AdminSummary` harus mengembalikan seluruh 10 angka dengan nama dan makna yang sama seperti tipe frontend: `recipes`, `activeRecipes`, `draftRecipes`, `categories`, `users`, `activeUsers`, `messages`, `unreadMessages`, `teamMembers`, `savedRecipes`. Semua dihitung dari tabel saat ini; jangan memasukkan jumlah view atau metrik yang tidak ada pada tipe/requirement.
 
-### Pagination untuk repository yang mengharapkan array
+### Rating pengguna (Phase 2)
+
+Tabel `ratings`: `id`, `recipe_id` (FK cascade), `user_id` (FK cascade), `score` tinyint 1–5, `created_at`, `updated_at`, unique `(recipe_id, user_id)`.
+
+- Satu penilaian per pengguna per resep; penilaian ulang memperbarui baris yang sama (`upsert`).
+- Penulis tidak boleh menilai resepnya sendiri (`403`); resep/kategori nonaktif `404`.
+- Agregat memakai `withAvg('ratings','score')` dan `withCount('ratings')` pada setiap query resep (publik, detail, admin, milik, simpanan, create, update status).
+- `RecipeResource` selalu mengirim `rating` (float 0–5, satu desimal) dan `ratingCount` (integer).
+- Komentar belum termasuk scope sampai ada tipe/UI frontend dan keputusan moderasi.
+
+### Kontrak error API
+
+Semua error API memakai `{message, errors}` dengan `errors` berupa objek. `bootstrap/app.php` menangani: 401, 403, 404, 405, 409, 419, 422, 429 (header `Retry-After` dipertahankan), 500, dan 503. Pesan 404/500 generik dan tidak memuat nama model, SQL, atau stack trace saat `APP_DEBUG=false`. 502/504 berasal dari proxy/PHP-FPM dan ditangani adapter frontend.
+
+
 
 Semua endpoint koleksi memakai `data` dan `meta` dengan `page`, `perPage`, `total`, `totalPages`. Publik default 12/maksimum 100; admin default 25/maksimum 200. Repository seperti `categories.list()`, `users.list()`, `contact.list()`, dan `content.listTeam()` mengharapkan array; adapter integrasi harus mengambil semua halaman sampai `totalPages` dan menggabungkan `data`, bukan diam-diam mengembalikan halaman pertama. Dampak performa pada jumlah data besar serta perubahan kontrak repository dibahas pada issue integrasi, bukan diimplementasikan pada backend ini. Endpoint publik/admin terpisah agar role admin tidak mengubah data yang terlihat pada halaman publik.
 
@@ -290,15 +306,14 @@ Semua field JSON request memakai nama frontend camelCase. Response sukses singul
 ### Validasi berdasarkan implementasi saat ini
 
 - **Akun:** nama 2–80, email valid/unik, password minimal 8. Login dan registrasi hanya menerima akun aktif; kegagalan login tetap generik. Password confirmation dan checkbox consent ada di UI tetapi tidak berada di request repository.
-- **Profil:** nama 2–80, email unik, bio maksimal 300, avatar harus satu dari preset yang tersedia. Tidak ada upload avatar user.
+- **Profil:** nama 2–80, email unik, bio maksimal 300. `avatar` menerima salah satu preset atau berkas gambar JPG/JPEG/PNG/WEBP maksimal 2.048 KB; berkas disimpan server dan response berisi URL publik.
 - **Password:** password lama wajib, password baru minimal 8 dan harus berbeda; konfirmasi hanya validasi UI, tidak dikirim ke repository.
-- **Resep:** judul 3–100, ringkasan 10–200, cerita opsional (jika nonkosong 20–1.000), waktu masing-masing 0–1440 dan total harus >0, porsi 1–50, difficulty `mudah|sedang|sulit`, minimal 3 bahan (maks 200 karakter/item), minimal 2 langkah (maks 500 karakter/langkah), kategori harus ada/aktif.
-- Story omitted, `null`, dan `""` setelah trim diperlakukan sama dan disimpan sebagai `NULL`; response mengubah `NULL` menjadi `""`. Ini sengaja mengikuti spesifikasi produk meski validator UI saat ini meminta cerita 20–1.000 karakter; frontend tidak diubah.
+- **Resep:** judul 3–100, ringkasan 10–200, cerita wajib 20–1.000, waktu masing-masing 0–1440 dan total harus >0, porsi 1–50, difficulty `mudah|sedang|sulit`, minimal 3 bahan (maks 200 karakter/item), minimal 2 langkah (maks 500 karakter/langkah), kategori harus ada/aktif.
 - **Gambar resep:** file input menerima JPG/JPEG/PNG, maksimal 5 MB. Backend memeriksa MIME/ukuran dan menyimpan file melalui Storage. Jangan mempercayai nama ekstensi atau data URL klien.
-- **Kontak:** nama 2–80, email valid, subjek 4–120, pesan 20–2.000. Checkbox consent wajib di UI tetapi tidak dikirim oleh `CreateContactMessageInput`; backend belum dapat membuktikan consent. IP tidak disimpan pada record kontak; rate limiter hanya memakai IP sebagai kunci cache sementara.
+- **Kontak:** nama 2–80, email valid, topik wajib salah satu dari `pertanyaan-resep`, `saran-fitur`, `laporan-kesalahan`, `kerja-sama`, `lainnya`; subjek 4–120, pesan 20–2.000. Checkbox consent wajib di UI tetapi tidak dikirim oleh `CreateContactMessageInput`; backend belum dapat membuktikan consent. IP tidak disimpan pada record kontak; rate limiter hanya memakai IP sebagai kunci cache sementara.
 - **Kategori:** nama 3–60, deskripsi 10–200 di form admin yang ada; nama duplikat case-insensitive ditolak mock; slug unik wajib sesuai #20. Kategori dengan resep status apa pun tidak bisa dihapus.
-- **Konten About:** `title` wajib, maksimal 120; `intro` wajib, maksimal 2.000; `story` maksimal 20 paragraf, masing-masing maksimal 5.000; value `title` wajib maksimal 100 dan `description` wajib maksimal 500.
-- **TeamMember:** `name` wajib maksimal 80, `role` wajib maksimal 100, `bio` wajib maksimal 2.000. Batas ini adalah keputusan teknis pemilik untuk API admin; form frontend placeholder tidak diubah.
+- **Konten About:** `title` 3–80; `intro` 10–300; `story` 1–20 paragraf, masing-masing 10–400; 1–6 nilai, `title` 2–40 dan `description` 5–160.
+- **TeamMember:** `name` 3–60, `role` 3–60, `bio` maksimal 240. `avatar` menerima preset/path string atau berkas gambar JPG/JPEG/PNG/WEBP maksimal 2.048 KB; mengganti atau menghapus anggota membersihkan berkas lama.
 
 ### Otorisasi
 
@@ -326,7 +341,7 @@ Backend boleh berjalan paralel dengan frontend. Dependencies backend tidak mengh
 - Feature tests terhadap MySQL untuk migration, foreign key, unique index, JSON, collation dan query.
 - **Status verifikasi saat ini:** suite yang tersedia lulus pada MariaDB 10.11.16 melalui driver PDO `mysql`; ini bukan pengganti acceptance test pada MySQL native. #26–#29 tetap terbuka sampai tes MySQL dijalankan.
 - Publikasi: hanya active; slug draf/nonaktif tidak terlihat; kategori count hanya active.
-- Pencarian title-only, filter kategori, sort stabil, pagination dan metadata; author DTO aman; konten About/Team dan validasi/rate limit kontak. Ukur query katalog dan pastikan eager loading relasi.
+- Pencarian multi-field (judul, ringkasan, cerita, grup bahan, item bahan), filter kategori, sort stabil, pagination dan metadata; author DTO aman; rating dan agregatnya; konten About/Team dan validasi/rate limit kontak; renderer error API. Ukur query katalog dan pastikan eager loading relasi.
 - Create recipe: session owner, status awal aktif, seluruh child dalam transaksi, upload JPG/JPEG/PNG <= 5 MB, rollback dan cleanup file.
 - Saved recipes: data hanya untuk session user, hanya item aktif dapat ditambahkan, item lama tetap terlihat/dapat dilepas setelah dinonaktifkan, operasi duplikat idempotent.
 - Auth: register tidak dapat menaikkan role/status; email unik; login aktif/nonaktif; logout; sesi akun yang dinonaktifkan; password lama salah.
