@@ -260,6 +260,8 @@ Peta dan jumlah 24 issue pada bagian sebelumnya tetap mencakup lingkup frontend.
 | [#46](https://github.com/rafi-muhammad/resep-ibu/issues/46) | Backend komentar pengguna dan moderasi admin | **CLOSED** | `d9feb91` |
 | [#47](https://github.com/rafi-muhammad/resep-ibu/issues/47) | Repository komentar frontend (mock dan HTTP) | **CLOSED** | `353989f` |
 | [#48](https://github.com/rafi-muhammad/resep-ibu/issues/48) | UI rating dan komentar pengguna | **CLOSED** | `e516e4b` |
-| [#49](https://github.com/rafi-muhammad/resep-ibu/issues/49) | Integrasi end-to-end rating dan komentar | **CLOSED** | commit #49 |
+| [#49](https://github.com/rafi-muhammad/resep-ibu/issues/49) | Integrasi end-to-end rating dan komentar | **CLOSED** | `a8d8aa5` |
+| [#50](https://github.com/rafi-muhammad/resep-ibu/issues/50) | Perbaiki format about-page agar Frontend CI hijau | **CLOSED** | `99a673b` |
+| [#51](https://github.com/rafi-muhammad/resep-ibu/issues/51) | Gate suite integrasi backend di mode mock | **CLOSED** | `63f8858` |
 
-Verifikasi terakhir (4 Desember 2026): backend `69 test / 553 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `303 test` lulus, `typecheck` dan `oxlint` bersih; Playwright integrasi nyata `11/11` lulus terhadap backend `:8000` dengan database demo. Integrasi memakai `VITE_USE_MOCK=false` dan adapter `frontend/src/lib/api/http/`; mock tetap menjadi default. Rating dan komentar telah tersedia di UI publik, dan admin memiliki halaman moderasi `/admin/komentar`.
+Verifikasi terakhir (4 Desember 2026): backend `69 test / 553 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `303 test` lulus, `typecheck`, `oxlint`, dan `format:check` bersih; Playwright integrasi nyata `11/11` lulus terhadap backend `:8000` dengan database demo, sedangkan mode mock menjalankan `30 test` dan melewati suite integrasi secara otomatis. Integrasi memakai `VITE_USE_MOCK=false` dan adapter `frontend/src/lib/api/http/`; mock tetap menjadi default. Rating dan komentar telah tersedia di UI publik, dan admin memiliki halaman moderasi `/admin/komentar`.
