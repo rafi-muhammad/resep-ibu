@@ -22,7 +22,10 @@ export function AdminAboutPage() {
     setLoading(true)
     setError(false)
 
-    Promise.all([repositories.content.getAbout(), repositories.content.listTeam({ scope: 'admin' })])
+    Promise.all([
+      repositories.content.getAbout(),
+      repositories.content.listTeam({ scope: 'admin' }),
+    ])
       .then(([aboutContent, members]) => {
         if (!active) return
         setAbout(aboutContent)
