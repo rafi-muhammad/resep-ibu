@@ -7,8 +7,8 @@ import { defineConfig } from 'vitest/config'
 // Dev/preview meneruskan request API relatif ke backend Laravel lokal agar
 // aplikasi langsung berjalan tanpa file .env tambahan.
 const backendProxy = {
-  '/api': { target: 'http://localhost:8000', changeOrigin: true },
-  '/sanctum': { target: 'http://localhost:8000', changeOrigin: true },
+  '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+  '/sanctum': { target: 'http://127.0.0.1:8000', changeOrigin: true },
 }
 
 export default defineConfig({
