@@ -79,14 +79,14 @@ describe('halaman profil', () => {
 
     const email = screen.getByLabelText(/^Email/)
     await user.clear(email)
-    await user.type(email, 'admin@resepibu.test')
+    await user.type(email, 'admin@resepibu.id')
     await user.click(screen.getByRole('button', { name: 'Simpan perubahan' }))
 
     expect(await screen.findByText('Email sudah dipakai akun lain.')).toBeVisible()
     await waitFor(() => expect(email).toHaveFocus())
 
     const session = await repositories.auth.getSession()
-    expect(session?.email).toBe('pembaca1@resepibu.test')
+    expect(session?.email).toBe('pembaca1@resepibu.id')
   })
 
   it('memvalidasi nama dan email dengan fokus ke error pertama', async () => {
@@ -177,9 +177,9 @@ describe('halaman keamanan', () => {
 
     expect(await screen.findByText('Kata sandi saat ini salah.')).toBeVisible()
     await waitFor(() => expect(screen.getByLabelText(/^Kata sandi saat ini/)).toHaveFocus())
-    expect((await repositories.auth.getSession())?.email).toBe('pembaca1@resepibu.test')
+    expect((await repositories.auth.getSession())?.email).toBe('pembaca1@resepibu.id')
     await expect(
-      repositories.auth.login('pembaca1@resepibu.test', DEMO_PASSWORD),
+      repositories.auth.login('pembaca1@resepibu.id', DEMO_PASSWORD),
     ).resolves.toMatchObject({ id: 'user-pembaca-1' })
   })
 
@@ -219,10 +219,10 @@ describe('halaman keamanan', () => {
     await repositories.auth.logout()
 
     await expect(
-      repositories.auth.login('pembaca1@resepibu.test', DEMO_PASSWORD),
+      repositories.auth.login('pembaca1@resepibu.id', DEMO_PASSWORD),
     ).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     await expect(
-      repositories.auth.login('pembaca1@resepibu.test', 'resepbaru123'),
+      repositories.auth.login('pembaca1@resepibu.id', 'resepbaru123'),
     ).resolves.toMatchObject({ id: 'user-pembaca-1' })
   })
 
@@ -236,6 +236,6 @@ describe('halaman keamanan', () => {
     expect(passwordInputs).toHaveLength(3)
     expect(document.body.textContent).not.toMatch(/[a-f0-9]{32,}/i)
 
-    await waitFor(() => expect(screen.getByText('Mode demo')).toBeVisible())
+    await waitFor(() => expect(screen.getByText('Tips keamanan')).toBeVisible())
   })
 })

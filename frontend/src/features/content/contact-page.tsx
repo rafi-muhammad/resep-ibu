@@ -28,24 +28,23 @@ const initialValues: ContactFormValues = {
 const faqItems = [
   {
     question: 'Apakah pesan benar-benar terkirim?',
-    answer:
-      'Tidak. Pada Phase 1 pesan hanya disimpan di perangkat ini untuk ditinjau di panel admin demo.',
+    answer: 'Ya. Pesan disimpan di kotak masuk pengelola dan dapat ditinjau lewat panel admin.',
   },
   {
     question: 'Kapan saya mendapat balasan?',
     answer:
-      'Belum ada balasan email karena layanan email belum tersedia. Formulir ini hanya untuk menguji alur demo.',
+      'Pengelola membaca setiap pesan yang masuk. Saat ini balasan belum dikirim secara otomatis.',
   },
   {
     question: 'Data apa yang disimpan?',
     answer:
-      'Hanya nama, email, topik, subjek, dan pesan yang kamu isi. Data tersimpan di penyimpanan lokal browser dan dapat dihapus lewat reset data demo.',
+      'Hanya nama, email, topik, subjek, dan pesan yang kamu isi. Data disimpan di database untuk ditinjau pengelola.',
   },
 ]
 
 type SubmitStatus = 'idle' | 'submitting' | 'success'
 
-/** Form kontak tervalidasi yang menyimpan pesan ke kotak masuk demo. */
+/** Form kontak tervalidasi yang menyimpan pesan ke kotak masuk pengelola. */
 export function ContactPage() {
   const [values, setValues] = useState<ContactFormValues>(initialValues)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -140,12 +139,12 @@ export function ContactPage() {
           <p className="eyebrow-chip">Kontak</p>
           <h1 className="max-w-2xl text-h1 text-brown">Hubungi kami</h1>
           <p className="max-w-2xl text-lg text-ink">
-            Kirim pertanyaan, masukan, atau laporan tentang resep. Formulir ini adalah bagian dari
-            demo Phase 1.
+            Kirim pertanyaan, masukan, atau laporan tentang resep. Pesanmu akan diteruskan ke
+            pengelola.
           </p>
         </div>
         <ul className="flex flex-col gap-2 text-small text-brown">
-          {['Tanpa email nyata', 'Tersimpan di perangkat ini', 'Ditinjau di panel admin demo'].map(
+          {['Langsung ke pengelola', 'Disimpan di database', 'Ditinjau lewat panel admin'].map(
             (item) => (
               <li key={item} className="flex items-center gap-2">
                 <ShieldCheck aria-hidden="true" className="h-4 w-4 text-action" />
@@ -160,10 +159,9 @@ export function ContactPage() {
         <div className="flex flex-col gap-5">
           {status === 'success' && sent ? (
             <Card padding="lg" className="flex flex-col gap-5">
-              <Alert tone="success" title="Pesan terkirim (demo)">
+              <Alert tone="success" title="Pesan terkirim">
                 Pesan dengan topik “{contactTopicLabel(sent.topic)}” dan subjek “{sent.subject}”
-                tersimpan di kotak masuk demo. Pengelola dapat melihatnya di panel admin. Tidak ada
-                email yang benar-benar dikirim.
+                tersimpan di kotak masuk pengelola. Tim akan menindaklanjuti pesanmu.
               </Alert>
               <div>
                 <Button variant="secondary" onClick={resetForm}>
@@ -174,9 +172,9 @@ export function ContactPage() {
           ) : (
             <Card padding="lg">
               <form className="flex flex-col gap-5" noValidate onSubmit={handleSubmit}>
-                <Alert tone="info" title="Mode demo">
-                  Pesan disimpan di perangkat ini untuk ditinjau di panel admin. Tidak ada
-                  pengiriman email nyata.
+                <Alert tone="info" title="Sebelum mengirim">
+                  Pesan akan disimpan di kotak masuk pengelola. Pastikan data kontak yang kamu isi
+                  sudah benar.
                 </Alert>
 
                 {errorCount > 0 ? (
@@ -214,7 +212,7 @@ export function ContactPage() {
                     label="Email"
                     required
                     error={errors.email}
-                    hint="Dipakai hanya untuk membalas pesan demo ini."
+                    hint="Dipakai pengelola untuk menindaklanjuti pesan."
                   >
                     <Input
                       name="email"
@@ -286,7 +284,7 @@ export function ContactPage() {
                     id="contact-consent"
                     name="consent"
                     label="Saya setuju pesan ini disimpan"
-                    description="Pesan hanya disimpan di kotak masuk demo, bukan dikirim ke layanan email."
+                    description="Pesan disimpan di database dan hanya ditinjau pengelola."
                     checked={values.consent}
                     onChange={handleConsent}
                     onBlur={() => handleBlur('consent')}
@@ -323,10 +321,10 @@ export function ContactPage() {
             >
               <Mail className="h-5 w-5" />
             </span>
-            <h2 className="text-h3 text-brown">Kotak masuk demo</h2>
+            <h2 className="text-h3 text-brown">Kotak masuk pengelola</h2>
             <p className="text-body text-muted">
-              Pesan yang dikirim lewat formulir ini masuk ke kotak masuk pengelola pada data demo.
-              Tidak ada alamat, telepon, atau email resmi yang dipublikasikan.
+              Pesan yang dikirim lewat formulir ini masuk ke kotak masuk pengelola. Tidak ada
+              alamat, telepon, atau email resmi yang dipublikasikan.
             </p>
           </Card>
 

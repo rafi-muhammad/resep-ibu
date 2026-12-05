@@ -11,9 +11,9 @@ function setup() {
 async function login(role: 'pembaca1' | 'admin' | 'dapur') {
   const { repositories } = setup()
   const email = {
-    pembaca1: 'pembaca1@resepibu.test',
-    admin: 'admin@resepibu.test',
-    dapur: 'dapur@resepibu.test',
+    pembaca1: 'pembaca1@resepibu.id',
+    admin: 'admin@resepibu.id',
+    dapur: 'dapur@resepibu.id',
   }[role]
 
   const user = await repositories.auth.login(email, DEMO_PASSWORD)
@@ -96,23 +96,23 @@ describe('komentar demo', () => {
 
   it('hanya penulis atau admin yang dapat mengubah dan menghapus', async () => {
     const { repositories } = setup()
-    const reader = await repositories.auth.login('pembaca1@resepibu.test', DEMO_PASSWORD)
+    const reader = await repositories.auth.login('pembaca1@resepibu.id', DEMO_PASSWORD)
     const created = await repositories.comments.create(
       'rendang-daging-sapi',
       'Komentar untuk diuji.',
     )
 
-    await repositories.auth.login('dapur@resepibu.test', DEMO_PASSWORD)
+    await repositories.auth.login('dapur@resepibu.id', DEMO_PASSWORD)
     await expect(
       repositories.comments.update(created.id, 'Diubah orang lain'),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
 
-    await repositories.auth.login('pembaca1@resepibu.test', DEMO_PASSWORD)
+    await repositories.auth.login('pembaca1@resepibu.id', DEMO_PASSWORD)
     const updated = await repositories.comments.update(created.id, 'Sudah saya perbarui.')
     expect(updated.body).toBe('Sudah saya perbarui.')
     expect(updated.authorId).toBe(reader.id)
 
-    await repositories.auth.login('admin@resepibu.test', DEMO_PASSWORD)
+    await repositories.auth.login('admin@resepibu.id', DEMO_PASSWORD)
     await repositories.comments.remove(created.id)
 
     const remaining = await repositories.comments.list('rendang-daging-sapi')

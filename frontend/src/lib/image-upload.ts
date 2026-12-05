@@ -5,7 +5,7 @@ export const AVATAR_MAX_BYTES = 2 * 1024 * 1024
 
 const DATA_URL_PATTERN = /^data:image\/(png|jpeg|webp);base64,/
 
-/** True bila string avatar berasal dari unggahan demo (data URL), bukan preset. */
+/** True bila string avatar berasal dari unggahan pengguna (data URL), bukan preset. */
 export function isUploadedAvatar(value: string): boolean {
   return DATA_URL_PATTERN.test(value)
 }
@@ -33,7 +33,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 /**
  * Membaca berkas foto lalu mengecilkannya agar aman disimpan di localStorage
- * Phase 1. Hasilnya berupa data URL; Phase 2 akan menggantinya dengan upload API.
+ * Hasilnya berupa data URL yang dikirim ke API saat profil disimpan.
  */
 export async function toAvatarDataUrl(file: File, maxSize = 512): Promise<string> {
   if (!file.type.startsWith('image/')) {

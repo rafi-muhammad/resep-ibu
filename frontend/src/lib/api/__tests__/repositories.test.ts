@@ -400,7 +400,7 @@ describe('user repository', () => {
     const { repositories } = setup()
 
     await expect(
-      repositories.users.updateProfile('user-pembaca-1', { email: 'admin@resepibu.test' }),
+      repositories.users.updateProfile('user-pembaca-1', { email: 'admin@resepibu.id' }),
     ).rejects.toMatchObject({ code: 'CONFLICT' })
   })
 

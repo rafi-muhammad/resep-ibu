@@ -1,6 +1,6 @@
 import type { ContactTopic } from '@/lib/api/types'
 
-/** Daftar topik pesan kontak demo; dipakai form publik dan panel admin. */
+/** Daftar topik pesan kontak; dipakai form publik dan panel admin. */
 export const CONTACT_TOPIC_OPTIONS: { value: ContactTopic; label: string }[] = [
   { value: 'pertanyaan-resep', label: 'Pertanyaan resep' },
   { value: 'saran-fitur', label: 'Saran fitur' },

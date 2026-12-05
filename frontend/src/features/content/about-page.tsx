@@ -57,7 +57,7 @@ function AboutSkeleton() {
   )
 }
 
-/** Halaman Tentang Kami: cerita, statistik nyata dari data demo, nilai, tim, dan CTA. */
+/** Halaman Tentang Kami: cerita, statistik dari data tersimpan, nilai, tim, dan CTA. */
 export function AboutPage() {
   const { data, loading, error, retry } = useAbout()
 

@@ -18,7 +18,6 @@ export {
   type AuthStatus,
 } from './auth-context'
 export { AuthProvider, type AuthProviderProps } from './auth-provider'
-export { DemoAccounts, type DemoAccount, type DemoAccountsProps } from './demo-accounts'
 export { LoginPage } from './login-page'
 export { PasswordField, type PasswordFieldProps } from './password-field'
 export { ProtectedRoute, type ProtectedRouteProps } from './protected-route'

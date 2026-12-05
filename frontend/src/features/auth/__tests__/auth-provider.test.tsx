@@ -43,10 +43,10 @@ function Harness() {
     <div>
       <p>status: {status}</p>
       <p>pengguna: {user?.name ?? 'tamu'}</p>
-      <button type="button" onClick={() => void login('admin@resepibu.test', DEMO_PASSWORD)}>
+      <button type="button" onClick={() => void login('admin@resepibu.id', DEMO_PASSWORD)}>
         Masuk admin
       </button>
-      <button type="button" onClick={() => void login('dapur@resepibu.test', 'salah-sekali')}>
+      <button type="button" onClick={() => void login('dapur@resepibu.id', 'salah-sekali')}>
         Masuk salah
       </button>
       <button type="button" onClick={() => void logout()}>
@@ -117,14 +117,14 @@ describe('AuthProvider', () => {
     expect(await auth.getSession()).toBeNull()
     expect(storage.getItem(`${STORAGE_NAMESPACE}session`)).toBeNull()
 
-    await expect(auth.login('pembaca2@resepibu.test', DEMO_PASSWORD)).rejects.toMatchObject({
+    await expect(auth.login('pembaca2@resepibu.id', DEMO_PASSWORD)).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
     })
   })
 
   it('tidak menampilkan kata sandi atau hash pada objek pengguna', async () => {
     const { auth } = setup()
-    const user = await auth.login('admin@resepibu.test', DEMO_PASSWORD)
+    const user = await auth.login('admin@resepibu.id', DEMO_PASSWORD)
 
     expect(JSON.stringify(user)).not.toContain(DEMO_PASSWORD)
     expect(Object.keys(user)).not.toContain('password')
@@ -135,11 +135,11 @@ describe('repository autentikasi demo', () => {
   it('memberi pesan yang sama untuk email tidak dikenal dan kata sandi salah', async () => {
     const { auth } = setup()
 
-    await expect(auth.login('tidak-ada@resepibu.test', DEMO_PASSWORD)).rejects.toMatchObject({
+    await expect(auth.login('tidak-ada@resepibu.id', DEMO_PASSWORD)).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
       message: 'Email atau kata sandi salah.',
     })
-    await expect(auth.login('admin@resepibu.test', 'salah')).rejects.toMatchObject({
+    await expect(auth.login('admin@resepibu.id', 'salah')).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
       message: 'Email atau kata sandi salah.',
     })
@@ -169,7 +169,7 @@ describe('repository autentikasi demo', () => {
     await expect(
       auth.register({
         name: 'Duplikat',
-        email: 'admin@resepibu.test',
+        email: 'admin@resepibu.id',
         password: 'rahasia123',
       }),
     ).rejects.toMatchObject({ code: 'CONFLICT', fields: { email: 'Email sudah terdaftar.' } })
@@ -190,11 +190,11 @@ describe('repository autentikasi demo', () => {
   it('menolak login setelah akun dinonaktifkan', async () => {
     const { auth, users } = setup()
 
-    await auth.login('pembaca1@resepibu.test', DEMO_PASSWORD)
+    await auth.login('pembaca1@resepibu.id', DEMO_PASSWORD)
     await users.updateStatus('user-pembaca-1', 'inactive')
 
     expect(await auth.getSession()).toBeNull()
-    await expect(auth.login('pembaca1@resepibu.test', DEMO_PASSWORD)).rejects.toMatchObject({
+    await expect(auth.login('pembaca1@resepibu.id', DEMO_PASSWORD)).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
     })
   })
@@ -202,7 +202,7 @@ describe('repository autentikasi demo', () => {
   it('menyimpan hash demo, bukan kata sandi teks biasa', async () => {
     const { auth, storage } = setup()
 
-    await auth.login('admin@resepibu.test', DEMO_PASSWORD)
+    await auth.login('admin@resepibu.id', DEMO_PASSWORD)
 
     const credentials = storage.getItem(`${STORAGE_NAMESPACE}credentials`)
 

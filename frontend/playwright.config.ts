@@ -3,6 +3,10 @@ import { defineConfig, devices } from '@playwright/test'
 const PORT = 4173
 const BASE_URL = `http://localhost:${PORT}`
 
+const serverEnv = Object.fromEntries(
+  Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined),
+)
+
 /**
  * Konfigurasi E2E Phase 1.
  * Server memakai Vite dev dengan port tetap agar konflik tidak menutupi kegagalan.
@@ -34,6 +38,11 @@ export default defineConfig({
   webServer: {
     command: `npm run dev -- --port ${PORT} --strictPort`,
     url: BASE_URL,
+    // E2E default memakai fixture mock; set VITE_USE_MOCK=false untuk backend nyata.
+    env: {
+      ...serverEnv,
+      VITE_USE_MOCK: process.env.VITE_USE_MOCK ?? 'true',
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     stdout: 'ignore',

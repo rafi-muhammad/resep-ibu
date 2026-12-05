@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { ADMIN, login, READER } from './support'
 
-test.describe('Alur kritis Phase 1', () => {
+test.describe('Alur kritis', () => {
   test('pencarian resep membuka detail yang benar', async ({ page }) => {
     await page.goto('/resep')
     await expect(page.getByRole('heading', { level: 1, name: 'Semua resep' })).toBeVisible()
@@ -101,7 +101,7 @@ test.describe('Alur kritis Phase 1', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Hubungi kami' })).toBeVisible()
 
     await page.getByRole('textbox', { name: 'Nama', exact: true }).fill('Pengunjung Uji')
-    await page.getByRole('textbox', { name: 'Email', exact: true }).fill('pengunjung@resepibu.test')
+    await page.getByRole('textbox', { name: 'Email', exact: true }).fill('pengunjung@resepibu.id')
     await page
       .getByRole('combobox', { name: 'Topik pesan', exact: true })
       .selectOption('pertanyaan-resep')
@@ -114,7 +114,7 @@ test.describe('Alur kritis Phase 1', () => {
     await page.getByRole('checkbox', { name: /Saya setuju pesan ini disimpan/ }).check()
     await page.getByRole('button', { name: 'Kirim pesan' }).click()
 
-    await expect(page.getByText('Pesan terkirim (demo)')).toBeVisible()
+    await expect(page.getByText('Pesan terkirim')).toBeVisible()
 
     await login(page, ADMIN)
     await page.goto('/admin/pesan')

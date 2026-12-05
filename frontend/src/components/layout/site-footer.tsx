@@ -57,8 +57,7 @@ export function SiteFooter() {
             <BrandLogo className="h-9" />
           </Link>
           <p className="text-small leading-relaxed text-muted">
-            Kumpulan resep masakan rumahan autentik untuk dimasak bersama keluarga. Data demo untuk
-            Phase 1.
+            Kumpulan resep masakan rumahan autentik untuk dimasak bersama keluarga.
           </p>
         </div>
 

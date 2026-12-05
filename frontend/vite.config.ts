@@ -13,6 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Unit/component test memakai fixture mock; runtime aplikasi memakai backend.
+    env: { VITE_USE_MOCK: 'true' },
     setupFiles: './src/test/setup.ts',
     // Hanya test Vitest di src; folder e2e dijalankan oleh Playwright.
     include: ['src/**/*.{test,spec}.{ts,tsx}'],

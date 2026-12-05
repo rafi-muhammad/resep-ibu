@@ -109,7 +109,7 @@ export function HomeHero({
               </dd>
             </div>
             <div className="flex flex-col-reverse gap-1">
-              <dt className="text-label font-medium text-muted">Rating demo</dt>
+              <dt className="text-label font-medium text-muted">Rata-rata rating</dt>
               <dd className="flex items-center gap-1 text-h2 leading-none text-action">
                 <StatValue
                   value={ratingAverage ? ratingAverage.toFixed(1) : undefined}

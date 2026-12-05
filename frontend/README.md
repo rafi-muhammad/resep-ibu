@@ -1,8 +1,8 @@
-# Frontend Resep Ibu (Phase 1)
+# Frontend Resep Ibu
 
-Aplikasi React + TypeScript + Vite + Tailwind CSS dengan data mock.
+Aplikasi React + TypeScript + Vite + Tailwind CSS untuk situs resep Resep Ibu.
 
-**Status:** scaffold selesai (issue `#2`). Halaman produk dibangun pada issue berikutnya.
+**Status:** final. UI memakai API Laravel sebagai sumber data; fixture mock hanya dipakai untuk test.
 
 ## Stack
 
@@ -14,14 +14,19 @@ Aplikasi React + TypeScript + Vite + Tailwind CSS dengan data mock.
 | Lint      | oxlint                                 |
 | Format    | Prettier                               |
 | Unit test | Vitest + React Testing Library + jsdom |
+| E2E       | Playwright                             |
 
-Tidak ada backend, API, database, atau autentikasi nyata pada Phase 1.
+## Sumber data
+
+- Default: adapter HTTP di `src/lib/api/http/` yang terhubung ke backend Laravel.
+- `VITE_USE_MOCK=true` hanya untuk unit test dan E2E mode mock.
+- Salin `.env.example` menjadi `.env.local` lalu sesuaikan `VITE_API_BASE_URL` dan `VITE_CSRF_URL` bila backend tidak berjalan di `http://localhost:8000`.
 
 ## Perintah
 
 ```bash
 npm install
-npm run dev          # server pengembangan
+npm run dev          # server pengembangan (butuh backend aktif)
 npm run build        # build produksi
 npm run preview      # pratinjau build
 npm run typecheck    # TypeScript strict
@@ -31,16 +36,21 @@ npm run format       # Prettier
 npm run format:check # cek format
 npm run test         # Vitest sekali jalan
 npm run test:watch   # Vitest watch
+npm run test:e2e     # Playwright mode mock
+```
+
+E2E integrasi nyata memerlukan backend aktif di `:8000` dengan database demo yang sudah di-seed:
+
+```bash
+VITE_USE_MOCK=false npx playwright test e2e/backend-integration.spec.ts
 ```
 
 Alias impor: `@/` mengarah ke `src/`.
 
 ## Aturan
 
-- Tidak ada backend, API, database, atau autentikasi nyata.
-- Semua akses data melalui repository di `src/lib/api` dengan adapter mock.
-- Jangan menyalin konfigurasi, dependency, atau file build dari proyek lain.
-- Jangan memakai nilai warna langsung di komponen; gunakan token design system (issue `#3`).
+- Akses data hanya melalui repository di `src/lib/api`; komponen tidak mengimpor fixture langsung.
+- Jangan memakai nilai warna langsung di komponen; gunakan token design system.
 - Dokumentasi arsitektur: `../docs/architecture/frontend-architecture.md`.
 
 ## Quality gate

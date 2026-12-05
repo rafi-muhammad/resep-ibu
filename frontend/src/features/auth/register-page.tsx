@@ -110,7 +110,7 @@ export function RegisterPage() {
         <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Daftar akun</h1>
         <p className="text-body text-muted">
-          Buat akun demo untuk menyimpan resep dan mengirim kontribusi.
+          Buat akun untuk menyimpan resep dan mengirim kontribusi.
         </p>
       </div>
 
@@ -182,8 +182,8 @@ export function RegisterPage() {
           <Checkbox
             id="register-consent"
             name="consent"
-            label="Saya setuju membuat akun demo"
-            description="Akun dan sesi hanya tersimpan di browser ini."
+            label="Saya setuju membuat akun"
+            description="Akun digunakan untuk menyimpan resep dan mengirim kontribusi."
             checked={values.consent}
             onChange={(event) => update('consent', event.target.checked)}
             onBlur={() => handleBlur('consent')}

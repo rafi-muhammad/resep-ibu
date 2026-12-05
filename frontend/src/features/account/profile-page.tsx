@@ -162,7 +162,7 @@ export function ProfilePage() {
         <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Profil saya</h1>
         <p className="text-body text-muted">
-          Kelola nama, email, bio, dan avatar yang tampil di akun demo ini.
+          Kelola nama, email, bio, dan avatar yang tampil di profilmu.
         </p>
       </div>
 
@@ -230,8 +230,8 @@ export function ProfilePage() {
         <fieldset className="flex flex-col gap-2">
           <legend className="text-small font-bold text-brown">Avatar</legend>
           <p className="text-small text-muted">
-            Pilih preset bawaan atau unggah foto sendiri. Foto disimpan di browser ini sebagai data
-            demo.
+            Pilih preset bawaan atau unggah foto sendiri. Gunakan foto yang jelas agar profil mudah
+            dikenali.
           </p>
           <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {AVATAR_PRESETS.map((preset) => (

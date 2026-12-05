@@ -7,7 +7,7 @@ import { AuthContext, type AuthContextValue, type AuthStatus } from './auth-cont
 
 export interface AuthProviderProps {
   children: ReactNode
-  /** Untuk test atau adapter Phase 2; default memakai repository mock. */
+  /** Untuk test atau adapter khusus; default memakai repository aplikasi. */
   auth?: AuthRepository
 }
 
@@ -82,7 +82,6 @@ export function AuthProvider({ children, auth = repositories.auth }: AuthProvide
     () => ({
       user,
       status,
-      isDemo: true,
       login,
       register,
       logout,

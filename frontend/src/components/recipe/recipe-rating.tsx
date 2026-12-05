@@ -11,8 +11,7 @@ export interface RecipeRatingProps {
 }
 
 /**
- * Rating demo read-only. Tidak ada input ulasan; nilai berasal dari fixture
- * dan akan dipetakan ke backend pada Phase 2.
+ * Rating agregat read-only. Nilai berasal dari data resep yang dimuat.
  */
 export function RecipeRating({
   rating,

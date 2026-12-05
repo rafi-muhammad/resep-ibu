@@ -2,7 +2,6 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import { Alert, Button, FormField, Input } from '@/components/ui'
-import { DEMO_PASSWORD } from '@/lib/api'
 
 import {
   LOGIN_FIELD_ORDER,
@@ -11,17 +10,11 @@ import {
   type LoginField,
   type LoginValues,
 } from './auth-validation'
-import { DemoAccounts, type DemoAccount } from './demo-accounts'
 import { getReturnTo } from './return-to'
 import { useAuth } from './use-auth'
 import { PasswordField } from './password-field'
 
 const initialValues: LoginValues = { email: '', password: '' }
-
-const demoAccounts: DemoAccount[] = [
-  { label: 'admin', name: 'Admin Resep Ibu', email: 'admin@resepibu.test' },
-  { label: 'pembaca', name: 'Pembaca Satu', email: 'pembaca1@resepibu.test' },
-]
 
 export function LoginPage() {
   const { user, status, login } = useAuth()
@@ -90,13 +83,6 @@ export function LoginPage() {
     }
   }
 
-  function fillDemoAccount(account: DemoAccount) {
-    setValues({ email: account.email, password: DEMO_PASSWORD })
-    setErrors({})
-    setFormError(null)
-    document.getElementById('login-email')?.focus()
-  }
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -152,13 +138,6 @@ export function LoginPage() {
           Daftar
         </Link>
       </p>
-
-      <DemoAccounts
-        accounts={demoAccounts}
-        password={DEMO_PASSWORD}
-        disabled={submitting}
-        onFill={fillDemoAccount}
-      />
     </div>
   )
 }

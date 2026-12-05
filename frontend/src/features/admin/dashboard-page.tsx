@@ -67,7 +67,7 @@ export function AdminDashboardPage() {
       <PageHeader
         eyebrow="Admin"
         title="Dasbor"
-        description="Ringkasan isi situs yang dihitung langsung dari data demo tersimpan."
+        description="Ringkasan isi situs yang dihitung langsung dari data tersimpan."
       />
 
       {error ? (
@@ -206,7 +206,7 @@ export function AdminDashboardPage() {
           <section aria-label="Aktivitas simpan" className="flex flex-col gap-2">
             <SectionHeader
               title="Aktivitas simpan"
-              description="Jumlah resep yang disimpan pengguna di browser demo."
+              description="Jumlah resep yang disimpan pengguna."
             />
             <p className="text-body text-muted">
               <span className="font-bold text-brown">{data.summary.savedRecipes}</span> resep
