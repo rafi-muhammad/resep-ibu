@@ -111,13 +111,12 @@ export function PasswordPage() {
         <p className="eyebrow-chip">Akun</p>
         <h1 className="text-h1 text-brown">Keamanan akun</h1>
         <p className="text-body text-muted">
-          Ubah kata sandi akun demo. Kata sandi hanya tersimpan di browser ini dan tidak pernah
-          ditampilkan kembali.
+          Ubah kata sandi akunmu. Kata sandi tidak pernah ditampilkan kembali setelah disimpan.
         </p>
       </div>
 
-      <Alert tone="info" title="Mode demo">
-        Perubahan kata sandi berlaku untuk sesi demo di browser ini, bukan autentikasi produksi.
+      <Alert tone="info" title="Tips keamanan">
+        Gunakan kata sandi yang kuat dan tidak dipakai di layanan lain.
       </Alert>
 
       <form className="flex max-w-xl flex-col gap-5" noValidate onSubmit={handleSubmit}>

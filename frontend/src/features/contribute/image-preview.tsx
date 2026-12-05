@@ -22,8 +22,8 @@ export function ImagePreview({ previewUrl, disabled, onFile, onClear }: ImagePre
           />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <p className="text-small text-muted">
-              Pratinjau ini hanya tersimpan di browser. Foto besar mungkin disimpan sebagai
-              ilustrasi bawaan pada mode demo.
+              Pratinjau ini belum diunggah sampai resep disimpan. Gunakan foto yang jelas dan
+              pencahayaan cukup.
             </p>
             <Button
               type="button"

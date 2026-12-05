@@ -94,7 +94,7 @@ describe('halaman tentang', () => {
 })
 
 describe('halaman kontak', () => {
-  it('menampilkan form dan catatan demo tanpa PII resmi', async () => {
+  it('menampilkan form dan catatan pengelola tanpa PII resmi', async () => {
     renderAt('/kontak')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Hubungi kami' })).toBeVisible()
@@ -103,7 +103,7 @@ describe('halaman kontak', () => {
     expect(screen.getByLabelText(/^Subjek/)).toBeVisible()
     expect(screen.getByLabelText(/^Pesan/)).toBeVisible()
     expect(screen.getByRole('checkbox', { name: /Saya setuju/ })).toBeVisible()
-    expect(screen.getByText('Mode demo')).toBeVisible()
+    expect(screen.getByText('Sebelum mengirim')).toBeVisible()
     expect(screen.getByRole('complementary', { name: 'Informasi kontak' })).toBeVisible()
     expect(screen.queryByText(/\+62|Jl\.|@resepibu\.com/)).toBeNull()
   })
@@ -134,7 +134,7 @@ describe('halaman kontak', () => {
     expect(screen.getByText(/Format email belum benar/)).toBeVisible()
   })
 
-  it('mengirim pesan valid ke repository dan menampilkan sukses demo', async () => {
+  it('mengirim pesan valid ke repository dan menampilkan sukses', async () => {
     const user = userEvent.setup()
     renderAt('/kontak')
 
@@ -142,8 +142,8 @@ describe('halaman kontak', () => {
     await fillContactForm(user)
     await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
-    expect(await screen.findByText('Pesan terkirim (demo)')).toBeVisible()
-    expect(screen.getByText(/tersimpan di kotak masuk demo/)).toBeVisible()
+    expect(await screen.findByText('Pesan terkirim')).toBeVisible()
+    expect(screen.getByText(/tersimpan di kotak masuk pengelola/)).toBeVisible()
     expect(screen.getByRole('button', { name: 'Kirim pesan lain' })).toBeVisible()
 
     const messages = await repositories.contact.list()
@@ -198,7 +198,7 @@ describe('halaman kontak', () => {
       createdAt: new Date().toISOString(),
     })
 
-    expect(await screen.findByText('Pesan terkirim (demo)')).toBeVisible()
+    expect(await screen.findByText('Pesan terkirim')).toBeVisible()
     await waitFor(() => expect(create).toHaveBeenCalledTimes(1))
   })
 })

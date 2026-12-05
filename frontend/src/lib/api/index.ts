@@ -41,11 +41,11 @@ export type {
 } from './types'
 
 const env = import.meta.env as Record<string, string | undefined>
-const useMock = (env.VITE_USE_MOCK ?? 'true').toLowerCase() !== 'false'
+const useMock = (env.VITE_USE_MOCK ?? 'false').toLowerCase() === 'true'
 
 /**
- * Instance tunggal untuk aplikasi. Default memakai repository mock agar
- * pengujian Phase 1 tetap berjalan; set `VITE_USE_MOCK=false` untuk
- * menghubungkan UI ke backend Laravel lewat adapter HTTP.
+ * Instance tunggal untuk aplikasi. Default memakai backend Laravel lewat
+ * adapter HTTP; set `VITE_USE_MOCK=true` hanya untuk unit test atau E2E
+ * mode mock.
  */
 export const repositories = useMock ? createMockRepositories() : createHttpRepositories()

@@ -71,7 +71,7 @@ describe('ProtectedRoute', () => {
 
   it('mengizinkan pengguna yang sudah login membuka profil', async () => {
     const auth = setup()
-    await auth.login('dapur@resepibu.test', DEMO_PASSWORD)
+    await auth.login('dapur@resepibu.id', DEMO_PASSWORD)
 
     renderGuarded('/profil', auth)
 
@@ -80,7 +80,7 @@ describe('ProtectedRoute', () => {
 
   it('menolak pengguna biasa membuka admin dan mengembalikannya ke beranda', async () => {
     const auth = setup()
-    await auth.login('dapur@resepibu.test', DEMO_PASSWORD)
+    await auth.login('dapur@resepibu.id', DEMO_PASSWORD)
 
     const router = renderGuarded('/admin', auth)
 
@@ -91,7 +91,7 @@ describe('ProtectedRoute', () => {
 
   it('mengizinkan admin membuka area admin', async () => {
     const auth = setup()
-    await auth.login('admin@resepibu.test', DEMO_PASSWORD)
+    await auth.login('admin@resepibu.id', DEMO_PASSWORD)
 
     renderGuarded('/admin', auth)
 

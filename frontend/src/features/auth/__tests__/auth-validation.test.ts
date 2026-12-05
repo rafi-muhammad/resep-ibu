@@ -12,7 +12,7 @@ const validRegister: RegisterValues = {
 
 describe('validasi login', () => {
   it('menerima email dan kata sandi yang terisi', () => {
-    expect(validateLogin({ email: 'admin@resepibu.test', password: 'resepibu123' })).toEqual({})
+    expect(validateLogin({ email: 'admin@resepibu.id', password: 'resepibu123' })).toEqual({})
   })
 
   it('mewajibkan email dan kata sandi', () => {

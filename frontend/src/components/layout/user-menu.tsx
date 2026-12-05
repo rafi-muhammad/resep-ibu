@@ -9,7 +9,7 @@ export interface UserMenuUser {
 }
 
 export interface UserMenuProps {
-  /** Sesi demo dari AuthProvider; tanpa user, menu menampilkan tautan tamu. */
+  /** Sesi pengguna dari AuthProvider; tanpa user, menu menampilkan tautan tamu. */
   user?: UserMenuUser | null
   onLogout?: () => void
 }

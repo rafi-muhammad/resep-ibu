@@ -33,21 +33,21 @@ class DemoSeederTest extends TestCase
         $this->assertSame(1, RecipeComment::query()->where('status', 'hidden')->count());
 
         $this->assertDatabaseHas('users', [
-            'email' => 'admin@resepibu.test',
+            'email' => 'admin@resepibu.id',
             'role' => 'admin',
             'status' => 'active',
         ]);
         $this->assertDatabaseHas('users', [
-            'email' => 'pembaca1@resepibu.test',
+            'email' => 'pembaca1@resepibu.id',
             'role' => 'user',
             'status' => 'active',
         ]);
         $this->assertDatabaseHas('users', [
-            'email' => 'pembaca2@resepibu.test',
+            'email' => 'pembaca2@resepibu.id',
             'status' => 'inactive',
         ]);
         $this->assertDatabaseHas('contact_messages', ['topic' => 'pertanyaan-resep']);
-        $this->assertDatabaseHas('saved_recipes', ['user_id' => User::query()->where('email', 'pembaca1@resepibu.test')->value('id')]);
+        $this->assertDatabaseHas('saved_recipes', ['user_id' => User::query()->where('email', 'pembaca1@resepibu.id')->value('id')]);
     }
 
     public function test_demo_accounts_can_log_in_and_use_the_api(): void
@@ -55,11 +55,11 @@ class DemoSeederTest extends TestCase
         $this->seed(DemoSeeder::class);
 
         $this->spa()->postJson('/api/v1/auth/login', [
-            'email' => 'admin@resepibu.test',
+            'email' => 'admin@resepibu.id',
             'password' => 'resepibu123',
         ])->assertOk()
             ->assertJsonPath('data.role', 'admin')
-            ->assertJsonPath('data.email', 'admin@resepibu.test');
+            ->assertJsonPath('data.email', 'admin@resepibu.id');
     }
 
     public function test_about_content_and_recipe_aggregates_are_available_after_seeding(): void

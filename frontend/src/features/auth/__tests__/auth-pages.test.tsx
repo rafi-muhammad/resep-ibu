@@ -54,15 +54,15 @@ afterEach(() => {
 })
 
 describe('halaman masuk', () => {
-  it('menampilkan form, tautan daftar, dan akun demo tanpa fitur terlarang', async () => {
+  it('menampilkan form dan tautan daftar tanpa fitur terlarang', async () => {
     renderAt('/masuk')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Masuk' })).toBeVisible()
     expect(screen.getByLabelText(/^Email/)).toBeVisible()
     expect(screen.getByLabelText(/^Kata sandi/)).toBeVisible()
     expect(screen.getByRole('link', { name: 'Daftar' })).toHaveAttribute('href', '/daftar')
-    expect(screen.getByRole('region', { name: 'Akun demo' })).toBeVisible()
-    expect(screen.getByText(DEMO_PASSWORD)).toBeVisible()
+    expect(screen.queryByRole('region', { name: /akun demo/i })).toBeNull()
+    expect(screen.queryByText(DEMO_PASSWORD)).toBeNull()
     expect(screen.queryByText(/lupa kata sandi|facebook|google/i)).toBeNull()
     expect(screen.queryByRole('link', { name: /lupa/i })).toBeNull()
   })
@@ -71,22 +71,19 @@ describe('halaman masuk', () => {
     const user = userEvent.setup()
     const router = renderAt('/masuk')
 
-    await loginAs(user, 'tidak-ada@resepibu.test')
+    await loginAs(user, 'tidak-ada@resepibu.id')
 
     expect(await screen.findByText('Email atau kata sandi salah.')).toBeVisible()
     expect(router.state.location.pathname).toBe('/masuk')
     expect(await repositories.auth.getSession()).toBeNull()
   })
 
-  it('mengisi form dari akun demo dan menampilkan kata sandi', async () => {
+  it('menampilkan dan menyembunyikan kata sandi', async () => {
     const user = userEvent.setup()
     renderAt('/masuk')
 
     await screen.findByRole('heading', { level: 1, name: 'Masuk' })
-    await user.click(screen.getByRole('button', { name: 'Isi otomatis akun pembaca' }))
-
-    expect(screen.getByLabelText(/^Email/)).toHaveValue('pembaca1@resepibu.test')
-    expect(screen.getByLabelText(/^Kata sandi/)).toHaveValue(DEMO_PASSWORD)
+    await user.type(screen.getByLabelText(/^Kata sandi/), DEMO_PASSWORD)
 
     const toggle = screen.getByRole('button', { name: 'Tampilkan kata sandi' })
     expect(screen.getByLabelText(/^Kata sandi/)).toHaveAttribute('type', 'password')
@@ -99,7 +96,7 @@ describe('halaman masuk', () => {
     const user = userEvent.setup()
     const router = renderAt('/masuk')
 
-    await loginAs(user, 'pembaca1@resepibu.test')
+    await loginAs(user, 'pembaca1@resepibu.id')
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/profil'))
   })
@@ -108,7 +105,7 @@ describe('halaman masuk', () => {
     const user = userEvent.setup()
     const router = renderAt('/masuk?returnTo=%2Fresep%2Fsoto-ayam-kampung')
 
-    await loginAs(user, 'pembaca1@resepibu.test')
+    await loginAs(user, 'pembaca1@resepibu.id')
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/resep/soto-ayam-kampung'))
     expect(
@@ -124,7 +121,7 @@ describe('halaman masuk', () => {
     const user = userEvent.setup()
     const router = renderAt('/masuk?returnTo=https%3A%2F%2Fevil.test%2F')
 
-    await loginAs(user, 'pembaca1@resepibu.test')
+    await loginAs(user, 'pembaca1@resepibu.id')
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/profil'))
   })
@@ -145,7 +142,7 @@ describe('halaman daftar', () => {
     await screen.findByRole('heading', { level: 1, name: 'Daftar akun' })
     await fillRegisterForm(user, {
       name: 'Pembaca Baru',
-      email: 'pembaca1@resepibu.test',
+      email: 'pembaca1@resepibu.id',
       password: 'resepibu123',
       confirmPassword: 'resepibu123',
     })
@@ -153,7 +150,7 @@ describe('halaman daftar', () => {
 
     expect(await screen.findByText('Email sudah terdaftar.')).toBeVisible()
     expect(router.state.location.pathname).toBe('/daftar')
-    expect(screen.getByLabelText(/^Email/)).toHaveValue('pembaca1@resepibu.test')
+    expect(screen.getByLabelText(/^Email/)).toHaveValue('pembaca1@resepibu.id')
     expect(screen.getByLabelText(/^Nama/)).toHaveValue('Pembaca Baru')
   })
 

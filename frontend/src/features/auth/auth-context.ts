@@ -8,8 +8,6 @@ export type AuthStatus = 'loading' | 'authenticated' | 'anonymous'
 export interface AuthContextValue {
   user: User | null
   status: AuthStatus
-  /** Selalu true pada Phase 1; dipakai UI untuk menandai mode demo. */
-  isDemo: true
   login: (email: string, password: string) => Promise<User>
   register: (name: string, email: string, password: string) => Promise<User>
   logout: () => Promise<void>

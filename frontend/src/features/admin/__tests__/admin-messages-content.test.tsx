@@ -49,7 +49,7 @@ describe('admin pesan kontak', () => {
     await user.click(screen.getByRole('checkbox', { name: /Saya setuju/ }))
     await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
-    expect(await screen.findByText('Pesan terkirim (demo)')).toBeVisible()
+    expect(await screen.findByText('Pesan terkirim')).toBeVisible()
     cleanup()
 
     seedSession('user-admin')

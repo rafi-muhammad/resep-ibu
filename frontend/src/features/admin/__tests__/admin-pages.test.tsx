@@ -148,8 +148,8 @@ describe('kelola pengguna admin', () => {
     await user.click(within(row as HTMLElement).getByRole('button', { name: 'Detail' }))
 
     const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getByText('dapur@resepibu.test')).toBeVisible()
-    expect(within(dialog).getByText('Akun demo kontributor resep.')).toBeVisible()
+    expect(within(dialog).getByText('dapur@resepibu.id')).toBeVisible()
+    expect(within(dialog).getByText('Kontributor resep rumahan.')).toBeVisible()
     expect(within(dialog).queryByText(/password|kata sandi|hash/i)).toBeNull()
   })
 })

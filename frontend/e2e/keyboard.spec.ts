@@ -54,7 +54,7 @@ test.describe('Navigasi keyboard', () => {
     await page.goto('/masuk')
 
     await tabTo(page, page.getByRole('textbox', { name: 'Email', exact: true }))
-    await page.keyboard.type('pembaca1@resepibu.test')
+    await page.keyboard.type('pembaca1@resepibu.id')
     await page.keyboard.press('Tab')
     await page.keyboard.type('resepibu123')
     await page.keyboard.press('Enter')

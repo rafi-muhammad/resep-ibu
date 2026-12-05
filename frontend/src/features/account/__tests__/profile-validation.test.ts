@@ -10,7 +10,7 @@ import {
 
 const validProfile: ProfileValues = {
   name: 'Pembaca Satu',
-  email: 'pembaca1@resepibu.test',
+  email: 'pembaca1@resepibu.id',
   bio: 'Suka masakan rumahan.',
   avatar: DEFAULT_AVATAR,
 }

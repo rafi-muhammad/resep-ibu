@@ -40,8 +40,6 @@ export function AuthLayout() {
             Simpan resep favorit, bagikan resep keluarga, dan temukan inspirasi masakan sehari-hari.
           </p>
         </div>
-
-        <p className="relative text-small text-ink-inverse/75">Data demo untuk Phase 1.</p>
       </aside>
 
       <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
@@ -74,10 +72,6 @@ export function AuthLayout() {
               <BrandLogo className="h-9" />
             </Link>
             <Outlet />
-            <p className="mt-8 rounded-md border border-border bg-surface px-4 py-3 text-small text-muted">
-              Mode demo: sesi disimpan di browser ini. Ini bukan autentikasi nyata dan tidak boleh
-              dipakai untuk data sungguhan.
-            </p>
           </div>
         </div>
       </main>

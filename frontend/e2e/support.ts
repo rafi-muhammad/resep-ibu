@@ -1,10 +1,10 @@
 import { expect, type Page } from '@playwright/test'
 
-/** Akun demo dari fixture pengguna Phase 1. */
+/** Akun uji dari data seed backend/mock. */
 export const DEMO_PASSWORD = 'resepibu123'
 
-export const READER = { email: 'pembaca1@resepibu.test', password: DEMO_PASSWORD }
-export const ADMIN = { email: 'admin@resepibu.test', password: DEMO_PASSWORD }
+export const READER = { email: 'pembaca1@resepibu.id', password: DEMO_PASSWORD }
+export const ADMIN = { email: 'admin@resepibu.id', password: DEMO_PASSWORD }
 
 /** Masuk lewat form login lalu pastikan redirect ke profil. */
 export async function login(page: Page, account: { email: string; password: string }) {

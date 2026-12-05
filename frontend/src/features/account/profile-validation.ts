@@ -30,7 +30,7 @@ export interface AvatarPreset {
   label: string
 }
 
-/** Preset avatar bawaan; selain preset, pengguna dapat mengunggah foto demo. */
+/** Preset avatar bawaan; selain preset, pengguna dapat mengunggah foto profil. */
 export const AVATAR_PRESETS: AvatarPreset[] = [
   { src: '/media/avatars/default.webp', label: 'Avatar bawaan' },
   { src: '/media/avatars/preset-1.webp', label: 'Preset satu' },

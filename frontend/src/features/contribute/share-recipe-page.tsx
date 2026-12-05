@@ -31,7 +31,7 @@ import {
 } from './share-recipe-validation'
 
 const FALLBACK_IMAGE = '/media/recipes/placeholder.svg'
-/** Batas aman agar data URL tidak menghabiskan kuota localStorage demo. */
+/** Batas aman agar data URL tidak menghabiskan kuota penyimpanan lokal. */
 const MAX_PERSISTED_IMAGE_LENGTH = 1_500_000
 
 let rowCounter = 0
