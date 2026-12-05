@@ -1,6 +1,6 @@
 # Resep Ibu Backend
 
-Laravel API backend using MySQL. The React frontend keeps mock repositories by default and can switch to this API through the HTTP adapter in `frontend/src/lib/api/http/` (`VITE_USE_MOCK=false`).
+Laravel API backend using MySQL. The React frontend uses this API by default through the HTTP adapter in `frontend/src/lib/api/http/`. Mock repositories are opt-in for unit tests and mock-mode E2E (`VITE_USE_MOCK=true`).
 
 ## Requirements
 
@@ -35,9 +35,9 @@ php artisan serve --host localhost --port 8000
 
 | Role | Email |
 | --- | --- |
-| Admin | `admin@resepibu.test` |
-| Reader (active) | `pembaca1@resepibu.test` |
-| Reader (inactive) | `pembaca2@resepibu.test` |
+| Admin | `admin@resepibu.id` |
+| Reader (active) | `pembaca1@resepibu.id` |
+| Reader (inactive) | `pembaca2@resepibu.id` |
 
 These accounts and all seeded data are demo-only. Never run `migrate:fresh` against shared or production data.
 
@@ -60,7 +60,7 @@ The CSRF bootstrap route is `GET /sanctum/csrf-cookie`, outside the `/api/v1` pr
 
 Profile request properties follow the frontend contract: `name`, `email`, `bio`, and `avatar`; password changes use `currentPassword` and `newPassword`. The response maps database `avatar_path` to `avatar`, IDs to strings, and `created_at` to `joinedAt`. `avatar` accepts one of the documented presets or a multipart JPG/JPEG/PNG/WEBP file up to 2,048 KB; uploaded files are stored server-side and returned as public URLs. Validation errors use HTTP `422` with `message` and `errors`; invalid login returns a generic `401`. An unauthenticated `GET /api/v1/auth/me` returns `401`, which the frontend adapter maps to `null`.
 
-The frontend adapter is available but opt-in. Without `VITE_USE_MOCK=false` the UI keeps using mock repositories, so Phase 1 tests stay deterministic.
+The frontend defaults to this adapter. Set `VITE_USE_MOCK=true` only when running unit tests or mock-mode E2E, which keeps those suites deterministic.
 
 ## API contract and endpoint map
 
@@ -145,7 +145,7 @@ $headers = @{
     'X-XSRF-TOKEN' = [Uri]::UnescapeDataString($xsrfCookie.Value)
 }
 $loginBody = @{
-    email = 'admin@resepibu.test'
+    email = 'admin@resepibu.id'
     password = 'resepibu123'
 } | ConvertTo-Json
 Invoke-RestMethod -Uri "$baseUrl/api/v1/auth/login" -Method Post `
@@ -185,7 +185,7 @@ The backend must allow the frontend origin in `SANCTUM_STATEFUL_DOMAINS` and `CO
 | 503/504 | `UNAVAILABLE` |
 | network/timeout | `NETWORK`/`TIMEOUT` |
 
-`getSession` maps only `401` to `null`; other errors propagate. Recipe detail and author lookups map `404` to `null`. With `VITE_USE_MOCK` unset, the UI keeps using mock repositories.
+`getSession` maps only `401` to `null`; other errors propagate. Recipe detail and author lookups map `404` to `null`. With `VITE_USE_MOCK` unset, the UI uses these HTTP repositories.
 
 ## Tests
 
