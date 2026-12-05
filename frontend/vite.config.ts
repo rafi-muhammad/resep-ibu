@@ -4,8 +4,17 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
+// Dev/preview meneruskan request API relatif ke backend Laravel lokal agar
+// aplikasi langsung berjalan tanpa file .env tambahan.
+const backendProxy = {
+  '/api': { target: 'http://localhost:8000', changeOrigin: true },
+  '/sanctum': { target: 'http://localhost:8000', changeOrigin: true },
+}
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: { proxy: backendProxy },
+  preview: { proxy: backendProxy },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

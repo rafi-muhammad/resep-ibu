@@ -20,7 +20,8 @@ Aplikasi React + TypeScript + Vite + Tailwind CSS untuk situs resep Resep Ibu.
 
 - Default: adapter HTTP di `src/lib/api/http/` yang terhubung ke backend Laravel.
 - `VITE_USE_MOCK=true` hanya untuk unit test dan E2E mode mock.
-- Salin `.env.example` menjadi `.env.local` lalu sesuaikan `VITE_API_BASE_URL` dan `VITE_CSRF_URL` bila backend tidak berjalan di `http://localhost:8000`.
+- Dev/preview mem-proxy `/api` dan `/sanctum` ke `http://localhost:8000`, jadi `npm run dev` cukup dijalankan bersama backend tanpa file `.env`.
+- Bila backend berada di host/port lain, salin `.env.example` menjadi `.env.local` lalu sesuaikan `VITE_API_BASE_URL` dan `VITE_CSRF_URL`.
 
 ## Perintah
 
