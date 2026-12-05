@@ -387,7 +387,7 @@ Bentuk error:
 - Autentikasi: Sanctum cookie-based SPA.
 - Adapter HTTP memetakan response ke tipe domain; halaman tidak berubah.
 - Upload foto memakai multipart; data URL hasil kompresi di frontend diubah menjadi `Blob` sebelum dikirim.
-- Ganti adapter lewat `VITE_USE_MOCK=false`, `VITE_API_BASE_URL`, dan `VITE_CSRF_URL`. Contoh ada di `frontend/.env.example`.
+- Aplikasi memakai adapter HTTP secara default (`VITE_USE_MOCK=false`); set `VITE_USE_MOCK=true` hanya untuk unit test atau E2E mode mock. Endpoint diatur lewat `VITE_API_BASE_URL` dan `VITE_CSRF_URL`. Contoh ada di `frontend/.env.example`.
 
 ### 16.1 Adapter HTTP (`src/lib/api/http/`)
 
