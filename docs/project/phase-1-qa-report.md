@@ -33,8 +33,8 @@ Screenshot diambil dari aplikasi yang berjalan pada empat lebar. Semua file bera
 
 | Halaman     | 390 px                                 | 768 px                                 | 1024 px                                  | 1440 px                                  |
 | ----------- | -------------------------------------- | -------------------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Beranda     | [390](screenshots/beranda-390.jpg)     | [768](screenshots/beranda-768.jpg)     | [1024](screenshots/beranda-1024.jpg)     | [1440](screenshots/beranda-1440.jpg)     |
-| Admin pesan | [390](screenshots/admin-pesan-390.jpg) | [768](screenshots/admin-pesan-768.jpg) | [1024](screenshots/admin-pesan-1024.jpg) | [1440](screenshots/admin-pesan-1440.jpg) |
+| Beranda     | [390](../qa/screenshots/beranda-390.jpg)     | [768](../qa/screenshots/beranda-768.jpg)     | [1024](../qa/screenshots/beranda-1024.jpg)     | [1440](../qa/screenshots/beranda-1440.jpg)     |
+| Admin pesan | [390](../qa/screenshots/admin-pesan-390.jpg) | [768](../qa/screenshots/admin-pesan-768.jpg) | [1024](../qa/screenshots/admin-pesan-1024.jpg) | [1440](../qa/screenshots/admin-pesan-1440.jpg) |
 
 Suite E2E juga menghasilkan screenshot seluruh halaman (19 halaman × 4 lebar) di `frontend/test-results/responsive/` setiap kali `npm run test:e2e` dijalankan. Direktori tersebut bersifat artefak lokal, bukan sumber dokumen.
 

@@ -2,6 +2,8 @@
 
 Laravel API backend using MySQL. The React frontend uses this API by default through the HTTP adapter in `frontend/src/lib/api/http/`. Mock repositories are opt-in for unit tests and mock-mode E2E (`VITE_USE_MOCK=true`).
 
+Dokumentasi terkait: [referensi API](../docs/architecture/api-reference.md), [model data](../docs/architecture/data-model.md), [gambaran sistem](../docs/architecture/system-overview.md), dan [runbook](../docs/operations/runbook.md).
+
 ## Requirements
 
 - PHP 8.4 or newer with `pdo_mysql`
@@ -161,7 +163,7 @@ Invoke-RestMethod -Uri "$baseUrl/api/v1/recipes?sort=terbaru&page=1&perPage=10"
 
 ## Frontend integration
 
-The frontend adapter is opt-in. Create `frontend/.env.local` (or set the variables in the shell) and start Vite:
+The frontend uses the HTTP adapter by default. Create `frontend/.env.local` (or set the variables in the shell) only when the backend is not reachable through the Vite proxy:
 
 ```powershell
 VITE_USE_MOCK=false

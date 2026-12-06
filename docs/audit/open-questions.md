@@ -11,7 +11,7 @@
 | D-05 | Arah visual | Photo-led, Nunito saja | 18 Nov 2026 | Tanpa font tambahan |
 | D-06 | Model konten | Bahan/langkah array terstruktur | 19 Nov 2026 | Bukan HTML CKEditor |
 | D-07 | Pagination | 12 resep per halaman | 19 Nov 2026 | Meninggalkan 4/halaman |
-| D-08 | Rating/komentar | Tidak ada | 19 Nov 2026 | Tidak ada tabel/UI |
+| D-08 | Rating/komentar | Dipindahkan ke Phase 2 dan diimplementasikan | 3 Des 2026 | Tabel, API, UI, dan moderasi tersedia |
 | D-09 | Viewer | Tidak ditampilkan | 19 Nov 2026 | Urutan populer dari field mock |
 | D-10 | Lupa password/Facebook | Dihapus sampai Phase 2 | 19 Nov 2026 | Tidak ada UI palsu |
 | D-11 | Kontak | Form saja, tanpa PII | 19 Nov 2026 | Tidak ada alamat/telepon karangan |
@@ -34,6 +34,8 @@
 | Q-06 | Apakah resep tersimpan perlu status "favorit"? | **INFERRED: tidak** | M3-04 | Daftar simpan sederhana |
 | Q-07 | Target hosting dan nama domain Phase 2? | **UNKNOWN** | Phase 2 | Arsitektur deployment belum ditentukan |
 | Q-08 | Apakah perlu analitik? | **UNKNOWN** | Sebelum rilis | Tidak ada tracking di Phase 1 |
+| Q-09 | Berapa batas rate limit untuk rating, komentar, dan pembuatan resep? | **DECISION REQUIRED** | Sebelum trafik publik | Endpoint tulis saat ini hanya dibatasi autentikasi |
+| Q-10 | Apakah `recipe_comments.status` dan `ratings.score` perlu constraint database? | **DECISION REQUIRED** | Sebelum perubahan skema berikutnya | Saat ini hanya divalidasi aplikasi |
 
 ## 3. Asumsi yang dipakai sampai dikoreksi
 
@@ -44,7 +46,7 @@
 | A-03 | Resep disimpan hanya untuk user login | Tautan ada di profil | Tidak ada bukti skema |
 | A-04 | Admin dapat mengelola semua konten | Modul admin legacy mencakup semuanya | Scope admin cukup besar |
 | A-05 | Satu bahasa, Indonesia | Seluruh UI legacy berbahasa Indonesia | Tidak ada i18n |
-| A-06 | Tanpa komentar/rating | Tidak ada bukti implementasi | Kebutuhan bisa muncul nanti |
+| A-06 | Rating dan komentar tersedia sejak Phase 2 | Implementasi backend dan UI selesai | Perlu rate limit sebelum trafik publik |
 | A-07 | Foto lama cukup untuk demo internal | Keputusan D-12 | Tidak untuk publikasi |
 
 ## 4. Hal yang tidak akan dilakukan tanpa persetujuan baru
@@ -53,7 +55,7 @@
 - Menghapus aset atau file.
 - Menambahkan dependency berat (state management, UI kit, form library).
 - Membuat backend/API/database di Phase 1.
-- Menambahkan rating, komentar, atau penghitung viewer.
+- Menambahkan penghitung viewer atau fitur di luar kontrak Phase 2 tanpa issue.
 - Memakai foto stok atau hasil generate.
 - Force push, reset, atau menulis ulang history.
 

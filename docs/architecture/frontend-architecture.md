@@ -1,21 +1,22 @@
-# Arsitektur Frontend — Resep Ibu Phase 1
+# Arsitektur Frontend — Resep Ibu
 
 | Item | Nilai |
 | --- | --- |
-| Versi | 1.0 |
-| Tanggal | 19 November 2026 |
-| Stack | React + TypeScript + Vite + Tailwind CSS + React Router + Lucide React |
+| Versi | 2.0 |
+| Tanggal | 6 Desember 2026 |
+| Stack | React 19 + TypeScript + Vite + Tailwind CSS + React Router + Lucide React |
 | Testing | Vitest + React Testing Library + Playwright |
-| Backend | Tidak ada di Phase 1; kontrak disiapkan untuk Laravel |
+| Backend | Laravel 13 + MySQL, terhubung lewat adapter HTTP (default) |
+| Data mock | Hanya untuk unit test dan E2E mode mock |
 
 ## 1. Prinsip
 
-1. **Frontend-first, bukan frontend palsu.** Semua interaksi berfungsi dengan data mock; tidak ada tombol mati.
-2. **Satu kontrak data.** Halaman hanya berbicara dengan repository, bukan `fetch` langsung atau fixture.
-3. **Mudah diganti.** Adapter mock dapat ditukar dengan adapter HTTP tanpa mengubah komponen.
-4. **URL adalah state.** Filter, pencarian, dan pagination dapat dibagikan dan di-bookmark.
-5. **Sedikit dependency.** Tidak ada state manager, UI kit, atau form library di luar yang disetujui.
-6. **Aksesibel sejak awal.** Bukan perbaikan di akhir.
+1. **Satu kontrak data.** Halaman hanya berbicara dengan repository, bukan `fetch` langsung atau fixture.
+2. **Sumber data dapat ditukar.** Adapter mock dan HTTP mengimplementasikan antarmuka yang sama.
+3. **URL adalah state.** Filter, pencarian, dan pagination dapat dibagikan dan di-bookmark.
+4. **Sedikit dependency.** Tidak ada state manager, UI kit, atau form library.
+5. **Aksesibel sejak awal.** Bukan perbaikan di akhir.
+6. **Validasi server tetap menentukan.** Validasi klien hanya mempercepat umpan balik.
 
 ## 2. Stack
 
@@ -27,8 +28,9 @@
 | Routing | React Router | Data router, route lazy |
 | Ikon | Lucide React | Ukuran 16/20/24 |
 | Test unit | Vitest + RTL | `jsdom` |
-| Test E2E | Playwright | Alur kritis saja |
-| Format/lint | Prettier + oxlint | Konfigurasi tunggal; oxlint sesuai template Vite dan lebih cepat dari ESLint (lihat D-17) |
+| Test E2E | Playwright | Alur kritis dan integrasi backend |
+| Format/lint | Prettier + oxlint | Konfigurasi tunggal; oxlint lebih cepat dari ESLint (lihat D-17) |
+| Backend | Laravel 13 + MySQL | Diakses lewat adapter HTTP di `lib/api/http` |
 
 Tidak dipakai: Redux/Zustand, React Query, Axios, Formik/RHF, komponen UI eksternal, CKEditor, jQuery.
 
@@ -46,42 +48,44 @@ frontend/
     app/
       router.tsx
       providers.tsx
+      admin-route.tsx
+      lazy-pages.ts
       error-boundary.tsx
     components/
-      ui/
-      layout/
-      recipe/
+      ui/          primitif tanpa domain
+      layout/      header, footer, sidebar, shell
+      recipe/      kartu, filter, rating, bahan, langkah
     features/
-      auth/
-      recipes/
-      categories/
-      profile/
-      contact/
-      admin/
+      auth/        login, registrasi, guard, AuthProvider
+      account/     profil, keamanan, resep saya, tersimpan
+      recipes/     daftar, detail, rating, komentar, simpan
+      categories/  indeks dan detail kategori
+      content/     tentang dan kontak
+      contribute/  form bagikan resep
+      home/        beranda
+      admin/       dashboard dan moderasi
     lib/
       api/
         types.ts
         repositories.ts
+        errors.ts
         http/
+          client.ts
+          repositories.ts
+          upload.ts
         mock/
-      auth/
-      validation/
-      format/
-      storage/
+      cn.ts
+      contact-topics.ts
+      image-upload.ts
+      recipe-sort.ts
     mocks/
-      recipes.ts
-      categories.ts
-      users.ts
-      messages.ts
-      content.ts
     pages/
     styles/
-      theme.css
-      base.css
-    types/
     test/
   e2e/
 ```
+
+Folder `features/*` mengikuti domain, bukan jenis file. Komponen yang dipakai lebih dari satu fitur naik ke `components/`. Kode domain yang hanya dipakai satu halaman tetap berada di fitur tersebut.
 
 ## 4. Routing
 
@@ -91,14 +95,14 @@ frontend/
 | `/resep` | `RecipeListPage` | — |
 | `/resep/populer` | `PopularRecipesPage` | — |
 | `/resep/:slug` | `RecipeDetailPage` | — |
-| `/kategori` | `CategoryIndexPage` | — |
+| `/kategori` | `CategoriesIndexPage` | — |
 | `/kategori/:slug` | `CategoryDetailPage` | — |
 | `/tentang` | `AboutPage` | — |
 | `/kontak` | `ContactPage` | — |
 | `/masuk` | `LoginPage` | hanya tamu |
 | `/daftar` | `RegisterPage` | hanya tamu |
 | `/profil` | `ProfilePage` | login |
-| `/profil/keamanan` | `SecurityPage` | login |
+| `/profil/keamanan` | `PasswordPage` | login |
 | `/profil/resep` | `MyRecipesPage` | login |
 | `/profil/disimpan` | `SavedRecipesPage` | login |
 | `/bagikan` | `ShareRecipePage` | login |
@@ -107,10 +111,11 @@ frontend/
 | `/admin/kategori` | `AdminCategoriesPage` | admin |
 | `/admin/pengguna` | `AdminUsersPage` | admin |
 | `/admin/pesan` | `AdminMessagesPage` | admin |
+| `/admin/komentar` | `AdminCommentsPage` | admin |
 | `/admin/tentang` | `AdminAboutPage` | admin |
 | `*` | `NotFoundPage` | — |
 
-Route admin dan profil memakai `lazy()` dan hanya dimuat setelah guard lolos.
+Route admin dan akun dimuat lewat `lazy-pages.ts`, sehingga bundel halaman berat tidak masuk ke kunjungan publik pertama. `ProtectedRoute` mengarahkan tamu ke `/masuk?returnTo=...`; `AdminRoute` menolak pengguna non-admin.
 
 ## 5. Tipe domain (`src/lib/api/types.ts`)
 
@@ -140,6 +145,13 @@ export interface Category {
   recipeCount: number;
 }
 
+/** DTO publik penulis; tanpa email, role, atau status akun. */
+export interface Author {
+  id: string;
+  name: string;
+  avatar: string;
+}
+
 export interface IngredientGroup {
   title?: string;
   items: string[];
@@ -162,13 +174,38 @@ export interface Recipe {
   steps: string[];
   status: RecipeStatus;
   popularity: number;
+  rating: number;
+  ratingCount: number;
+  viewerRating?: number | null;
   publishedAt: string;
 }
+
+export type CommentStatus = "visible" | "hidden";
+
+export interface RecipeComment {
+  id: string;
+  recipeId: string;
+  authorId: string;
+  author: Author;
+  body: string;
+  status: CommentStatus;
+  createdAt: string;
+  updatedAt: string;
+  recipe?: { id: string; slug: string; title: string };
+}
+
+export type ContactTopic =
+  | "pertanyaan-resep"
+  | "saran-fitur"
+  | "laporan-kesalahan"
+  | "kerja-sama"
+  | "lainnya";
 
 export interface ContactMessage {
   id: string;
   name: string;
   email: string;
+  topic: ContactTopic;
   subject: string;
   message: string;
   read: boolean;
@@ -199,6 +236,19 @@ export interface Paginated<T> {
   total: number;
   totalPages: number;
 }
+
+export interface AdminSummary {
+  recipes: number;
+  activeRecipes: number;
+  draftRecipes: number;
+  categories: number;
+  users: number;
+  activeUsers: number;
+  messages: number;
+  unreadMessages: number;
+  teamMembers: number;
+  savedRecipes: number;
+}
 ```
 
 ## 6. Repository
@@ -219,10 +269,21 @@ export interface RecipeRepository {
   listByAuthor(authorId: string): Promise<Recipe[]>;
   create(input: CreateRecipeInput, authorId: string): Promise<Recipe>;
   updateStatus(id: string, status: RecipeStatus): Promise<Recipe>;
-  remove(id: string): Promise<void>;
+  remove(id: string, options?: { scope: "admin" | "owned" }): Promise<void>;
   listSaved(userId: string): Promise<Recipe[]>;
   save(userId: string, recipeId: string): Promise<void>;
   unsave(userId: string, recipeId: string): Promise<void>;
+  rate(slug: string, score: number): Promise<Recipe>;
+  removeRating(slug: string): Promise<Recipe>;
+}
+
+export interface CommentRepository {
+  list(recipeSlug: string, page?: number, perPage?: number): Promise<Paginated<RecipeComment>>;
+  create(recipeSlug: string, body: string): Promise<RecipeComment>;
+  update(id: string, body: string): Promise<RecipeComment>;
+  remove(id: string): Promise<void>;
+  listForAdmin(query?: CommentQuery): Promise<Paginated<RecipeComment>>;
+  setStatus(id: string, status: CommentStatus): Promise<RecipeComment>;
 }
 
 export interface AuthRepository {
@@ -230,6 +291,8 @@ export interface AuthRepository {
   register(input: RegisterInput): Promise<User>;
   logout(): Promise<void>;
   getSession(): Promise<User | null>;
+  updateProfile(input: UpdateProfileInput): Promise<User>;
+  changePassword(currentPassword: string, newPassword: string): Promise<void>;
 }
 
 export interface CategoryRepository { /* list, getBySlug, create, update, remove */ }
@@ -246,42 +309,43 @@ export interface Repositories {
   contact: ContactRepository;
   content: ContentRepository;
   admin: AdminRepository;
+  auth: AuthRepository;
   demo: DemoRepository;
+  comments: CommentRepository;
 }
 ```
-
-`AuthRepository` sengaja hanya berupa kontrak pada M1-06; implementasinya dibuat di M1-07.
 
 Aturan:
 
 - Komponen tidak mengimpor `src/mocks/*` secara langsung.
-- Hook fitur (`useRecipes`, `useRecipe`, `useAuth`) memanggil repository.
+- Hook fitur memanggil `repositories`, bukan `fetch`.
 - Repository mengembalikan tipe domain, bukan bentuk response mentah.
+- Metode yang tidak membutuhkan `userId` tetap menerimanya pada beberapa signature lama agar adapter mock dan HTTP kompatibel; adapter HTTP mengabaikannya karena server memakai sesi.
 
 ## 7. Adapter mock
 
-- Data awal: `src/mocks/*` (24 resep, 7 kategori, 4 pengguna, 6 pesan, 3 tim).
+- Data awal: `src/mocks/*` (24 resep, 7 kategori, 4 pengguna, 8 komentar, 6 pesan, 3 tim).
 - Salinan kerja disimpan di `localStorage` dengan namespace `resep-ibu:v1:`.
-- Kunci: `session`, `recipes`, `categories`, `users`, `messages`, `content`, `saved`, `credentials`.
+- Kunci: `session`, `recipes`, `categories`, `users`, `messages`, `content`, `comments`, `saved`, `credentials`.
 - Latensi simulasi 150–300 ms; dapat dimatikan lewat `VITE_MOCK_LATENCY=0` untuk test.
 - Operasi tulis memperbarui store dan mengembalikan objek terbaru.
 - ID baru memakai `crypto.randomUUID()`; slug dibuat unik dengan sufiks angka.
 - `createMockRepositories(store)` merakit seluruh adapter; `repositories` adalah instance tunggal aplikasi.
-- Reset demo tersedia di halaman login (tombol "Reset data demo") dan lewat `demo.reset()`.
-- Jika `localStorage` tidak tersedia, gunakan fallback in-memory dan tampilkan peringatan.
+- Reset demo tersedia di halaman login dan lewat `demo.reset()`.
+- Jika `localStorage` tidak tersedia, dipakai fallback in-memory.
 
-## 8. Autentikasi demo
+Adapter mock tidak dipakai saat aplikasi berjalan normal. Fungsinya menjaga unit test dan E2E mode mock tetap deterministik.
 
-- `AuthProvider` dipasang di `RootLayout`, memuat sesi dari `resep-ibu:v1:session` dan menyediakan `user`, `status`, `login`, `register`, `logout`, serta penanda `isDemo`.
-- Login memvalidasi kredensial terhadap store pengguna dan status aktif; pesan gagal tidak membedakan email tidak dikenal, kata sandi salah, dan akun non-aktif.
-- Password demo disimpan sebagai hash demo **hanya** untuk simulasi; tidak pernah ditampilkan.
+## 8. Autentikasi
+
+`AuthProvider` membaca sesi dari backend dan menyediakan `user`, `status`, `login`, `register`, `logout`, serta pembaruan profil.
+
+- `getSession` memanggil `GET /auth/me`. Hanya `401` yang dipetakan ke `null`; error jaringan atau server dilempar agar sesi tidak terhapus diam-diam.
+- Login dan registrasi memakai cookie sesi Sanctum. Pesan gagal tidak membedakan email tidak dikenal, kata sandi salah, dan akun non-aktif.
 - `ProtectedRoute` menerima `requireRole?: Role`; tamu diarahkan ke `/masuk?returnTo=...`, role yang tidak cocok diarahkan ke beranda.
-- `returnTo` disimpan di query string, dibangun oleh `buildLoginPath`, dan dibaca lewat `sanitizeReturnTo`/`getReturnTo` yang menolak URL eksternal, protocol-relative, backslash, karakter kontrol, serta halaman auth.
-- Logout menghapus kunci sesi dan mengarahkan ke `/masuk` tanpa menyimpan riwayat route terproteksi.
-- Header dan menu mobile menampilkan tautan akun sesuai sesi serta tombol keluar.
-- Halaman auth menampilkan catatan bahwa ini mode demo.
-
-**Peringatan:** ini bukan keamanan nyata dan tidak boleh dipakai di produksi.
+- `returnTo` dibangun oleh `buildLoginPath` dan dibaca lewat `sanitizeReturnTo`/`getReturnTo`, yang menolak URL eksternal, protocol-relative, backslash, karakter kontrol, serta halaman auth.
+- Logout memanggil backend, lalu membersihkan state pengguna dan mengarahkan ke `/masuk`.
+- Akun nonaktif diputus oleh middleware backend; frontend menerima `401` dan kembali ke keadaan tamu.
 
 ## 9. State
 
@@ -290,17 +354,18 @@ Aturan:
 | Filter, search, pagination | URL search params |
 | Sesi pengguna | `AuthProvider` (Context) |
 | Toast | `ToastProvider` (Context) |
+| Resep tersimpan | `SavedRecipesProvider` (Context, satu permintaan per sesi) |
 | Dialog/form lokal | `useState` komponen |
-| Data server/mock | hook per fitur + cache in-memory sederhana |
+| Data server | hook per fitur atau state halaman |
 
-Tidak ada global store. Bila cache diperlukan, gunakan modul kecil dengan invalidasi eksplisit setelah mutasi.
+Tidak ada global store. Setelah mutasi, halaman memperbarui state lokal atau memuat ulang data yang terdampak.
 
 ## 10. Validasi
 
-- Fungsi murni di `src/lib/validation`, dapat diuji tanpa React.
-- Mengembalikan `Record<string, string>` berisi pesan error.
-- Aturan: required, min/max length, email, password strength, konfirmasi, jumlah bahan/langkah, tipe file, ukuran file.
-- Validasi klien bukan pengganti validasi server di Phase 2.
+- Validator berupa fungsi murni di dalam fitur: `auth-validation.ts`, `profile-validation.ts`, `share-recipe-validation.ts`, dan `contact-validation.ts`.
+- Fungsi mengembalikan `Record<string, string>` berisi pesan error dan dapat diuji tanpa React.
+- Aturan klien mencerminkan FormRequest backend untuk field yang sama.
+- Validasi klien bukan pengganti validasi server; error `422` tetap dipetakan ke field form.
 
 ## 11. Error handling
 
@@ -341,16 +406,21 @@ Tidak ada global store. Bila cache diperlukan, gunakan modul kecil dengan invali
 
 | Level | Cakupan | Alat |
 | --- | --- | --- |
-| Unit | validator, formatter, filter/sort, mock repository | Vitest |
-| Komponen | Button, FormField, RecipeCard, Pagination, EmptyState | RTL |
+| Unit | validator, formatter, filter/sort, repository mock | Vitest |
+| Komponen | primitif UI, kartu resep, pagination, rating, komentar | RTL |
 | Integrasi | halaman dengan mock repository | RTL + MemoryRouter |
-| E2E | cari → detail; kategori → detail; login → profil; bagikan; admin hapus; kontak | Playwright |
-| A11y | axe pada halaman utama + keyboard manual | `@axe-core/playwright` bila disetujui |
+| E2E | cari → detail, kategori → detail, login → profil, bagikan, rating, komentar, admin moderasi, kontak | Playwright |
+| Integrasi nyata | frontend ↔ API Laravel dengan database ter-seed | Playwright + MySQL |
+| A11y | axe pada halaman utama + keyboard manual | `@axe-core/playwright` |
 | Visual | screenshot 390/768/1024/1440 | Playwright |
+
+Unit test dan E2E default memakai mock agar deterministik. E2E integrasi dijalankan terpisah dengan `VITE_USE_MOCK=false` dan backend aktif.
 
 Quality gate: `npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build`.
 
-## 16. Kontrak Laravel Phase 2
+## 16. Integrasi backend
+
+Kontrak lengkap ada di [referensi API](api-reference.md). Ringkasan yang dipakai frontend:
 
 | Aksi | Endpoint |
 | --- | --- |
@@ -386,8 +456,10 @@ Bentuk error:
 
 - Autentikasi: Sanctum cookie-based SPA.
 - Adapter HTTP memetakan response ke tipe domain; halaman tidak berubah.
-- Upload foto memakai multipart; data URL hasil kompresi di frontend diubah menjadi `Blob` sebelum dikirim.
-- Aplikasi memakai adapter HTTP secara default (`VITE_USE_MOCK=false`); set `VITE_USE_MOCK=true` hanya untuk unit test atau E2E mode mock. Endpoint diatur lewat `VITE_API_BASE_URL` dan `VITE_CSRF_URL`. Contoh ada di `frontend/.env.example`.
+- Upload foto memakai multipart; data URL hasil kompresi diubah menjadi `Blob` sebelum dikirim.
+- Aplikasi memakai adapter HTTP secara default; `VITE_USE_MOCK=true` hanya untuk unit test atau E2E mode mock. Endpoint diatur lewat `VITE_API_BASE_URL` dan `VITE_CSRF_URL`.
+- Alur rating: klik bintang → `POST /recipes/{slug}/ratings` → response `RecipeResource` menggantikan state resep di halaman. Hapus rating memakai endpoint `DELETE` dan mengembalikan resep terbaru.
+- Alur komentar: daftar dimuat 5 per halaman; pengguna aktif dapat menulis, mengubah, dan menghapus komentarnya. Admin memakai halaman moderasi terpisah.
 
 ### 16.1 Adapter HTTP (`src/lib/api/http/`)
 
@@ -401,22 +473,26 @@ Bentuk error:
 
 ## 17. Keputusan arsitektur (ADR)
 
-| ID | Keputusan | Alasan | Konsekuensi |
+| ID | Keputusan | Ringkasan | Catatan |
 | --- | --- | --- | --- |
-| ADR-01 | Tanpa state manager | Skala aplikasi kecil; URL + Context cukup | Perlu disiplin invalidasi cache |
-| ADR-02 | Repository + adapter | Memisahkan UI dari sumber data | Sedikit boilerplate |
-| ADR-03 | Mock di `localStorage` | Demo bertahan tanpa backend | Bukan keamanan nyata |
+| ADR-01 | Tanpa state manager | URL + Context cukup untuk skala ini | Perlu disiplin invalidasi |
+| ADR-02 | Repository + adapter | UI tidak bergantung pada sumber data | Lihat [ADR-0001](decisions/0001-repository-mock-http.md) |
+| ADR-03 | Mock di `localStorage` | Test dan demo deterministik | Hanya untuk test/E2E, bukan runtime |
 | ADR-04 | Bahan/langkah array | Aksesibel dan mudah dimigrasikan | Tidak mendukung HTML kaya |
 | ADR-05 | Tanpa form library | Form masih sederhana; dependency minimal | Validasi ditulis sendiri |
 | ADR-06 | Commit per issue ke `main` | Sesuai keputusan pemilik | Perlu quality gate disiplin |
-| ADR-07 | Tailwind token | Konsistensi visual | Perlu disiplin menghindari nilai acak |
+| ADR-07 | Tailwind token | Konsistensi visual | Hindari nilai acak |
+| ADR-08 | Sanctum cookie + CSRF | Sesi first-party yang dapat dicabut | Lihat [ADR-0002](decisions/0002-sanctum-cookie-csrf.md) |
+| ADR-09 | Rating/komentar di tabel terpisah | Agregat dihitung saat query | Lihat [ADR-0003](decisions/0003-rating-comment-contract.md) |
 
 ## 18. Risiko teknis
 
 | Risiko | Mitigasi |
 | --- | --- |
-| Mock store tidak sinkron antar tab | Dengarkan event `storage` atau batasi demo satu tab |
-| Data demo tumbuh tak terkontrol | Reset demo + fixture berversi |
-| Perbedaan bentuk API Laravel | Kontrak di bagian 16 diuji dengan adapter palsu |
-| Aset berat | Optimasi di M1-07 dan audit ukuran |
+| Kontrak frontend dan backend menyimpang | Referensi API tunggal + E2E integrasi |
+| Mock dan server berperilaku berbeda | E2E integrasi dijalankan sebelum rilis |
+| Endpoint tulis belum dibatasi | Catat sebagai issue; tambahkan throttle sebelum trafik nyata |
+| Data demo tertimpa | `migrate:fresh --seed` hanya untuk database lokal |
+| Session/cookie salah konfigurasi | Cek `SANCTUM_STATEFUL_DOMAINS`, `CORS_ALLOWED_ORIGINS`, `SESSION_DOMAIN` |
+| Aset berat | Optimasi WebP dan audit ukuran |
 | Scope admin besar | Implementasi per issue, tanpa fitur tambahan |

@@ -231,11 +231,11 @@ Tinggi minimal 44 px; padding 12×20 px; radius pill `999px`; weight 700. State:
 
 - Latar putih, border 1 px, radius 16 px, overflow hidden, bayangan `--shadow-sm`.
 - Gambar 4:3 dengan badge kategori di kiri bawah dan tombol simpan ikon bookmark di kanan atas.
-- Metadata: waktu total, porsi, dan rating demo (bintang + satu desimal + jumlah penilaian).
+- Metadata: waktu total, porsi, dan rating agregat dari API (bintang, satu desimal, jumlah penilaian).
 - Judul maksimal 2 baris; ringkasan 2 baris; footer berisi tingkat kesulitan dan tautan "Lihat resep".
 - Tombol simpan berada di luar tautan judul (tidak bersarang) dan memakai `aria-pressed`.
 - Tamu diarahkan ke `/masuk` dengan `returnTo`; pengguna masuk melihat toast sukses.
-- Rating hanya data demo read-only; tidak ada input ulasan, jumlah viewer, atau badge palsu.
+- Rating tampil sebagai agregat nyata dan memiliki input bintang untuk pengguna aktif; tidak ada jumlah viewer atau badge palsu.
 
 ### Navigasi
 

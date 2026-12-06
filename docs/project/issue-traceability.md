@@ -5,9 +5,9 @@
 | Tanggal         | 2 Desember 2026                              |
 | Repositori      | `rafi-muhammad/resep-ibu`                    |
 | Baseline commit | `65435a6`                                    |
-| Jumlah issue    | 28 (Phase 1; issue backend Phase 2 terpisah) |
-| Milestone       | M0–M6                                        |
-| Status          | M0–M6 selesai; Phase 1 siap handoff          |
+| Jumlah issue    | 28 Phase 1 + 20 issue backend Phase 2                       |
+| Milestone       | M0–M6                                                       |
+| Status          | Phase 1 selesai; Phase 2 terimplementasi dan terverifikasi  |
 
 ## 1. Peta issue
 

@@ -56,7 +56,9 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | Komponen            | Tujuan                                                         | Props                                                                      | Issue        |
 | ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------ |
 | `RecipeCard`        | Kartu resep                                                    | `recipe`, `category`, `variant: default\|compact`, `showSave`              | M2-01, M6-01 |
-| `RecipeRating`      | Rating demo read-only (bintang + jumlah)                       | `rating`, `ratingCount`, `showCount`                                       | M6-01        |
+| `RecipeRating`      | Rating agregat (bintang + jumlah)                              | `rating`, `ratingCount`, `showCount`                                       | M6-01        |
+| `RecipeRatingInput` | Input rating 1–5 untuk pengguna aktif; tamu diarahkan masuk    | `recipe`, `onUpdate`                                                       | #48          |
+| `RecipeComments`    | Daftar komentar publik, pagination, tulis/edit/hapus           | `slug`                                                                     | #48          |
 | `RecipeGrid`        | Grid responsif                                                 | `recipes`, `categories`, `loading`, `skeletonCount`, `variant`, `showSave` | M2-01        |
 | `RecipeFilters`     | Toolbar search, kategori, urutan, reset, dan chip filter cepat | `q`, `category`, `sort`, `categories`, callback                            | M2-01, M6-01 |
 | `IngredientList`    | Bahan terkelompok, list semantik                               | `groups: IngredientGroup[]`                                                | M2-03        |
@@ -67,7 +69,7 @@ Aturan: satu komponen = satu implementasi. Variasi memakai props, bukan file dup
 | `CategoryHero`      | Header kategori                                                | `category`                                                                 | M2-04        |
 
 Catatan M6-01: `RecipeCard` memakai `SavedRecipesProvider` global untuk status simpan
-(satu permintaan per sesi), menampilkan rating demo lewat `RecipeRating`, dan memakai
+(satu permintaan per sesi), menampilkan rating agregat lewat `RecipeRating`, dan memakai
 tombol simpan berbentuk ikon bookmark di atas foto. Badge kategori bersifat label,
 bukan tautan, agar tidak menduplikasi navigasi di dalam daftar.
 
@@ -107,7 +109,7 @@ dalam tautan. Hero beranda, kategori, dan detail resep memakai radius 24–36 px
 | ------------------ | ---------------------------------------------------------------------------------------------- | ------------ |
 | `ProfilePage`      | Form nama, email, bio, avatar preset/unggahan demo dengan validasi serta toast                 | M3-02        |
 | `PasswordPage`     | Form ubah kata sandi dengan validasi dan penolakan kata sandi lama                             | M3-02        |
-| `validateProfile`  | Aturan nama, email, bio 300 karakter, serta preset atau data URL avatar demo                   | M3-02        |
+| `validateProfile`  | Aturan nama, email, bio 300 karakter, serta avatar preset atau file gambar                    | M3-02        |
 | `validatePassword` | Aturan kata sandi saat ini, baru, dan konfirmasi                                               | M3-02        |
 | `AVATAR_PRESETS`   | Empat avatar bawaan tanpa unggah berkas                                                        | M3-02        |
 | `MyRecipesPage`    | Daftar resep milik user dengan badge status, hapus berkonfirmasi, empty state, dan CTA bagikan | M3-03, M3-04 |
@@ -159,6 +161,7 @@ Catatan M6-03: `StatCard`, `DataTable`, dan kartu mobile admin memakai radius 16
 | `AdminRecipesPage`    | Cari/filter resep, ubah status berkonfirmasi, hapus, dan tautan ke publik     | M4-02 |
 | `AdminCategoriesPage` | CRUD kategori dengan aturan hapus dan perubahan status berkonfirmasi          | M4-02 |
 | `AdminMessagesPage`   | Inbox master-detail dengan status baca dan hapus berkonfirmasi                | M4-03 |
+| `AdminCommentsPage`   | Moderasi komentar: cari, filter status, sembunyikan, dan hapus                | #48   |
 | `AdminAboutPage`      | Editor konten tentang dan tim yang tersinkron ke /tentang                     | M4-03 |
 
 ## 7. Umpan balik dan status
@@ -177,12 +180,13 @@ Catatan M6-03: `StatCard`, `DataTable`, dan kartu mobile admin memakai radius 16
 | Berkas                              | Tujuan                                                                                     | Issue |
 | ----------------------------------- | ------------------------------------------------------------------------------------------ | ----- |
 | `src/test/setup.ts`                 | Setup RTL, `jest-dom`, dan cleanup antar test                                              | M1-01 |
-| `src/**/__tests__/*.test.ts(x)`     | 34 berkas unit, component, dan integration test Vitest (276 test)                          | M5-01 |
+| `src/**/__tests__/*.test.ts(x)`     | Berkas unit, component, dan integration test Vitest                                         | M5-01 |
 | `playwright.config.ts`              | E2E Chromium dengan dev server port 4173, `retries: 0`, dan trace saat gagal               | M5-01 |
 | `e2e/critical-flows.spec.ts`        | Enam alur kritis: cari-detail, kategori-detail, login-profil, bagikan, admin hapus, kontak | M5-01 |
 | `e2e/accessibility.spec.ts`         | Audit axe WCAG 2.1 A/AA pada beranda, daftar, detail, login, dan admin                     | M5-02 |
 | `e2e/keyboard.spec.ts`              | Skip link, pencarian, login, focus trap dialog, Escape, dan reduced motion                 | M5-02 |
 | `e2e/responsive.spec.ts`            | 19 halaman pada 390/768/1024/1440 px, cek overflow dan screenshot empat lebar              | M5-02 |
+| `e2e/backend-integration.spec.ts`   | Integrasi nyata frontend ↔ Laravel; di-skip kecuali `VITE_USE_MOCK=false`                  | #49   |
 | `e2e/support.ts`                    | Akun demo dan helper login bersama untuk seluruh spec E2E                                  | M5-01 |
 | `.github/workflows/frontend-ci.yml` | Quality gate push/PR: typecheck, lint, format, test, build, lalu E2E Chromium              | M5-01 |
 

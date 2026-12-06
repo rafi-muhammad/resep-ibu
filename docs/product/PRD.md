@@ -1,16 +1,18 @@
-# Product Requirements Document — Resep Ibu Phase 1
+# Product Requirements Document — Resep Ibu
 
-| Item           | Nilai                                             |
-| -------------- | ------------------------------------------------- |
-| Versi          | 1.0                                               |
-| Tanggal        | 19 November 2026                                  |
-| Fase           | Phase 1 — Frontend First                          |
-| Status         | Disetujui untuk implementasi setelah issue dibuat |
-| Pemilik produk | Rafi Muhammad                                     |
+| Item           | Nilai                                                                     |
+| -------------- | ------------------------------------------------------------------------- |
+| Versi          | 1.2                                                                       |
+| Tanggal        | 6 Desember 2026                                                           |
+| Fase           | Phase 1 selesai; Phase 2 terimplementasi termasuk rating dan komentar     |
+| Status         | Phase 1 disetujui; kontrak rating/komentar §16 berlaku pada implementasi  |
+| Pemilik produk | Rafi Muhammad                                                             |
 
 ## 1. Ringkasan
 
 Resep Ibu adalah situs resep masakan rumahan Indonesia. Phase 1 membangun ulang seluruh pengalaman publik, akun, dan admin sebagai aplikasi React dengan data mock, tanpa backend. Tujuannya: menyelesaikan desain dan interaksi lebih dulu, mendapatkan persetujuan visual, lalu menghubungkannya ke Laravel di Phase 2 tanpa menulis ulang halaman.
+
+Phase 2 sudah terimplementasi: frontend memakai API Laravel, autentikasi memakai sesi Sanctum, dan rating serta komentar tersimpan di MySQL. Dokumen ini tetap mempertahankan catatan Phase 1 sebagai konteks keputusan.
 
 ## 2. Latar belakang
 
@@ -27,11 +29,12 @@ Karena itu Phase 1 tidak mencoba memperbaiki legacy. Legacy diarsipkan, dan prod
 5. Identitas hangat dan "buatan rumah" tetap terasa.
 6. Arsitektur siap diganti ke API Laravel tanpa mengubah halaman.
 
-## 4. Non-goals Phase 1
+## 4. Non-goals Phase 1 (historis)
 
 - Backend, API, database, atau autentikasi nyata.
 - Upload file ke server.
-- Input rating/ulasan pengguna, komentar, penghitung viewer, dan analitik. Rating read-only dari fixture demo diperbolehkan.
+- Input rating/ulasan pengguna dan komentar. Keduanya ditambahkan di Phase 2 (§16); saat Phase 1 hanya ada rating read-only dari fixture demo.
+- Penghitung viewer dan analitik.
 - Lupa password, verifikasi email, login pihak ketiga.
 - Pembayaran, langganan, iklan.
 - Multi-bahasa, dark mode, PWA, SSR.
@@ -61,6 +64,8 @@ Karena itu Phase 1 tidak mencoba memperbaiki legacy. Legacy diarsipkan, dan prod
 | US-08 | Sebagai admin, saya ingin mengubah status dan menghapus konten dengan konfirmasi.         |
 | US-09 | Sebagai pengunjung, saya ingin menghubungi pengelola lewat form.                          |
 | US-10 | Sebagai pengunjung, saya ingin tahu siapa di balik Resep Ibu.                             |
+| US-11 | Sebagai pengguna login, saya ingin memberi rating bintang pada resep yang sudah saya coba. |
+| US-12 | Sebagai pengguna login, saya ingin menulis dan membaca komentar tentang sebuah resep.      |
 
 ## 7. Sitemap
 
@@ -87,11 +92,14 @@ Karena itu Phase 1 tidak mencoba memperbaiki legacy. Legacy diarsipkan, dan prod
 | `/admin/pengguna`  | Kelola pengguna               | Admin  |
 | `/admin/pesan`     | Pesan kontak                  | Admin  |
 | `/admin/tentang`   | Tentang dan tim               | Admin  |
+| `/admin/komentar`  | Moderasi komentar             | Admin  |
 | `*`                | 404                           | Publik |
 
 Pencarian bukan halaman terpisah; ia adalah state dari `/resep?q=`.
 
 ## 8. Functional requirements
+
+Tabel di bagian ini mencatat acceptance criteria Phase 1. Pada Phase 2, sumber data berganti dari fixture ke API Laravel, tetapi perilaku halaman dan aturan validasi tetap mengikuti tabel ini kecuali disebut lain di §16.
 
 ### 8.1 Publik
 
@@ -205,7 +213,9 @@ type IngredientGroup = {
 
 Keputusan: bahan dan langkah berupa array terstruktur, bukan HTML. Ini memudahkan pencarian, aksesibilitas, dan migrasi ke Laravel.
 
-## 12. Data mock
+## 12. Data demo
+
+Data demo berasal dari `DemoSeeder` di backend dan mencerminkan jumlah fixture frontend. Rincian ada di [model data](../architecture/data-model.md) §9.
 
 | Entitas      | Jumlah | Catatan                                                                                       |
 | ------------ | ------ | --------------------------------------------------------------------------------------------- |
@@ -219,15 +229,15 @@ Akun demo:
 
 | Peran | Email                 | Password      |
 | ----- | --------------------- | ------------- |
-| Admin | `admin@resepibu.test` | `resepibu123` |
-| User  | `dapur@resepibu.test` | `resepibu123` |
+| Admin | `admin@resepibu.id` | `resepibu123` |
+| User  | `dapur@resepibu.id` | `resepibu123` |
 
 Data demo ditandai di UI (mis. catatan di halaman login) dan tidak boleh diklaim sebagai data nyata.
 
 ## 13. Kriteria keberhasilan
 
 - Pengguna dapat menyelesaikan pencarian → detail tanpa bantuan.
-- Semua alur di bagian 10 berfungsi dengan data mock.
+- Semua alur di bagian 10 berfungsi dengan API Laravel dan data demo ter-seed.
 - Tidak ada halaman atau tombol yang mengarah ke fitur tidak ada.
 - Review visual disetujui pemilik produk.
 - Tidak ada temuan aksesibilitas kritis.
@@ -257,7 +267,7 @@ Phase 1 dinyatakan selesai jika:
 
 ## 16. Rating dan komentar (Phase 2)
 
-Bagian ini mencatat kontrak Phase 2. Phase 1 tetap menampilkan rating read-only dari data demo dan tidak memiliki input rating atau komentar.
+Bagian ini adalah kontrak yang berlaku pada implementasi Phase 2. Phase 1 pernah menampilkan rating read-only dari data demo; sekarang UI memakai agregat dari tabel `ratings` dan menyediakan input rating serta komentar.
 
 ### 16.1 Status
 

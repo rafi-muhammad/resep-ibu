@@ -91,22 +91,26 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 2. Header: badge kategori, H1, penulis + tanggal, aksi simpan dan salin tautan.
 3. Foto utama 4:3.
 4. Ringkasan dan cerita singkat.
-5. Meta: waktu persiapan, waktu masak, total, porsi, kesulitan, dan rating demo.
+5. Meta: waktu persiapan, waktu masak, total, porsi, kesulitan, dan rating agregat.
 6. Bahan: grup (mis. "Bumbu halus") dengan daftar.
 7. Langkah: `<ol>` bernomor, satu langkah per item.
-8. Resep terkait: 3 kartu dari kategori sama.
+8. Rating: input bintang 1–5 untuk pengguna aktif, status penilaian sendiri, dan aksi hapus penilaian.
+9. Komentar: daftar 5 per halaman, form tulis untuk pengguna aktif, edit/hapus milik sendiri.
+10. Resep terkait: 3 kartu dari kategori sama.
 
 **Interaksi**
 
 - Simpan: jika belum login → `/masuk?returnTo=/resep/:slug`; jika sudah → toggle dan toast.
 - Salin tautan: `navigator.clipboard` dengan fallback dan toast.
 - Kategori membuka `/kategori/:slug`.
+- Rating: tamu melihat ajakan masuk; penulis resep melihat keterangan bahwa ia tidak dapat menilai resep sendiri. Klik bintang menyimpan atau memperbarui penilaian dan memperbarui agregat di halaman.
+- Komentar: tamu dapat membaca; pengguna aktif dapat menulis, mengubah, dan menghapus komentarnya. Aksi hapus memakai dialog konfirmasi.
 
-**State:** skeleton header + foto; slug tidak ditemukan → halaman 404.
+**State:** skeleton header + foto; slug tidak ditemukan → halaman 404; daftar komentar memiliki loading, empty, dan error dengan retry.
 
-**A11y:** bahan dan langkah memakai list semantik; tombol simpan punya `aria-pressed`; foto utama alt deskriptif.
+**A11y:** bahan dan langkah memakai list semantik; tombol simpan punya `aria-pressed`; rating memakai `fieldset`/`legend` dan label per bintang; foto utama alt deskriptif.
 
-**AC:** rating demo read-only tampil dari field `rating`/`ratingCount`; tidak ada komentar, input ulasan, atau jumlah viewer; semua field lain dirender dari tipe `Recipe`.
+**AC:** rating agregat tampil dari field `rating`/`ratingCount`; `viewerRating` menentukan status input; komentar publik hanya menampilkan `visible`; pengguna aktif dapat memberi satu penilaian per resep dan mengubahnya; tidak ada jumlah viewer.
 
 ---
 
@@ -209,7 +213,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 **Layout:** sidebar akun (Data pribadi, Keamanan, Resep saya, Disimpan) + panel form.
 
-**Field:** nama, email (read-only atau dapat diubah dengan validasi), bio (maks 300), avatar (pilihan preset atau unggah foto demo yang disimpan sebagai data URL di browser).
+**Field:** nama, email, bio (maks 300), avatar (pilihan preset atau unggah foto JPG/PNG/WEBP maks 2 MB yang disimpan di server).
 
 **Aksi:** simpan; reset ke nilai awal; toast sukses.
 
@@ -327,7 +331,19 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 ---
 
-## 21. Admin — tentang dan tim — `/admin/tentang`
+## 21. Admin — komentar — `/admin/komentar`
+
+**Isi:** daftar komentar dengan penulis, cuplikan isi, judul resep, tanggal, dan status `visible`/`hidden`. Toolbar menyediakan pencarian dan filter status.
+
+**Aksi:** sembunyikan atau tampilkan komentar, hapus permanen dengan konfirmasi, dan buka resep terkait.
+
+**State:** loading, empty, dan error dengan retry; aksi per baris menampilkan status sibuk.
+
+**AC:** komentar `hidden` tidak muncul di halaman publik; perubahan status langsung terlihat di daftar; admin dapat menghapus komentar mana pun.
+
+---
+
+## 22. Admin — tentang dan tim — `/admin/tentang`
 
 **Isi:** form teks tentang (judul, cerita, nilai) + daftar anggota tim (nama peran, deskripsi, urutan, status).
 
@@ -337,7 +353,7 @@ Dokumen ini menjadi acuan implementasi setiap route. Semua halaman memakai `Site
 
 ---
 
-## 22. Halaman 404 dan error
+## 23. Halaman 404 dan error
 
 **404:** kode besar, pesan "Halaman yang kamu cari tidak ada", tautan ke beranda dan pencarian.
 

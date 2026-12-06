@@ -3,12 +3,14 @@
 | Item | Nilai |
 | --- | --- |
 | Tanggal review | 29 November 2026 |
-| Status | Disetujui pemilik; implementasi backend berlangsung |
+| Status | Rencana historis; backend sudah terimplementasi |
 | Stack yang diputuskan | Laravel + MySQL |
-| Pengembangan | Backend boleh disiapkan paralel dengan frontend |
-| Batas tugas | Backend dan dokumen backend saja; integrasi frontend terpisah |
+| Pengembangan | Backend dibangun paralel dengan frontend |
+| Batas tugas | Dokumen ini menyimpan alasan dan kontrak awal |
 
-Dokumen ini menyelaraskan rencana backend dengan kontrak terdokumentasi dan implementasi frontend yang diperiksa. Pemilik menyetujui rencana pada 29 November 2026; backend boleh dibangun paralel dan tetap terpisah dari frontend. Issue backend #25–#32 telah dibuat. Keputusan semantik lanjutan pada issue #25 dirangkum di bawah. Implementasi dan pengujian backend berjalan pada branch/worktree terisolasi; frontend, dokumen arsitektur frontend, dan issue frontend tidak diubah.
+> Dokumen ini adalah rencana yang disetujui sebelum implementasi. Kontrak yang benar-benar berjalan sekarang didokumentasikan di [`api-reference.md`](api-reference.md) dan [`data-model.md`](data-model.md). Jika ada perbedaan, kode dan dua dokumen tersebut yang berlaku.
+
+Dokumen ini menyelaraskan rencana backend dengan kontrak terdokumentasi dan implementasi frontend yang diperiksa. Pemilik menyetujui rencana pada 29 November 2026; backend dibangun paralel dan tetap terpisah dari frontend saat itu. Issue backend #25–#32 telah dibuat dan ditutup. Implementasi akhir mencakup rating dan komentar, yang semula direncanakan sebagai lanjutan.
 
 ## 1. Sumber dan tingkat kepastian
 

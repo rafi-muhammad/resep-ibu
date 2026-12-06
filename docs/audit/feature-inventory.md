@@ -21,8 +21,8 @@ Dokumen ini memetakan setiap fitur yang terbukti ada, rusak, atau hanya tersirat
 | F-PUB-07 | Detail resep | INFERRED | link `detailresep.php?id_resep=` | Dibangun baru |
 | F-PUB-08 | Tentang Kami | BROKEN | `legacy/tentangkami/tentangkami.php` | Dibangun ulang |
 | F-PUB-09 | Kontak | INFERRED | link `kontak.php` + tabel `kontak` | Dibangun baru, form saja |
-| F-PUB-10 | Rating | ABSENT | hanya komentar HTML `<!-- Ratting -->` | DROPPED |
-| F-PUB-11 | Komentar | ABSENT | tidak ada tabel/field | DROPPED |
+| F-PUB-10 | Rating | ABSENT | hanya komentar HTML `<!-- Ratting -->` | Phase 1 read-only; Phase 2 terimplementasi |
+| F-PUB-11 | Komentar | ABSENT | tidak ada tabel/field | Phase 2 terimplementasi dengan moderasi |
 | F-PUB-12 | Penghitung viewer | PARTIAL | kolom dibaca, tidak pernah di-update | DROPPED dari UI |
 
 ## 2. Akun
@@ -69,9 +69,9 @@ Dokumen ini memetakan setiap fitur yang terbukti ada, rusak, atau hanya tersirat
 | F-SYS-01 | Session login | CONFIRMED | `$_SESSION["login"]` | Diganti auth demo |
 | F-SYS-02 | Status aktif/non-aktif | CONFIRMED | `status_*` 0/1 | Dipertahankan di mock |
 | F-SYS-03 | Pagination | CONFIRMED | 4 per halaman | 12 per halaman |
-| F-SYS-04 | Upload gambar | CONFIRMED (lemah) | `upload()` | Preview saja |
-| F-SYS-05 | Pencarian SQL `LIKE` | CONFIRMED | `search.php:87` | Diganti filter mock |
-| F-SYS-06 | CSRF | ABSENT | tidak ada token | Diabaikan di Phase 1, wajib Phase 2 |
+| F-SYS-04 | Upload gambar | CONFIRMED (lemah) | `upload()` | Server Laravel, validasi tipe/ukuran |
+| F-SYS-05 | Pencarian SQL `LIKE` | CONFIRMED | `search.php:87` | Dipertahankan sebagai filter `LIKE` |
+| F-SYS-06 | CSRF | ABSENT | tidak ada token | Diimplementasikan di Phase 2 (Sanctum) |
 | F-SYS-07 | Timestamp | ABSENT | tidak ada `created_at` | Ditambahkan di mock |
 | F-SYS-08 | Soft delete | ABSENT | `DELETE` permanen | Tidak diperlukan |
 
@@ -92,15 +92,14 @@ Dokumen ini memetakan setiap fitur yang terbukti ada, rusak, atau hanya tersirat
 
 ## 7. Fitur yang sengaja tidak dibawa
 
-- Input rating bintang dan ulasan interaktif. Rating demo read-only (`rating`, `ratingCount`) ditambahkan pada M6-01 untuk ditampilkan saja.
-- Komentar.
 - Penghitung dan metrik viewer.
 - Lupa password, reset password, verifikasi email.
 - Login pihak ketiga.
-- Moderasi/approval workflow.
 - Multi-bahasa.
 - Notifikasi real-time.
 - Pembayaran atau langganan.
+
+Catatan: rating dan komentar semula ada di daftar ini untuk Phase 1. Keduanya dipindahkan ke Phase 2 dan sekarang terimplementasi; lihat `PRD.md` §16 dan `architecture/api-reference.md`.
 
 ## 8. Kebutuhan baru untuk Phase 1
 
