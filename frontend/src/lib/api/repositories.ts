@@ -161,10 +161,7 @@ export interface DemoRepository {
   isPersistent(): boolean
 }
 
-/**
- * Kontrak autentikasi disiapkan untuk M1-07.
- * Implementasi mock tidak dibuat pada M1-06 karena autentikasi di luar scope.
- */
+/** Kontrak autentikasi; implementasi mock dan HTTP sama-sama tersedia. */
 export interface AuthRepository {
   login(email: string, password: string): Promise<User>
   register(input: RegisterInput): Promise<User>

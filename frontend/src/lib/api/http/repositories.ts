@@ -40,6 +40,10 @@ import { appendDataUrlFile, isDataUrl } from './upload'
 
 const ALL_PAGES_SIZE = 100
 
+/**
+ * Mengambil seluruh halaman dari endpoint list yang mengembalikan array.
+ * Dipakai repository yang kontraknya `Promise<T[]>` (kategori, pengguna, pesan, tim).
+ */
 async function fetchAllPages<T>(
   path: string,
   query: Record<string, QueryValue> = {},
@@ -61,6 +65,7 @@ async function fetchAllPages<T>(
   return items
 }
 
+/** Menormalkan rating agar UI selalu menerima angka, termasuk untuk resep tanpa penilaian. */
 function mapRecipe(recipe: Recipe): Recipe {
   return {
     ...recipe,
@@ -77,6 +82,7 @@ function mapAuthor(author: Author): Author {
   }
 }
 
+/** Menyeragamkan ID komentar dan penulis menjadi string agar aman di JavaScript. */
 function mapComment(comment: RecipeComment): RecipeComment {
   return {
     ...comment,

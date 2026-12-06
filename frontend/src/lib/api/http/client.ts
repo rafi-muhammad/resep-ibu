@@ -193,12 +193,20 @@ async function requestEnvelopeWithMethod<T>(
   return { data: envelope.data as T, meta: envelope.meta ?? {} }
 }
 
+/**
+ * Mengirim request dan mengembalikan `data` saja.
+ * Gunakan `requestEnvelope` bila metadata pagination dibutuhkan.
+ */
 export function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   return requestEnvelopeWithMethod<T>(options.method ?? 'GET', path, options).then(
     (result) => result.data,
   )
 }
 
+/**
+ * Mengirim request dan mengembalikan seluruh envelope `{ data, meta }`.
+ * Menangani bootstrap CSRF, retry sekali saat `419`, timeout, dan pemetaan `ApiError`.
+ */
 export function requestEnvelope<T>(
   path: string,
   options: RequestOptions = {},

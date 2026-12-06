@@ -98,6 +98,10 @@ class Recipe extends Model
         });
     }
 
+    /**
+     * Memuat agregat rating untuk model yang sudah ada di memori.
+     * Dipakai setelah create/update/delete agar response memuat angka terbaru.
+     */
     public function loadRatingAggregates(): static
     {
         return $this->loadAvg('ratings', 'score')->loadCount('ratings');
