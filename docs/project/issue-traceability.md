@@ -265,4 +265,16 @@ Peta dan jumlah 24 issue pada bagian sebelumnya tetap mencakup lingkup frontend.
 | [#51](https://github.com/rafi-muhammad/resep-ibu/issues/51) | Gate suite integrasi backend di mode mock | **CLOSED** | `63f8858` |
 | [#52](https://github.com/rafi-muhammad/resep-ibu/issues/52) | Finalisasi tampilan: hapus label demo/Phase dan pakai data database | **CLOSED** | `05da16e` |
 
-Verifikasi terakhir (5 Desember 2026): backend `69 test / 553 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `303 test` lulus, `typecheck`, `oxlint`, dan `format:check` bersih; build produksi berhasil. Playwright integrasi nyata `11/11` lulus terhadap backend `:8000` dengan database seed, sedangkan mode mock menjalankan `30 test` dan melewati suite integrasi secara otomatis. Aplikasi kini memakai adapter HTTP (`frontend/src/lib/api/http/`) secara default; mock hanya dipakai unit test dan E2E mode mock. Seluruh label demo/Phase telah dihapus dari UI, kotak akun demo di halaman masuk dihilangkan, dan data seed memakai email `@resepibu.id` serta nama/bio tanpa kata demo. Rating dan komentar tersedia di UI publik, dan admin memiliki halaman moderasi `/admin/komentar`.
+Verifikasi terakhir (6 Desember 2026): backend `69 test / 553 assertion` lulus terhadap MySQL/MariaDB, `pint --test` bersih; frontend `303 test` lulus, `typecheck`, `oxlint`, dan `format:check` bersih; build produksi berhasil. Playwright integrasi nyata `11/11` lulus terhadap backend `:8000` dengan database seed, sedangkan mode mock menjalankan `30 test` dan melewati suite integrasi secara otomatis. Aplikasi kini memakai adapter HTTP (`frontend/src/lib/api/http/`) secara default; mock hanya dipakai unit test dan E2E mode mock. Seluruh label demo/Phase telah dihapus dari UI, kotak akun demo di halaman masuk dihilangkan, dan data seed memakai email `@resepibu.id` serta nama/bio tanpa kata demo. Rating dan komentar tersedia di UI publik, dan admin memiliki halaman moderasi `/admin/komentar`.
+
+## 9. Tindak lanjut hardening
+
+Audit dokumentasi Desember 2026 menemukan beberapa celah yang tidak mengubah kontrak saat ini, tetapi perlu ditutup sebelum trafik publik. Temuan dicatat sebagai issue terpisah agar tidak mencampur pekerjaan dokumentasi dengan perubahan perilaku.
+
+| Issue | Lingkup | Status |
+| ----- | ------- | ------ |
+| [#53](https://github.com/rafi-muhammad/resep-ibu/issues/53) | Rate limit endpoint tulis rating dan komentar | **OPEN** |
+| [#54](https://github.com/rafi-muhammad/resep-ibu/issues/54) | Constraint database untuk `recipe_comments.status` dan `ratings.score` | **OPEN** |
+| [#55](https://github.com/rafi-muhammad/resep-ibu/issues/55) | Guard status resep pada hapus rating | **OPEN** |
+| [#56](https://github.com/rafi-muhammad/resep-ibu/issues/56) | Smoke test frontend terhadap backend nyata di CI | **OPEN** |
+| [#57](https://github.com/rafi-muhammad/resep-ibu/issues/57) | Selaraskan versi PHP di CI dengan `composer.json` | **OPEN** |

@@ -34,8 +34,8 @@
 | Q-06 | Apakah resep tersimpan perlu status "favorit"? | **INFERRED: tidak** | M3-04 | Daftar simpan sederhana |
 | Q-07 | Target hosting dan nama domain Phase 2? | **UNKNOWN** | Phase 2 | Arsitektur deployment belum ditentukan |
 | Q-08 | Apakah perlu analitik? | **UNKNOWN** | Sebelum rilis | Tidak ada tracking di Phase 1 |
-| Q-09 | Berapa batas rate limit untuk rating, komentar, dan pembuatan resep? | **DECISION REQUIRED** | Sebelum trafik publik | Endpoint tulis saat ini hanya dibatasi autentikasi |
-| Q-10 | Apakah `recipe_comments.status` dan `ratings.score` perlu constraint database? | **DECISION REQUIRED** | Sebelum perubahan skema berikutnya | Saat ini hanya divalidasi aplikasi |
+| Q-09 | Berapa batas rate limit untuk rating, komentar, dan pembuatan resep? | **DECISION REQUIRED** — [#53](https://github.com/rafi-muhammad/resep-ibu/issues/53) | Sebelum trafik publik | Endpoint tulis saat ini hanya dibatasi autentikasi |
+| Q-10 | Apakah `recipe_comments.status` dan `ratings.score` perlu constraint database? | **DECISION REQUIRED** — [#54](https://github.com/rafi-muhammad/resep-ibu/issues/54) | Sebelum perubahan skema berikutnya | Saat ini hanya divalidasi aplikasi |
 
 ## 3. Asumsi yang dipakai sampai dikoreksi
 
